@@ -1,0 +1,127 @@
+{
+  "test_n": 10,
+  "input": "Identify every wall-window unit represented anywhere on the complete floor_plan.png, across all rooms and attached areas. Include retained existing, new and replacement windows. Exclude doors, roof skylights and removed or patch/fill openings. Use supporting schedules and elevations to resolve sizes and joined/stacked units. Return one row per separately framed physical window unit. All locations are pixel points on this full plan; units sharing an opening can share its anchor. Supporting views do not create extra quantity. Include the retained retail storefront units and their short angled returns, as well as the rear wall windows. The printed size 2026 means a 2-foot-wide window; it is not 2026 inches. Unmarked units stay unmarked. Storefront widths measured on the plan are approximate; an exit-door occupancy schedule does not create window types.",
+  "floor_plan": "inputs/example_10/floor_plan.png",
+  "floor_plan_size_px": [
+    1274,
+    2181
+  ],
+  "supporting_rois": [
+    "inputs/example_10/elevation_v6.png",
+    "inputs/example_10/elevation_v7.png",
+    "inputs/example_10/elevation_v8.png"
+  ],
+  "project_group": "project_10",
+  "rows": [
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        343.0,
+        515.0
+      ],
+      "width_in": 24,
+      "room": "ada bath"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        504.0,
+        515.0
+      ],
+      "width_in": 24,
+      "room": "ada bath"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        752.0,
+        515.0
+      ],
+      "width_in": 30,
+      "room": "hall"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        153.0,
+        2007.0
+      ],
+      "width_in": 48.0,
+      "room": "retail"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        260.0,
+        1939.0
+      ],
+      "width_in": 48.0,
+      "room": "retail"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        479.0,
+        2007.0
+      ],
+      "width_in": 25.0,
+      "room": "retail"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        546.0,
+        1974.0
+      ],
+      "width_in": 30.0,
+      "room": "retail"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        575.0,
+        1906.0
+      ],
+      "width_in": 22.0,
+      "room": "retail"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        721.0,
+        1906.0
+      ],
+      "width_in": 22.0,
+      "room": "retail"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        756.0,
+        1974.0
+      ],
+      "width_in": 30.0,
+      "room": "retail"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        820.0,
+        2007.0
+      ],
+      "width_in": 25.0,
+      "room": "retail"
+    }
+  ]
+}

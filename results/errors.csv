@@ -1,0 +1,578 @@
+model,case,run_id,outcome,reason,x,y,distance_px,pred_mark,pred_width_in,pred_room,ref_x,ref_y,ref_mark,ref_width_in,ref_room,detail
+2,example_01,1,false_positive,no_nearby_reference,1528.5,587.0,,,34.0,bathroom 3 shower compartment,,,,,,199 px from window mark=B width=24.0 room=bathroom 3
+2,example_01,1,false_negative,missed,3974.0,587.2,,,,,3974.0,587.2,B,24.0,primary bathroom,2446 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,3974.0,723.49,,,,,3974.0,723.49,B,24.0,primary bathroom,2449 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,3974.0,654.59,,,,,3974.0,654.59,B,24.0,primary bathroom,2446 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,3974.0,979.99,,,,,3974.0,979.99,B,24.0,primary bathroom,2477 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,3822.31,1602.0,,,,,3822.31,1602.0,B,24.0,bathroom 2,2508 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,651.37,769.5,,,,,651.37,769.5,K,36.0,art studio,896 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,555.45,769.5,,,,,555.45,769.5,K,36.0,art studio,990 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,2520.0,2176.47,,,,,2520.0,2176.47,D,36.0,office,1873 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,2166.3,2110.0,,,,,2166.3,2110.0,E,36.0,entry,1651 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,2071.0,2176.47,,,,,2071.0,2176.47,D,36.0,mudroom,1680 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,1331.0,2666.18,,,,,1331.0,2666.18,I,96.0,garage,2089 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,438.91,2275.0,,,,,438.91,2275.0,J,36.0,garage,2009 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,891.0,1680.66,,,,,891.0,1680.66,F,36.0,sport court,1266 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,891.0,1444.79,,,,,891.0,1444.79,F,36.0,sport court,1069 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,891.0,1208.22,,,,,891.0,1208.22,F,36.0,sport court,890 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,891.0,970.92,,,,,891.0,970.92,F,36.0,sport court,744 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,missed,1845.12,2278.5,,,,,1845.12,2278.5,C,96.0,mudroom,1721 px from window mark=None width=34.0 room=bathroom 3 shower compartment
+2,example_01,1,false_negative,assembly_collapsed,1180.82,215.5,,,,,1180.82,215.5,A,40.0,tv room,0 px from window mark=A width=40.0 room=tv room
+2,example_01,1,false_negative,assembly_collapsed,1180.82,215.5,,,,,1180.82,215.5,A,40.0,tv room,0 px from window mark=A width=40.0 room=tv room
+2,example_01,1,false_negative,assembly_collapsed,222.5,2666.18,,,,,222.5,2666.18,I,48.0,garage,0 px from window mark=I width=48.0 room=garage
+2,example_01,2,false_positive,no_nearby_reference,3838.0,362.5,,111D,36.0,primary bathroom,,,,,,263 px from window mark=B width=24.0 room=primary bathroom
+2,example_01,2,false_negative,missed,2520.0,2176.47,,,,,2520.0,2176.47,D,36.0,office,2242 px from window mark=111D width=36.0 room=primary bathroom
+2,example_01,2,false_negative,missed,2423.7,2110.0,,,,,2423.7,2110.0,E,36.0,entry,2248 px from window mark=111D width=36.0 room=primary bathroom
+2,example_01,2,false_negative,missed,2166.3,2110.0,,,,,2166.3,2110.0,E,36.0,entry,2418 px from window mark=111D width=36.0 room=primary bathroom
+2,example_01,2,false_negative,missed,891.0,1680.66,,,,,891.0,1680.66,F,36.0,sport court,3228 px from window mark=111D width=36.0 room=primary bathroom
+2,example_01,2,false_negative,assembly_collapsed,1180.82,215.5,,,,,1180.82,215.5,A,40.0,tv room,0 px from window mark=A width=40.0 room=tv room
+2,example_02,1,false_positive,no_nearby_reference,2409.0,1649.0,,,30.0,bedroom 1,,,,,,631 px from window mark=None width=72.0 room=bedroom 1
+2,example_02,1,false_negative,missed,378.0,1053.0,,,,,378.0,1053.0,W14,72.0,living,2117 px from window mark=None width=30.0 room=bedroom 1
+2,example_02,1,false_negative,missed,2203.0,1053.0,,,,,2203.0,1053.0,,72.0,bedroom 1,631 px from window mark=None width=30.0 room=bedroom 1
+2,example_02,1,false_negative,missed,3015.0,1053.0,,,,,3015.0,1053.0,,72.0,bedroom 2,850 px from window mark=None width=30.0 room=bedroom 1
+2,example_02,1,false_negative,missed,195.0,2447.0,,,,,195.0,2447.0,,38.0,living,2353 px from window mark=None width=30.0 room=bedroom 1
+2,example_02,1,false_negative,missed,2379.0,2560.0,,,,,2379.0,2560.0,,36.0,bath,911 px from window mark=None width=30.0 room=bedroom 1
+2,example_02,2,false_negative,missed,3767.0,2445.0,,,,,3767.0,2445.0,W12,60.0,office,
+2,example_02,2,false_negative,missed,994.0,2447.0,,,,,994.0,2447.0,,48.0,kitchen,
+2,example_02,2,false_negative,missed,2921.0,2614.0,,,,,2921.0,2614.0,,72.0,primary bedroom,
+2,example_03,1,false_positive,no_nearby_reference,760.0,661.5,,,34.0,bath,,,,,,207 px from window mark=None width=24.0 room=bath
+2,example_03,1,false_negative,missed,1405.6,522.5,,,,,1405.6,522.5,,28.0,living room,660 px from window mark=None width=34.0 room=bath
+2,example_03,1,false_negative,missed,630.1,1211.05,,,,,630.1,1211.05,,48.0,bedroom,565 px from window mark=None width=34.0 room=bath
+2,example_03,1,false_negative,missed,779.9,1211.05,,,,,779.9,1211.05,,48.0,bedroom,550 px from window mark=None width=34.0 room=bath
+2,example_03,2,false_positive,no_nearby_reference,675.0,685.0,,,24.0,bath,,,,,,176 px from window mark=None width=24.0 room=bath
+2,example_03,2,false_negative,missed,1580.4,522.5,,,,,1580.4,522.5,,28.0,living room,920 px from window mark=None width=24.0 room=bath
+2,example_03,2,false_negative,missed,630.1,1211.05,,,,,630.1,1211.05,,48.0,bedroom,528 px from window mark=None width=24.0 room=bath
+2,example_03,2,false_negative,missed,779.9,1211.05,,,,,779.9,1211.05,,48.0,bedroom,536 px from window mark=None width=24.0 room=bath
+2,example_04,1,false_positive,no_nearby_reference,1992.0,941.0,,NS4,40.0,entry,,,,,,128 px from window mark=N116 width=36.0 room=primary bedroom
+2,example_04,1,false_negative,missed,983.0,630.9,,,,,983.0,630.9,N113,51.25,kitchen,1056 px from window mark=NS4 width=40.0 room=entry
+2,example_04,1,false_negative,assembly_collapsed,2677.0,2120.5,,,,,2677.0,2120.5,N105,38.5,primary bath,0 px from window mark=N106 width=38.5 room=primary bath
+2,example_04,2,false_positive,no_nearby_reference,2545.0,1735.0,,NS1,22.0,primary bath,,,,,,407 px from window mark=N105 width=38.5 room=primary bath
+2,example_04,2,false_negative,missed,1992.0,1621.0,,,,,1992.0,1621.0,N109,71.25,stairs,565 px from window mark=NS1 width=22.0 room=primary bath
+2,example_05,1,false_positive,no_nearby_reference,867.0,2128.0,,10,255.0,family room,,,,,,434 px from window mark=13 width=32.0 room=family room
+2,example_05,1,false_negative,missed,2335.0,1784.0,,,,,2335.0,1784.0,2,12.0,foyer,1508 px from window mark=10 width=255.0 room=family room
+2,example_05,1,false_negative,assembly_collapsed,2211.0,2517.0,,,,,2211.0,2517.0,9,193.5,living room,0 px from window mark=9 width=187.75 room=living room
+2,example_05,1,false_negative,assembly_collapsed,2211.0,2517.0,,,,,2211.0,2517.0,9,187.75,living room,0 px from window mark=9 width=187.75 room=living room
+2,example_05,1,false_negative,assembly_collapsed,2504.0,1890.0,,,,,2504.0,1890.0,3,174.5,gallery,0 px from window mark=4 width=66.0 room=gallery
+2,example_05,1,false_negative,missed,2211.5,1850.5,,,,,2211.5,1850.5,3,220.0,foyer,1373 px from window mark=10 width=255.0 room=family room
+2,example_05,1,false_negative,assembly_collapsed,1920.0,1890.0,,,,,1920.0,1890.0,3,174.5,gallery,0 px from window mark=1 width=69.0 room=gallery
+2,example_05,1,false_negative,assembly_collapsed,2634.0,2390.0,,,,,2634.0,2390.0,8,103.5,living room,0 px from window mark=8 width=103.5 room=living room
+2,example_05,2,false_positive,extra_unit,1099.0,1719.0,,12,36.0,garage,,,,,,79 px from window mark=14 width=36.0 room=butler's pantry
+2,example_05,2,false_negative,assembly_collapsed,2211.0,2517.0,,,,,2211.0,2517.0,9,193.5,living room,0 px from window mark=9 width=187.75 room=living room
+2,example_05,2,false_negative,assembly_collapsed,2211.0,2517.0,,,,,2211.0,2517.0,9,187.75,living room,0 px from window mark=9 width=187.75 room=living room
+2,example_05,2,false_negative,assembly_collapsed,2504.0,1890.0,,,,,2504.0,1890.0,3,174.5,gallery,0 px from window mark=4 width=66.0 room=gallery
+2,example_05,2,false_negative,missed,2211.5,1850.5,,,,,2211.5,1850.5,3,220.0,foyer,1120 px from window mark=12 width=36.0 room=garage
+2,example_05,2,false_negative,assembly_collapsed,1920.0,1890.0,,,,,1920.0,1890.0,3,174.5,gallery,0 px from window mark=1 width=69.0 room=gallery
+2,example_05,2,false_negative,assembly_collapsed,2634.0,2390.0,,,,,2634.0,2390.0,8,103.5,living room,0 px from window mark=8 width=103.5 room=living room
+2,example_06,1,false_positive,no_nearby_reference,3190.0,1105.0,,,72.0,cl.,,,,,,278 px from window mark=None width=30.0 room=bedroom 1
+2,example_06,1,false_negative,missed,2701.5,1824.0,,,,,2701.5,1824.0,1,30.0,entry,869 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,2672.0,676.0,,,,,2672.0,676.0,,60.0,living room,673 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,2852.0,676.0,,,,,2852.0,676.0,,42.0,living room,546 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,2325.0,751.0,,,,,2325.0,751.0,,35.0,living room,935 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,3010.0,751.0,,,,,3010.0,751.0,,36.0,living room,397 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,3471.0,833.0,,,,,3471.0,833.0,,30.0,bedroom 1,391 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,3540.0,891.0,,,,,3540.0,891.0,,24.0,bedroom 1,410 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,709.0,1693.0,,,,,709.0,1693.0,,36.0,den,2550 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,505.0,1762.0,,,,,505.0,1762.0,,34.0,den,2764 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,3475.0,2039.0,,,,,3475.0,2039.0,,24.0,mud room,977 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,2141.2,2280.0,,,,,2141.2,2280.0,,30.0,kitchen,1575 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,3010.0,751.0,,,,,3010.0,751.0,,36.0,living room,397 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,2325.0,751.0,,,,,2325.0,751.0,,35.0,living room,935 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,missed,2852.0,676.0,,,,,2852.0,676.0,,43.0,living room,546 px from window mark=None width=72.0 room=cl.
+2,example_06,1,false_negative,assembly_collapsed,2492.0,676.0,,,,,2492.0,676.0,,38.0,living room,0 px from window mark=None width=42.0 room=living room
+2,example_06,2,false_positive,no_nearby_reference,1190.0,1332.0,,2,162.0,family room,,,,,,337 px from window mark=5 width=27.0 room=family room
+2,example_06,2,false_negative,missed,2492.0,676.0,,,,,2492.0,676.0,,42.0,living room,1458 px from window mark=2 width=162.0 room=family room
+2,example_06,2,false_negative,missed,2325.0,751.0,,,,,2325.0,751.0,,35.0,living room,1275 px from window mark=2 width=162.0 room=family room
+2,example_06,2,false_negative,missed,3471.0,833.0,,,,,3471.0,833.0,,30.0,bedroom 1,2335 px from window mark=2 width=162.0 room=family room
+2,example_06,2,false_negative,missed,3540.0,891.0,,,,,3540.0,891.0,,24.0,bedroom 1,2391 px from window mark=2 width=162.0 room=family room
+2,example_06,2,false_negative,missed,3871.0,1105.0,,,,,3871.0,1105.0,,48.0,3-car garage,2691 px from window mark=2 width=162.0 room=family room
+2,example_06,2,false_negative,missed,3238.0,2039.0,,,,,3238.0,2039.0,,24.0,powder room,2167 px from window mark=2 width=162.0 room=family room
+2,example_06,2,false_negative,missed,3475.0,2039.0,,,,,3475.0,2039.0,,24.0,mud room,2392 px from window mark=2 width=162.0 room=family room
+2,example_06,2,false_negative,missed,1952.9,2280.0,,,,,1952.9,2280.0,,30.0,kitchen,1217 px from window mark=2 width=162.0 room=family room
+2,example_06,2,false_negative,missed,2141.2,2280.0,,,,,2141.2,2280.0,,30.0,kitchen,1343 px from window mark=2 width=162.0 room=family room
+2,example_06,2,false_negative,assembly_collapsed,3010.0,751.0,,,,,3010.0,751.0,,36.0,living room,0 px from window mark=None width=36.0 room=living room
+2,example_06,2,false_negative,missed,2325.0,751.0,,,,,2325.0,751.0,,35.0,living room,1275 px from window mark=2 width=162.0 room=family room
+2,example_06,2,false_negative,assembly_collapsed,2852.0,676.0,,,,,2852.0,676.0,,43.0,living room,0 px from window mark=None width=42.0 room=living room
+2,example_06,2,false_negative,missed,2492.0,676.0,,,,,2492.0,676.0,,38.0,living room,1458 px from window mark=2 width=162.0 room=family room
+2,example_07,1,false_positive,no_nearby_reference,2367.0,2361.0,,114,36.0,hallway,,,,,,141 px from window mark=114 width=48.0 room=hallway
+2,example_07,1,false_negative,missed,2374.5,606.7,,,,,2374.5,606.7,103,36.0,butler,1754 px from window mark=114 width=36.0 room=hallway
+2,example_07,1,false_negative,missed,2074.5,1273.4,,,,,2074.5,1273.4,104A,59.25,kitchen/living,1126 px from window mark=114 width=36.0 room=hallway
+2,example_07,1,false_negative,missed,3265.5,2619.4,,,,,3265.5,2619.4,117,40.0,garage,935 px from window mark=114 width=36.0 room=hallway
+2,example_07,1,false_negative,missed,1965.5,2084.4,,,,,1965.5,2084.4,105,30.0,entry,488 px from window mark=114 width=36.0 room=hallway
+2,example_07,2,false_positive,no_nearby_reference,1336.5,337.0,,104A,37.4375,kitchen/living,,,,,,221 px from window mark=100B width=24.0 room=family
+2,example_07,2,false_negative,missed,1587.0,272.0,,,,,1587.0,272.0,101,20.0,pwr.,259 px from window mark=104A width=37.4375 room=kitchen/living
+2,example_07,2,false_negative,missed,2074.5,1273.4,,,,,2074.5,1273.4,104A,59.25,kitchen/living,1192 px from window mark=104A width=37.4375 room=kitchen/living
+2,example_07,2,false_negative,missed,566.8,3053.0,,,,,566.8,3053.0,110C,30.0,primary bath,2823 px from window mark=104A width=37.4375 room=kitchen/living
+2,example_07,2,false_negative,missed,1649.4,3053.0,,,,,1649.4,3053.0,113A,28.0,bedroom,2734 px from window mark=104A width=37.4375 room=kitchen/living
+2,example_08,1,false_positive,no_nearby_reference,2870.0,1517.0,,D6,60.0,tv room,,,,,,351 px from window mark=W27 width=60.0 room=bath 3
+2,example_08,1,false_negative,missed,408.1,1357.6,,,,,408.1,1357.6,W1,40.0,bridge,2467 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,525.9,1475.4,,,,,525.9,1475.4,W1,40.0,bridge,2344 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,643.8,1593.4,,,,,643.8,1593.4,W1,40.0,bridge,2228 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,513.8,1238.4,,,,,513.8,1238.4,W2,45.0,bridge,2373 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,631.7,1356.2,,,,,631.7,1356.2,W2,45.0,bridge,2244 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,2223.6,1412.0,,,,,2223.6,1412.0,W3,61.0,great room,655 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,845.9,2338.5,,,,,845.9,2338.5,W5,83.5,great room,2184 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,1534.6,2338.5,,,,,1534.6,2338.5,W5,83.5,great room,1568 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,1571.0,2338.5,,,,,1571.0,2338.5,W5,83.5,great room,1537 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,1607.5,2338.5,,,,,1607.5,2338.5,W5,83.5,great room,1506 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,2207.8,2338.5,,,,,2207.8,2338.5,W5,83.5,great room,1055 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,709.0,2220.0,,,,,709.0,2220.0,W4,59.0,great room,2272 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,2306.63,2220.0,,,,,2306.63,2220.0,W4,59.0,great room,901 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,2334.0,2220.0,,,,,2334.0,2220.0,W4,59.0,great room,884 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,845.9,2338.5,,,,,845.9,2338.5,TW1,83.5,great room,2184 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,assembly_collapsed,1498.1,2338.5,,,,,1498.1,2338.5,TW1,83.5,great room,0 px from window mark=W5 width=83.5 room=great room
+2,example_08,1,false_negative,missed,1534.6,2338.5,,,,,1534.6,2338.5,TW1,83.5,great room,1568 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,1571.0,2338.5,,,,,1571.0,2338.5,TW1,83.5,great room,1537 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,1607.5,2338.5,,,,,1607.5,2338.5,TW1,83.5,great room,1506 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,2207.8,2338.5,,,,,2207.8,2338.5,TW1,83.5,great room,1055 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,2223.6,1412.0,,,,,2223.6,1412.0,TW1,83.5,great room,655 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,1257.2,1412.0,,,,,1257.2,1412.0,TW1,83.5,great room,1616 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,1257.2,1412.0,,,,,1257.2,1412.0,TW1,83.5,great room,1616 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,1778.3,1412.0,,,,,1778.3,1412.0,TW1,83.5,great room,1097 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,1778.3,1412.0,,,,,1778.3,1412.0,TW1,83.5,great room,1097 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,assembly_collapsed,808.3,1412.0,,,,,808.3,1412.0,TW1,83.5,great room,0 px from window mark=W3 width=61.0 room=great room
+2,example_08,1,false_negative,assembly_collapsed,709.0,2192.63,,,,,709.0,2192.63,TW2,77.0,great room,0 px from window mark=W4 width=59.0 room=great room
+2,example_08,1,false_negative,assembly_collapsed,709.0,2192.63,,,,,709.0,2192.63,TW2,77.0,great room,0 px from window mark=W4 width=59.0 room=great room
+2,example_08,1,false_negative,missed,2306.63,2220.0,,,,,2306.63,2220.0,TW2,77.0,great room,901 px from window mark=D6 width=60.0 room=tv room
+2,example_08,1,false_negative,missed,2334.0,1990.0,,,,,2334.0,1990.0,TW2,77.0,great room,715 px from window mark=D6 width=60.0 room=tv room
+2,example_08,2,false_positive,no_nearby_reference,2870.0,1517.0,,D6,60.0,tv room,,,,,,351 px from window mark=W27 width=60.0 room=bath 3
+2,example_08,2,false_negative,missed,3730.1,1837.5,,,,,3730.1,1837.5,W10,36.0,tv room,918 px from window mark=D6 width=60.0 room=tv room
+2,example_08,2,false_negative,missed,709.0,2192.63,,,,,709.0,2192.63,W4,59.0,great room,2264 px from window mark=D6 width=60.0 room=tv room
+2,example_08,2,false_negative,assembly_collapsed,845.9,2338.5,,,,,845.9,2338.5,TW1,83.5,great room,0 px from window mark=W5 width=83.5 room=great room
+2,example_08,2,false_negative,assembly_collapsed,1498.1,2338.5,,,,,1498.1,2338.5,TW1,83.5,great room,0 px from window mark=W5 width=83.5 room=great room
+2,example_08,2,false_negative,assembly_collapsed,1534.6,2338.5,,,,,1534.6,2338.5,TW1,83.5,great room,0 px from window mark=W5 width=83.5 room=great room
+2,example_08,2,false_negative,assembly_collapsed,1571.0,2338.5,,,,,1571.0,2338.5,TW1,83.5,great room,0 px from window mark=W5 width=83.5 room=great room
+2,example_08,2,false_negative,assembly_collapsed,1607.5,2338.5,,,,,1607.5,2338.5,TW1,83.5,great room,0 px from window mark=W5 width=83.5 room=great room
+2,example_08,2,false_negative,assembly_collapsed,2207.8,2338.5,,,,,2207.8,2338.5,TW1,83.5,great room,0 px from window mark=W5 width=83.5 room=great room
+2,example_08,2,false_negative,assembly_collapsed,2223.6,1412.0,,,,,2223.6,1412.0,TW1,83.5,great room,0 px from window mark=W3 width=61.0 room=great room
+2,example_08,2,false_negative,missed,1257.2,1412.0,,,,,1257.2,1412.0,TW1,83.5,great room,1616 px from window mark=D6 width=60.0 room=tv room
+2,example_08,2,false_negative,missed,1257.2,1412.0,,,,,1257.2,1412.0,TW1,83.5,great room,1616 px from window mark=D6 width=60.0 room=tv room
+2,example_08,2,false_negative,missed,1778.3,1412.0,,,,,1778.3,1412.0,TW1,83.5,great room,1097 px from window mark=D6 width=60.0 room=tv room
+2,example_08,2,false_negative,missed,1778.3,1412.0,,,,,1778.3,1412.0,TW1,83.5,great room,1097 px from window mark=D6 width=60.0 room=tv room
+2,example_08,2,false_negative,assembly_collapsed,808.3,1412.0,,,,,808.3,1412.0,TW1,83.5,great room,0 px from window mark=W3 width=61.0 room=great room
+2,example_08,2,false_negative,missed,709.0,2192.63,,,,,709.0,2192.63,TW2,77.0,great room,2264 px from window mark=D6 width=60.0 room=tv room
+2,example_08,2,false_negative,missed,709.0,2192.63,,,,,709.0,2192.63,TW2,77.0,great room,2264 px from window mark=D6 width=60.0 room=tv room
+2,example_08,2,false_negative,assembly_collapsed,2306.63,2220.0,,,,,2306.63,2220.0,TW2,77.0,great room,0 px from window mark=W4 width=59.0 room=great room
+2,example_08,2,false_negative,missed,2334.0,1990.0,,,,,2334.0,1990.0,TW2,77.0,great room,715 px from window mark=D6 width=60.0 room=tv room
+2,example_09,1,false_positive,no_nearby_reference,1760.0,2213.5,,,30.0,bath,,,,,,530 px from window mark=None width=27.0 room=music room / adu bedroom
+2,example_09,1,false_negative,missed,998.5,797.6,,,,,998.5,797.6,,27.0,office,1608 px from window mark=None width=30.0 room=bath
+2,example_09,1,false_negative,missed,928.5,2698.6,,,,,928.5,2698.6,,27.0,music room / adu bedroom,963 px from window mark=None width=30.0 room=bath
+2,example_09,1,false_negative,missed,928.5,2783.3,,,,,928.5,2783.3,,27.0,music room / adu bedroom,1008 px from window mark=None width=30.0 room=bath
+2,example_09,1,false_negative,missed,2262.4,2912.7,,,,,2262.4,2912.7,,27.0,hangout / adu bedroom,861 px from window mark=None width=30.0 room=bath
+2,example_09,2,false_positive,no_nearby_reference,1829.5,1362.5,,,26.0,closet,,,,,,327 px from window mark=None width=18.0 room=living room
+2,example_09,2,false_negative,missed,1369.0,1400.2,,,,,1369.0,1400.2,,27.0,mudroom,462 px from window mark=None width=26.0 room=closet
+2,example_09,2,false_negative,missed,2449.6,2912.7,,,,,2449.6,2912.7,,27.0,hangout / adu bedroom,1670 px from window mark=None width=26.0 room=closet
+2,example_09,2,false_negative,missed,2580.8,589.0,,,,,2580.8,589.0,,28.0,kitchen,1078 px from window mark=None width=26.0 room=closet
+2,example_09,2,false_negative,missed,1539.5,1042.2,,,,,1539.5,1042.2,,18.0,living room,432 px from window mark=None width=26.0 room=closet
+2,example_09,2,false_negative,missed,1539.5,1211.8,,,,,1539.5,1211.8,,18.0,living room,327 px from window mark=None width=26.0 room=closet
+2,example_10,1,false_positive,no_nearby_reference,649.0,1862.0,,,36.0,retail,,,,,,84 px from window mark=None width=22.0 room=retail
+2,example_10,1,false_negative,missed,752.0,515.0,,,,,752.0,515.0,,30.0,hall,1351 px from window mark=None width=36.0 room=retail
+2,example_10,1,false_negative,missed,721.0,1906.0,,,,,721.0,1906.0,,22.0,retail,84 px from window mark=None width=36.0 room=retail
+2,example_10,1,false_negative,missed,756.0,1974.0,,,,,756.0,1974.0,,30.0,retail,155 px from window mark=None width=36.0 room=retail
+2,example_10,2,false_positive,no_nearby_reference,151.0,539.5,,,30.0,hall,,,,,,194 px from window mark=None width=24.0 room=ada bath
+2,example_10,2,false_negative,missed,479.0,2007.0,,,,,479.0,2007.0,,25.0,retail,1504 px from window mark=None width=30.0 room=hall
+2,example_10,2,false_negative,missed,546.0,1974.0,,,,,546.0,1974.0,,30.0,retail,1488 px from window mark=None width=30.0 room=hall
+2,example_10,2,false_negative,missed,756.0,1974.0,,,,,756.0,1974.0,,30.0,retail,1557 px from window mark=None width=30.0 room=hall
+4,example_03,1,false_negative,missed,452.5,1119.4,,,,,452.5,1119.4,,28.0,bedroom,
+4,example_05,2,false_negative,assembly_collapsed,1920.0,1890.0,,,,,1920.0,1890.0,1,69.0,gallery,0 px from window mark=3 width=174.5 room=gallery
+4,example_06,2,false_negative,assembly_collapsed,2492.0,676.0,,,,,2492.0,676.0,,42.0,living room,0 px from window mark=None width=38.0 room=living room
+4,example_07,2,false_negative,missed,1587.0,272.0,,,,,1587.0,272.0,101,20.0,pwr.,
+4,example_07,2,false_negative,missed,1965.5,2084.4,,,,,1965.5,2084.4,105,30.0,entry,
+4,example_08,1,false_negative,assembly_collapsed,2207.8,2338.5,,,,,2207.8,2338.5,TW1,83.5,great room,0 px from window mark=W5 width=83.5 room=great room
+4,example_08,1,false_negative,assembly_collapsed,808.3,1412.0,,,,,808.3,1412.0,TW1,83.5,great room,0 px from window mark=W3 width=61.0 room=great room
+4,example_08,1,false_negative,assembly_collapsed,2306.63,2220.0,,,,,2306.63,2220.0,TW2,77.0,great room,0 px from window mark=W4 width=59.0 room=great room
+4,example_08,2,false_negative,assembly_collapsed,1498.1,2338.5,,,,,1498.1,2338.5,TW1,83.5,great room,0 px from window mark=W5 width=83.5 room=great room
+4,example_08,2,false_negative,assembly_collapsed,1534.6,2338.5,,,,,1534.6,2338.5,TW1,83.5,great room,0 px from window mark=W5 width=83.5 room=great room
+4,example_08,2,false_negative,assembly_collapsed,1607.5,2338.5,,,,,1607.5,2338.5,TW1,83.5,great room,0 px from window mark=W5 width=83.5 room=great room
+4,example_08,2,false_negative,assembly_collapsed,2207.8,2338.5,,,,,2207.8,2338.5,TW1,83.5,great room,0 px from window mark=W5 width=83.5 room=great room
+4,example_08,2,false_negative,assembly_collapsed,2223.6,1412.0,,,,,2223.6,1412.0,TW1,83.5,great room,0 px from window mark=W3 width=61.0 room=great room
+4,example_08,2,false_negative,assembly_collapsed,1778.3,1412.0,,,,,1778.3,1412.0,TW1,83.5,great room,0 px from window mark=TW1 width=83.5 room=great room
+4,example_08,2,false_negative,missed,2334.0,1990.0,,,,,2334.0,1990.0,TW2,77.0,great room,
+4,example_09,2,false_negative,missed,1595.1,309.5,,,,,1595.1,309.5,,35.0,laundry,
+4,example_10,1,false_negative,missed,546.0,1974.0,,,,,546.0,1974.0,,30.0,retail,
+4,example_10,1,false_negative,missed,575.0,1906.0,,,,,575.0,1906.0,,22.0,retail,
+4,example_10,1,false_negative,missed,721.0,1906.0,,,,,721.0,1906.0,,22.0,retail,
+4,example_10,2,false_negative,missed,575.0,1906.0,,,,,575.0,1906.0,,22.0,retail,
+4,example_10,2,false_negative,missed,721.0,1906.0,,,,,721.0,1906.0,,22.0,retail,
+5,example_01,1,field_error,room:wrong,933.6,924.7,62.857366,F,36.0,bedroom,891.0,970.92,F,36.0,sport court,
+5,example_01,1,field_error,mark:wrong,1141.63,165.1,63.843685,I,40.0,tv room,1180.82,215.5,A,40.0,tv room,
+5,example_01,1,field_error,width:wrong,667.33,745.37,28.930581,K,48.0,art studio,651.37,769.5,K,36.0,art studio,
+5,example_01,1,field_error,width:wrong,206.93,2690.42,28.809764,I,54.0,garage,222.5,2666.18,I,48.0,garage,
+5,example_01,1,field_error,room:wrong,1230.0,207.1,49.892208,A,40.0,garage,1180.82,215.5,A,40.0,tv room,
+5,example_01,1,field_error,width:wrong,3913.34,1530.81,67.270216,L,54.0,bathroom 2,3974.0,1501.73,L,60.0,bathroom 2,
+5,example_01,1,field_error,width:wrong,206.93,2690.42,28.809764,I,54.0,garage,222.5,2666.18,I,48.0,garage,
+5,example_01,1,false_positive,extra_unit,178.65,2682.36,,I,48.0,garage,,,,,,47 px from window mark=I width=48.0 room=garage
+5,example_01,1,false_positive,no_nearby_reference,2726.5,1715.0,,105B,32.0,pantry,,,,,,498 px from window mark=E width=36.0 room=entry
+5,example_01,1,false_positive,extra_unit,2090.76,2081.45,,E,36.0,entry,,,,,,81 px from window mark=E width=36.0 room=entry
+5,example_01,1,false_negative,missed,2071.0,2176.47,,,,,2071.0,2176.47,D,36.0,mudroom,97 px from window mark=E width=36.0 room=entry
+5,example_01,2,field_error,room:wrong,431.84,2257.98,18.430011,J,36.0,living room,438.91,2275.0,J,36.0,garage,
+5,example_01,2,field_error,room:wrong,4004.05,680.53,52.42675,B,24.0,bedroom,3974.0,723.49,B,24.0,primary bathroom,
+5,example_01,2,field_error,width:wrong,1182.48,220.77,5.52526,A,46.0,tv room,1180.82,215.5,A,40.0,tv room,
+5,example_01,2,field_error,mark:wrong,1160.06,223.0,22.073233,B,40.0,tv room,1180.82,215.5,A,40.0,tv room,
+5,example_01,2,field_error,room:wrong,1753.41,441.74,79.078415,B,24.0,kitchen,1675.0,452.0,B,24.0,bathroom 3,
+5,example_01,2,field_error,room:wrong,878.59,1461.84,21.088163,F,36.0,garage,891.0,1444.79,F,36.0,sport court,
+5,example_01,2,field_error,width:wrong,3968.53,969.15,12.141931,B,36.0,primary bathroom,3974.0,979.99,B,24.0,primary bathroom,
+5,example_01,2,field_error,room:wrong,3953.84,568.41,27.558841,B,24.0,kitchen,3974.0,587.2,B,24.0,primary bathroom,
+5,example_01,2,field_error,width:wrong,3898.54,1587.76,77.548633,B,30.0,bathroom 2,3822.31,1602.0,B,24.0,bathroom 2,
+5,example_01,2,field_error,width:wrong,190.16,2680.01,35.173065,I,54.0,garage,222.5,2666.18,I,48.0,garage,
+5,example_01,2,field_error,mark:wrong,1160.06,223.0,22.073233,B,40.0,tv room,1180.82,215.5,A,40.0,tv room,
+5,example_01,2,false_positive,no_nearby_reference,3436.0,384.0,,110B,185.0,primary bedroom,,,,,,575 px from window mark=B width=24.0 room=primary bathroom
+5,example_01,2,false_positive,extra_unit,1259.85,202.66,,A,34.0,tv room,,,,,,80 px from window mark=A width=40.0 room=tv room
+5,example_01,2,false_positive,no_nearby_reference,646.0,215.5,,118A,168.0,art studio,,,,,,535 px from window mark=A width=40.0 room=tv room
+5,example_01,2,false_positive,extra_unit,1259.85,202.66,,A,34.0,tv room,,,,,,80 px from window mark=A width=40.0 room=tv room
+5,example_02,1,field_error,room:wrong,2962.07,1056.2,53.026643,,72.0,kitchen,3015.0,1053.0,,72.0,bedroom 2,
+5,example_02,1,field_error,mark:invented,237.27,2395.1,66.935513,W12,38.0,living,195.0,2447.0,,38.0,living,
+5,example_02,1,field_error,room:wrong,426.15,1111.55,75.805838,W14,72.0,kitchen,378.0,1053.0,W14,72.0,living,
+5,example_02,1,false_positive,mislocated,1079.74,2384.47,,,60.0,kitchen,,,,,,106 px from window mark=None width=48.0 room=kitchen
+5,example_02,1,false_negative,missed,4324.0,2137.0,,,,,4324.0,2137.0,W05,24.0,adu bath,3254 px from window mark=None width=60.0 room=kitchen
+5,example_02,1,false_negative,mislocated,994.0,2447.0,,,,,994.0,2447.0,,48.0,kitchen,106 px from window mark=None width=60.0 room=kitchen
+5,example_02,2,field_error,room:wrong,3582.58,661.99,54.396107,W06,36.0,living room,3548.0,620.0,W06,36.0,adu bedroom+ living,
+5,example_02,2,field_error,mark:invented,2116.98,2583.88,63.630926,W12,36.0,bath,2058.0,2560.0,,36.0,bath,
+5,example_02,2,field_error,mark:invented,2930.75,1046.89,84.471265,W05,72.0,bedroom 2,3015.0,1053.0,,72.0,bedroom 2,
+5,example_02,2,field_error,room:wrong,3441.04,700.65,45.350018,W10,48.0,garage,3441.0,746.0,W10,48.0,adu bedroom+ living,
+5,example_02,2,field_error,width:wrong,2273.12,1115.98,94.251232,,66.0,bedroom 1,2203.0,1053.0,,72.0,bedroom 1,
+5,example_02,2,field_error,width:wrong,2970.3,2645.54,58.525735,,78.0,primary bedroom,2921.0,2614.0,,72.0,primary bedroom,
+5,example_02,2,field_error,mark:wrong,4241.11,2183.21,94.90056,W12,24.0,adu bath,4324.0,2137.0,W05,24.0,adu bath,
+5,example_02,2,false_positive,no_nearby_reference,4090.0,1873.5,,D07,,adu bath,,,,,,352 px from window mark=W05 width=24.0 room=adu bath
+5,example_02,2,false_positive,no_nearby_reference,3307.0,2180.0,,D05,30.0,primary closet,,,,,,531 px from window mark=W12 width=60.0 room=office
+5,example_03,1,field_error,mark:invented,613.22,548.88,27.103372,W01,24.0,bath,607.0,522.5,,24.0,bath,
+5,example_03,1,field_error,room:wrong,412.02,923.22,45.779196,,28.0,garage,452.5,944.6,,28.0,bedroom,
+5,example_03,1,field_error,room:wrong,3121.0,520.47,43.191213,,28.0,bedroom,3159.0,541.0,,28.0,garage,
+5,example_03,1,field_error,width:wrong,1394.84,515.87,12.638611,,22.0,living room,1405.6,522.5,,28.0,living room,
+5,example_03,1,field_error,width:wrong,651.83,1197.16,25.790017,,36.0,bedroom,630.1,1211.05,,48.0,bedroom,
+5,example_03,1,field_error,room:wrong,1031.66,1015.02,49.620681,,30.0,living room,1071.2,1045.0,,30.0,dining,
+5,example_03,1,field_error,width:wrong,574.02,1203.2,35.11775,,48.0,bedroom,592.6,1233.0,,36.0,bedroom,
+5,example_03,1,field_error,mark:invented,3285.41,516.9,45.854009,W01,28.0,garage,3246.4,541.0,,28.0,garage,
+5,example_03,1,false_positive,no_nearby_reference,2557.0,620.0,,,24.0,garage,,,,,,521 px from window mark=None width=28.0 room=garage
+5,example_03,1,false_positive,extra_unit,1611.75,514.49,,,28.0,living room,,,,,,32 px from window mark=None width=28.0 room=living room
+5,example_03,1,false_positive,extra_unit,1394.84,515.87,,,22.0,living room,,,,,,13 px from window mark=None width=28.0 room=living room
+5,example_03,1,false_positive,extra_unit,840.92,1260.09,,,36.0,bedroom,,,,,,36 px from window mark=None width=36.0 room=bedroom
+5,example_03,1,false_positive,extra_unit,1187.96,1047.08,,,30.0,dining,,,,,,23 px from window mark=None width=30.0 room=dining
+5,example_03,1,false_positive,extra_unit,1091.0,975.0,,,24.0,dining,,,,,,73 px from window mark=None width=30.0 room=dining
+5,example_03,1,false_positive,extra_unit,1514.39,503.88,,,28.0,living room,,,,,,28 px from window mark=None width=28.0 room=living room
+5,example_03,1,false_positive,extra_unit,3021.58,566.94,,,28.0,garage,,,,,,56 px from window mark=None width=28.0 room=garage
+5,example_03,1,false_negative,missed,452.5,1032.0,,,,,452.5,1032.0,,28.0,bedroom,450 px from window mark=None width=36.0 room=bedroom
+5,example_03,2,field_error,mark:invented,1493.57,539.22,16.729713,W01,28.0,living room,1493.0,522.5,,28.0,living room,
+5,example_03,2,field_error,mark:invented,3159.76,537.86,3.230666,W01,28.0,garage,3159.0,541.0,,28.0,garage,
+5,example_03,2,field_error,mark:invented,816.26,1264.62,31.640544,W01,36.0,bedroom,817.4,1233.0,,36.0,bedroom,
+5,example_03,2,false_positive,extra_unit,1610.02,533.42,,,28.0,living room,,,,,,32 px from window mark=None width=28.0 room=living room
+5,example_03,2,false_positive,extra_unit,1493.57,539.22,,W01,28.0,living room,,,,,,17 px from window mark=None width=28.0 room=living room
+5,example_03,2,false_positive,extra_unit,3159.76,537.86,,W01,28.0,garage,,,,,,3 px from window mark=None width=28.0 room=garage
+5,example_03,2,false_positive,extra_unit,471.51,979.43,,,28.0,bedroom,,,,,,40 px from window mark=None width=28.0 room=bedroom
+5,example_03,2,false_positive,extra_unit,840.31,1207.75,,,48.0,bedroom,,,,,,34 px from window mark=None width=36.0 room=bedroom
+5,example_03,2,false_positive,extra_unit,816.26,1264.62,,W01,36.0,bedroom,,,,,,32 px from window mark=None width=36.0 room=bedroom
+5,example_03,2,false_positive,extra_unit,433.35,1094.91,,,28.0,bedroom,,,,,,31 px from window mark=None width=28.0 room=bedroom
+5,example_03,2,false_positive,extra_unit,1091.0,975.0,,,24.0,dining,,,,,,73 px from window mark=None width=30.0 room=dining
+5,example_03,2,false_positive,extra_unit,491.22,1064.1,,,28.0,bedroom,,,,,,50 px from window mark=None width=28.0 room=bedroom
+5,example_03,2,false_positive,no_nearby_reference,834.5,785.5,,,18.0,cl,,,,,,348 px from window mark=None width=24.0 room=bath
+5,example_03,2,false_positive,extra_unit,534.8,1261.97,,,36.0,bedroom,,,,,,65 px from window mark=None width=36.0 room=bedroom
+5,example_04,1,field_error,room:wrong,989.87,581.02,23.124085,N114,51.25,hall,983.0,603.1,N114,51.25,kitchen,
+5,example_04,1,field_error,mark:wrong;width:wrong,2292.8,2126.79,6.422935,N107,38.5,office,2294.1,2120.5,N108,75.75,office,
+5,example_04,1,field_error,mark:wrong;width:wrong,2312.05,2101.86,21.082507,N108,87.75,office,2321.9,2120.5,N107,38.5,office,
+5,example_04,1,field_error,width:wrong,944.13,1625.35,43.554557,N112,73.375,living,983.0,1645.0,N112,61.375,living,
+5,example_04,1,field_error,room:wrong,2712.6,684.07,36.433019,N101,36.0,bedroom,2684.0,661.5,N101,36.0,primary bedroom,
+5,example_04,1,field_error,mark:wrong,2701.73,808.66,53.756753,N111,36.0,primary bedroom,2750.0,785.0,N104,36.0,primary bedroom,
+5,example_04,1,field_error,mark:wrong,1208.81,1791.01,32.28294,N105,68.5,living,1221.9,1761.5,N110,68.5,living,
+5,example_04,1,field_error,mark:wrong,955.28,671.85,49.449984,N115,51.25,kitchen,983.0,630.9,N113,51.25,kitchen,
+5,example_04,1,false_positive,no_nearby_reference,2046.5,755.0,,N101,36.0,entry,,,,,,170 px from window mark=N116 width=36.0 room=primary bedroom
+5,example_04,1,false_positive,no_nearby_reference,2354.0,1616.0,,N109,57.25,closet / av,,,,,,362 px from window mark=N109 width=71.25 room=stairs
+5,example_04,2,field_error,width:wrong,974.71,656.98,27.365864,N113,45.25,kitchen,983.0,630.9,N113,51.25,kitchen,
+5,example_04,2,field_error,mark:wrong,1031.37,594.9,49.060136,N115,51.25,kitchen,983.0,603.1,N114,51.25,kitchen,
+5,example_04,2,field_error,width:wrong,2720.44,673.47,38.355632,N101,48.0,primary bedroom,2684.0,661.5,N101,36.0,primary bedroom,
+5,example_04,2,field_error,mark:wrong,2086.65,943.91,44.847638,N110,36.0,primary bedroom,2116.0,910.0,N116,36.0,primary bedroom,
+5,example_04,2,field_error,room:wrong,984.01,1671.87,26.888975,N112,61.375,garage,983.0,1645.0,N112,61.375,living,
+5,example_04,2,field_error,room:wrong,2697.05,2091.75,35.050892,N106,38.5,hall,2677.0,2120.5,N106,38.5,primary bath,
+5,example_04,2,field_error,width:wrong,2775.53,802.44,30.91819,N104,42.0,primary bedroom,2750.0,785.0,N104,36.0,primary bedroom,
+5,example_04,2,field_error,mark:wrong,2268.39,2096.56,35.130154,N112,75.75,office,2294.1,2120.5,N108,75.75,office,
+5,example_04,2,false_positive,no_nearby_reference,2116.5,1820.0,,N102,121.5,office,,,,,,235 px from window mark=N109 width=71.25 room=stairs
+5,example_04,2,false_positive,no_nearby_reference,1992.0,941.0,,NS4,40.0,entry,,,,,,128 px from window mark=N116 width=36.0 room=primary bedroom
+5,example_05,1,field_error,width:assembly,2400.65,1784.35,65.650933,2,24.0,foyer,2335.0,1784.0,2,12.0,foyer,
+5,example_05,1,field_error,mark:wrong,2463.13,1846.06,60.009003,6,174.5,gallery,2504.0,1890.0,3,174.5,gallery,
+5,example_05,1,field_error,mark:wrong,1105.82,1806.67,50.752353,3,36.0,butler's pantry,1149.0,1780.0,14,36.0,butler's pantry,
+5,example_05,1,field_error,room:wrong,1402.48,2399.04,65.993575,12,133.0,kitchen,1339.0,2381.0,12,133.0,family room,
+5,example_05,1,field_error,room:wrong,1920.8,1888.82,1.425623,3,174.5,kitchen,1920.0,1890.0,3,174.5,gallery,
+5,example_05,1,field_error,mark:wrong;width:wrong;room:wrong,1920.8,1888.82,1.425623,3,174.5,kitchen,1920.0,1890.0,1,69.0,gallery,
+5,example_05,1,field_error,width:wrong,2176.45,2561.03,55.967342,9,187.5,living room,2211.0,2517.0,9,193.5,living room,
+5,example_05,1,field_error,room:wrong,3785.69,1598.73,5.410083,5,,garage,3790.0,1602.0,5,,master bath,
+5,example_05,1,false_positive,extra_unit,2164.21,2480.34,,9,187.75,living room,,,,,,59 px from window mark=9 width=187.75 room=living room
+5,example_05,1,false_positive,extra_unit,2164.21,2480.34,,9,187.75,living room,,,,,,59 px from window mark=9 width=187.75 room=living room
+5,example_05,1,false_positive,extra_unit,1985.65,1935.48,,1,69.0,gallery,,,,,,80 px from window mark=1 width=69.0 room=gallery
+5,example_05,1,false_positive,no_nearby_reference,3729.5,1395.0,,,84.0,,,,,,,216 px from window mark=5 width=None room=master bath
+5,example_05,2,field_error,room:wrong,2237.9,1814.94,44.288527,3,220.0,kitchen,2211.5,1850.5,3,220.0,foyer,
+5,example_05,2,field_error,mark:wrong,1295.14,2328.89,59.042795,9,32.0,family room,1240.0,2350.0,13,32.0,family room,
+5,example_05,2,field_error,width:wrong,2985.41,2062.97,48.074827,6,148.0,sitting area,3030.0,2045.0,6,136.0,sitting area,
+5,example_05,2,field_error,room:wrong,2830.12,2123.32,55.14886,7,201.0,living room,2873.0,2158.0,7,201.0,sitting area,
+5,example_05,2,field_error,mark:wrong,1444.32,2351.71,1.739684,10,32.0,kitchen,1444.0,2350.0,11,32.0,kitchen,
+5,example_05,2,field_error,mark:wrong;width:assembly,2211.0,2517.0,0.0,6,561.75,living room,2211.0,2517.0,9,193.5,living room,
+5,example_05,2,false_positive,extra_unit,2237.9,1814.94,,3,220.0,kitchen,,,,,,44 px from window mark=3 width=220.0 room=foyer
+5,example_05,2,false_positive,extra_unit,2156.39,2479.58,,9,187.75,living room,,,,,,66 px from window mark=9 width=187.75 room=living room
+5,example_05,2,false_positive,extra_unit,3762.5,1601.5,,,32.0,master bath,,,,,,28 px from window mark=5 width=None room=master bath
+5,example_05,2,false_positive,extra_unit,2246.93,2495.35,,9,193.5,living room,,,,,,42 px from window mark=9 width=187.75 room=living room
+5,example_05,2,false_positive,extra_unit,2246.93,2495.35,,9,193.5,living room,,,,,,42 px from window mark=9 width=187.75 room=living room
+5,example_06,1,field_error,mark:invented,2476.83,713.86,40.786131,3,38.0,living room,2492.0,676.0,,38.0,living room,
+5,example_06,1,field_error,room:wrong,918.28,1286.88,79.355484,5,27.0,hall,853.0,1332.0,5,27.0,family room,
+5,example_06,1,field_error,room:wrong,3605.75,859.46,72.923481,,24.0,living room,3540.0,891.0,,24.0,bedroom 1,
+5,example_06,1,field_error,width:wrong,3830.87,1072.69,51.520413,,54.0,3-car garage,3871.0,1105.0,,48.0,3-car garage,
+5,example_06,1,field_error,room:wrong,3056.29,742.85,47.001985,,36.0,garage,3010.0,751.0,,36.0,living room,
+5,example_06,1,field_error,width:wrong,733.95,1703.46,27.053911,,42.0,den,709.0,1693.0,,36.0,den,
+5,example_06,1,field_error,width:wrong,2301.13,722.85,36.907986,,29.0,living room,2325.0,751.0,,35.0,living room,
+5,example_06,1,field_error,mark:invented,1998.85,2237.42,62.645502,4,30.0,kitchen,1952.9,2280.0,,30.0,kitchen,
+5,example_06,1,field_error,mark:invented,2794.93,687.67,58.250955,4,42.0,living room,2852.0,676.0,,42.0,living room,
+5,example_06,1,field_error,width:wrong,3251.09,843.09,11.785423,,42.0,bedroom 1,3245.0,833.0,,30.0,bedroom 1,
+5,example_06,1,false_positive,no_nearby_reference,3844.0,1923.0,,,96.0,3-car garage,,,,,,387 px from window mark=None width=24.0 room=mud room
+5,example_06,2,field_error,width:wrong,1758.0,1324.51,59.758682,6,30.0,dining room,1716.0,1282.0,6,24.0,dining room,
+5,example_06,2,field_error,width:wrong,2733.38,1812.43,33.914588,1,24.0,entry,2701.5,1824.0,1,30.0,entry,
+5,example_06,2,field_error,room:wrong,1938.37,820.36,23.769445,9,72.0,hall,1958.5,833.0,9,72.0,dining room,
+5,example_06,2,field_error,width:wrong,2463.65,2250.16,27.832501,2,18.0,kitchen,2491.0,2245.0,2,24.0,kitchen,
+5,example_06,2,field_error,room:wrong,2550.39,2112.84,45.605238,1,48.0,living room,2539.0,2157.0,1,48.0,kitchen,
+5,example_06,2,field_error,mark:invented,621.76,1733.88,54.977013,2,36.0,den,585.0,1693.0,,36.0,den,
+5,example_06,2,field_error,width:wrong,863.05,1493.19,75.943127,4,84.0,family room,798.0,1454.0,4,72.0,family room,
+5,example_06,2,field_error,width:wrong,3071.59,720.72,68.630944,,30.0,living room,3010.0,751.0,,36.0,living room,
+5,example_06,2,field_error,room:wrong,2105.57,2283.08,58.551066,,30.0,living room,2047.1,2280.0,,30.0,kitchen,
+5,example_06,2,field_error,mark:invented,3071.75,781.27,68.770164,1,36.0,living room,3010.0,751.0,,36.0,living room,
+5,example_06,2,field_error,mark:invented,3863.58,1148.08,43.714332,7,48.0,3-car garage,3871.0,1105.0,,48.0,3-car garage,
+5,example_06,2,field_error,room:wrong,3306.71,2070.06,75.404162,,24.0,hall,3238.0,2039.0,,24.0,powder room,
+5,example_06,2,field_error,width:wrong,1658.91,860.74,60.920076,7,18.0,dining room,1716.0,882.0,7,24.0,dining room,
+5,example_06,2,field_error,room:wrong,1913.16,2251.79,48.734707,,30.0,garage,1952.9,2280.0,,30.0,kitchen,
+5,example_06,2,field_error,width:wrong,1751.3,790.61,56.7292,8,42.0,dining room,1789.0,833.0,8,36.0,dining room,
+5,example_06,2,field_error,width:wrong,3297.66,870.01,64.364708,,42.0,bedroom 1,3245.0,833.0,,30.0,bedroom 1,
+5,example_06,2,false_positive,no_nearby_reference,3231.0,1446.0,,,32.0,cl.,,,,,,593 px from window mark=None width=24.0 room=powder room
+5,example_06,2,false_positive,no_nearby_reference,3374.5,1387.5,,i2,32.0,bath 1,,,,,,523 px from window mark=None width=24.0 room=bedroom 1
+5,example_06,2,false_positive,extra_unit,2836.59,704.97,,9,42.0,living room,,,,,,33 px from window mark=None width=42.0 room=living room
+5,example_06,2,false_positive,extra_unit,2282.34,765.57,,,35.0,living room,,,,,,45 px from window mark=None width=35.0 room=living room
+5,example_06,2,false_positive,extra_unit,2557.58,690.51,,,38.0,living room,,,,,,67 px from window mark=None width=42.0 room=living room
+5,example_07,1,field_error,mark:wrong,1694.33,3039.27,46.981037,100A,28.0,bedroom,1649.4,3053.0,113A,28.0,bedroom,
+5,example_07,1,field_error,room:wrong,2399.2,653.24,79.285595,103,36.0,garage,2374.5,577.9,103,36.0,butler,
+5,example_07,1,field_error,mark:wrong,2056.3,1272.14,18.243563,100A,59.25,kitchen/living,2074.5,1273.4,104A,59.25,kitchen/living,
+5,example_07,1,field_error,room:wrong,2210.7,2272.37,44.677476,114,48.0,living room,2255.3,2275.0,114,48.0,hallway,
+5,example_07,1,field_error,mark:wrong,426.82,2799.96,18.683094,103,28.0,primary bath,445.5,2800.3,110A,28.0,primary bath,
+5,example_07,1,field_error,room:wrong,1493.22,3063.05,48.47328,112,30.0,kitchen,1445.8,3053.0,112,30.0,bath,
+5,example_07,1,field_error,width:wrong,3257.83,2636.91,19.116197,117,46.0,garage,3265.5,2619.4,117,40.0,garage,
+5,example_07,1,field_error,mark:wrong,534.36,2304.18,34.757014,105,30.0,primary bedroom,551.6,2274.0,108A,30.0,primary bedroom,
+5,example_07,1,field_error,mark:wrong,2119.34,1726.48,58.441218,103,59.25,kitchen/living,2074.5,1689.0,104C,59.25,kitchen/living,
+5,example_07,1,field_error,room:wrong,2024.51,3015.97,44.351652,113B,28.0,living room,2000.1,3053.0,113B,28.0,bedroom,
+5,example_07,1,field_error,mark:wrong,1609.45,241.67,37.734751,112,20.0,pwr.,1587.0,272.0,101,20.0,pwr.,
+5,example_07,1,field_error,width:wrong,2011.17,2132.61,66.407477,105,36.0,entry,1965.5,2084.4,105,30.0,entry,
+5,example_07,1,false_positive,no_nearby_reference,2070.0,779.0,,103B,34.0,butler,,,,,,350 px from window mark=103 width=36.0 room=butler
+5,example_07,1,false_positive,no_nearby_reference,2367.0,2361.0,,114,36.0,hallway,,,,,,141 px from window mark=114 width=48.0 room=hallway
+5,example_07,2,field_error,mark:wrong,815.71,236.67,58.168488,117,24.0,family,769.5,272.0,100A,24.0,family,
+5,example_07,2,field_error,width:wrong,857.89,3059.81,13.528939,110B,24.0,primary bath,846.2,3053.0,110B,18.0,primary bath,
+5,example_07,2,field_error,mark:wrong,2277.43,2311.49,42.676188,101,48.0,hallway,2255.3,2275.0,114,48.0,hallway,
+5,example_07,2,field_error,room:wrong,1213.91,2140.13,30.245744,105,73.25,garage,1242.5,2150.0,105,73.25,entry,
+5,example_07,2,false_positive,no_nearby_reference,2256.0,2828.5,,116,36.0,utility,,,,,,340 px from window mark=113B width=28.0 room=bedroom
+5,example_07,2,false_negative,missed,2374.5,606.7,,,,,2374.5,606.7,103,36.0,butler,2225 px from window mark=116 width=36.0 room=utility
+5,example_07,2,false_negative,missed,2074.5,1481.3,,,,,2074.5,1481.3,104B,59.25,kitchen/living,1359 px from window mark=116 width=36.0 room=utility
+5,example_07,2,false_negative,missed,2000.1,3053.0,,,,,2000.1,3053.0,113B,28.0,bedroom,340 px from window mark=116 width=36.0 room=utility
+5,example_08,1,field_error,width:wrong,856.61,1382.02,56.856455,TW1,95.5,great room,808.3,1412.0,TW1,83.5,great room,
+5,example_08,1,field_error,width:wrong,1590.7,2311.4,31.884949,W5,95.5,great room,1607.5,2338.5,W5,83.5,great room,
+5,example_08,1,field_error,room:wrong,2348.2,2178.92,43.465002,W4,59.0,bedroom,2334.0,2220.0,W4,59.0,great room,
+5,example_08,1,field_error,width:wrong,571.2,1242.5,57.546242,W2,51.0,bridge,513.8,1238.4,W2,45.0,bridge,
+5,example_08,1,field_error,room:wrong,901.12,2327.31,56.342386,W5,83.5,living room,845.9,2338.5,W5,83.5,great room,
+5,example_08,1,field_error,width:wrong,1509.25,2299.41,40.649116,TW1,89.5,great room,1498.1,2338.5,TW1,83.5,great room,
+5,example_08,1,field_error,mark:wrong;width:assembly,1257.2,1412.0,0.0,SD1,168.0,great room,1257.2,1412.0,TW1,83.5,great room,
+5,example_08,1,field_error,room:wrong,1523.54,2315.15,34.531378,W5,83.5,garage,1498.1,2338.5,W5,83.5,great room,
+5,example_08,1,field_error,room:wrong,797.16,1448.63,38.286505,W3,61.0,kitchen,808.3,1412.0,W3,61.0,great room,
+5,example_08,1,field_error,mark:wrong,1552.29,2360.85,29.147669,TW1,83.5,great room,1571.0,2338.5,W5,83.5,great room,
+5,example_08,1,field_error,width:wrong,381.51,1123.05,14.597075,W2,57.0,bridge,395.9,1120.6,W2,45.0,bridge,
+5,example_08,1,field_error,room:wrong,653.29,2237.04,71.245015,TW2,77.0,living room,709.0,2192.63,TW2,77.0,great room,
+5,example_08,1,field_error,mark:wrong;width:assembly,1778.3,1412.0,0.0,SD1,168.0,great room,1778.3,1412.0,TW1,83.5,great room,
+5,example_08,1,field_error,mark:wrong;width:wrong,2236.82,1427.71,20.532231,TW1,83.5,great room,2223.6,1412.0,W3,61.0,great room,
+5,example_08,1,field_error,mark:wrong,1285.36,1390.1,35.673458,W1,83.5,great room,1257.2,1412.0,TW1,83.5,great room,
+5,example_08,1,false_positive,extra_unit,1285.36,1390.1,,W1,83.5,great room,,,,,,36 px from window mark=TW1 width=83.5 room=great room
+5,example_08,1,false_positive,extra_unit,1204.46,1441.55,,TW1,83.5,great room,,,,,,60 px from window mark=TW1 width=83.5 room=great room
+5,example_08,1,false_positive,extra_unit,2174.92,1451.39,,W3,61.0,great room,,,,,,63 px from window mark=W3 width=61.0 room=great room
+5,example_08,1,false_positive,extra_unit,2168.44,2380.77,,TW1,83.5,great room,,,,,,58 px from window mark=W5 width=83.5 room=great room
+5,example_08,1,false_positive,extra_unit,653.29,2237.04,,TW2,77.0,living room,,,,,,58 px from window mark=W4 width=59.0 room=great room
+5,example_08,1,false_positive,extra_unit,2254.4,2190.53,,TW2,77.0,great room,,,,,,60 px from window mark=W4 width=59.0 room=great room
+5,example_08,1,false_positive,extra_unit,1524.34,2384.59,,W5,83.5,great room,,,,,,47 px from window mark=W5 width=83.5 room=great room
+5,example_08,2,field_error,width:wrong,2728.85,998.24,3.682404,W9,88.0,stairway 2,2730.6,995.0,W9,82.0,stairway 2,
+5,example_08,2,field_error,room:wrong,765.58,2153.78,68.633949,TW2,77.0,hall,709.0,2192.63,TW2,77.0,great room,
+5,example_08,2,field_error,width:wrong,2358.75,2174.73,69.035261,TW2,89.0,great room,2306.63,2220.0,TW2,77.0,great room,
+5,example_08,2,field_error,room:wrong,693.96,2221.34,15.099576,W4,59.0,kitchen,709.0,2220.0,W4,59.0,great room,
+5,example_08,2,field_error,mark:wrong,1765.38,1408.22,13.461605,W5,83.5,great room,1778.3,1412.0,TW1,83.5,great room,
+5,example_08,2,field_error,mark:wrong,653.06,1597.18,10.0018,TW2,40.0,bridge,643.8,1593.4,W1,40.0,bridge,
+5,example_08,2,field_error,room:wrong,1484.48,2383.38,46.90116,TW1,83.5,living room,1498.1,2338.5,TW1,83.5,great room,
+5,example_08,2,field_error,mark:wrong,1571.72,2328.28,10.245331,W2,83.5,great room,1571.0,2338.5,W5,83.5,great room,
+5,example_08,2,field_error,width:wrong,781.57,1378.65,42.740091,W3,73.0,great room,808.3,1412.0,W3,61.0,great room,
+5,example_08,2,field_error,room:wrong,1512.76,2316.21,31.206245,W5,83.5,living room,1534.6,2338.5,W5,83.5,great room,
+5,example_08,2,field_error,width:wrong,3707.68,1875.11,43.785483,W10,42.0,tv room,3730.1,1837.5,W10,36.0,tv room,
+5,example_08,2,field_error,width:wrong,3757.11,1767.0,47.249043,W11,18.5,tv room,3789.5,1732.6,W11,24.5,tv room,
+5,example_08,2,field_error,mark:wrong;width:wrong,1471.63,2353.0,30.181301,TW1,95.5,great room,1498.1,2338.5,W5,83.5,great room,
+5,example_08,2,field_error,width:wrong,813.07,2377.5,50.978514,W5,89.5,great room,845.9,2338.5,W5,83.5,great room,
+5,example_08,2,field_error,room:wrong,1484.48,2383.38,67.277253,TW1,83.5,living room,1534.6,2338.5,TW1,83.5,great room,
+5,example_08,2,field_error,width:wrong,2202.32,1410.92,21.307388,W3,73.0,great room,2223.6,1412.0,W3,61.0,great room,
+5,example_08,2,false_positive,no_nearby_reference,3061.1,995.0,,SD2,108.0,tv room,,,,,,330 px from window mark=W9 width=82.0 room=stairway 2
+5,example_08,2,false_positive,no_nearby_reference,2870.0,1517.0,,D6,60.0,tv room,,,,,,351 px from window mark=W27 width=60.0 room=bath 3
+5,example_08,2,false_positive,extra_unit,765.58,2153.78,,TW2,77.0,hall,,,,,,69 px from window mark=W4 width=59.0 room=great room
+5,example_09,1,field_error,room:wrong,881.34,2349.55,62.720715,,27.0,bedroom,928.5,2390.9,,27.0,music room / adu bedroom,
+5,example_09,1,field_error,room:wrong,1281.92,274.6,60.011686,,35.0,garage,1233.1,309.5,,35.0,office,
+5,example_09,1,field_error,mark:invented,1027.15,414.72,45.993292,W1,27.0,office,998.5,450.7,,27.0,office,
+5,example_09,1,field_error,room:wrong,1377.31,1438.39,47.246547,,27.0,garage,1369.0,1484.9,,27.0,mudroom,
+5,example_09,1,field_error,room:wrong,912.04,2345.19,42.414145,,27.0,hall,928.5,2306.1,,27.0,music room / adu bedroom,
+5,example_09,1,field_error,room:wrong,2648.11,622.67,39.466657,,28.0,bedroom,2668.7,589.0,,28.0,kitchen,
+5,example_09,1,field_error,width:wrong,2496.95,2933.96,51.903854,,39.0,hangout / adu bedroom,2449.6,2912.7,,27.0,hangout / adu bedroom,
+5,example_09,1,field_error,room:wrong,2247.63,2882.15,33.933102,,27.0,hall,2262.4,2912.7,,27.0,hangout / adu bedroom,
+5,example_09,1,field_error,room:wrong,964.19,2956.89,48.468177,,27.0,bedroom,984.1,2912.7,,27.0,music room / adu bedroom,
+5,example_09,1,field_error,mark:invented,2401.99,2897.72,40.000856,W1,27.0,hangout / adu bedroom,2364.9,2912.7,,27.0,hangout / adu bedroom,
+5,example_09,1,field_error,width:wrong,2907.14,1898.88,17.519132,,33.0,craft room,2890.5,1893.4,,27.0,craft room,
+5,example_09,1,field_error,room:wrong,944.42,2776.8,17.195825,,27.0,bedroom,928.5,2783.3,,27.0,music room / adu bedroom,
+5,example_09,1,field_error,mark:invented,1324.18,1647.55,61.663238,W1,27.0,guest bedroom,1369.0,1689.9,,27.0,guest bedroom,
+5,example_09,1,field_error,mark:invented,1041.36,541.53,43.296149,W1,27.0,office,998.5,535.4,,27.0,office,
+5,example_09,1,field_error,room:wrong,2941.62,1973.52,51.333778,,27.0,bedroom,2890.5,1978.2,,27.0,craft room,
+5,example_09,1,field_error,width:wrong,1035.81,833.79,51.978382,,21.0,office,998.5,797.6,,27.0,office,
+5,example_09,1,false_positive,no_nearby_reference,2796.0,2546.0,,,168.0,hangout / adu bedroom,,,,,,504 px from window mark=None width=27.0 room=hangout / adu bedroom
+5,example_09,1,false_positive,no_nearby_reference,2797.0,1294.0,,,168.0,living room,,,,,,523 px from window mark=None width=27.0 room=craft room
+5,example_09,1,false_negative,missed,2580.8,589.0,,,,,2580.8,589.0,,28.0,kitchen,737 px from window mark=None width=168.0 room=living room
+5,example_09,2,field_error,room:wrong,884.23,2380.51,45.472904,,27.0,kitchen,928.5,2390.9,,27.0,music room / adu bedroom,
+5,example_09,2,field_error,width:wrong,1052.4,2902.29,19.424935,,33.0,music room / adu bedroom,1068.8,2912.7,,27.0,music room / adu bedroom,
+5,example_09,2,field_error,width:wrong,906.21,2708.29,24.305148,,33.0,music room / adu bedroom,928.5,2698.6,,27.0,music room / adu bedroom,
+5,example_09,2,field_error,width:wrong,2472.07,564.25,32.413383,,40.0,kitchen,2493.0,589.0,,28.0,kitchen,
+5,example_09,2,field_error,mark:invented,1417.48,1373.7,55.249981,W1,27.0,mudroom,1369.0,1400.2,,27.0,mudroom,
+5,example_09,2,field_error,width:wrong,964.51,769.97,43.80339,,39.0,office,998.5,797.6,,27.0,office,
+5,example_09,2,field_error,room:wrong,947.27,918.21,62.504952,,27.0,bedroom,998.5,882.4,,27.0,office,
+5,example_09,2,field_error,mark:invented,1032.47,2916.35,48.507519,W1,27.0,music room / adu bedroom,984.1,2912.7,,27.0,music room / adu bedroom,
+5,example_09,2,field_error,room:wrong,2284.36,557.09,45.446867,,16.0,hall,2252.0,589.0,,16.0,kitchen,
+5,example_09,2,field_error,width:wrong,1621.51,337.78,38.69427,,29.0,laundry,1595.1,309.5,,35.0,laundry,
+5,example_09,2,field_error,mark:invented,2453.33,2930.1,17.795306,W1,27.0,hangout / adu bedroom,2449.6,2912.7,,27.0,hangout / adu bedroom,
+5,example_09,2,field_error,room:wrong,1548.49,1199.65,15.114318,,18.0,bedroom,1539.5,1211.8,,18.0,living room,
+5,example_09,2,field_error,mark:invented,2685.99,615.49,31.633277,W1,28.0,kitchen,2668.7,589.0,,28.0,kitchen,
+5,example_09,2,field_error,mark:invented,2191.62,2917.17,14.715342,W1,27.0,hangout / adu bedroom,2177.6,2912.7,,27.0,hangout / adu bedroom,
+5,example_09,2,false_positive,no_nearby_reference,1829.5,1362.5,,,26.0,closet,,,,,,327 px from window mark=None width=18.0 room=living room
+5,example_09,2,false_positive,no_nearby_reference,2797.0,807.0,,,84.0,dining,,,,,,253 px from window mark=None width=28.0 room=kitchen
+5,example_10,1,field_error,mark:invented,518.48,510.25,15.23919,W1,24.0,ada bath,504.0,515.0,,24.0,ada bath,
+5,example_10,1,field_error,width:wrong,340.39,517.24,3.439433,,18.0,ada bath,343.0,515.0,,24.0,ada bath,
+5,example_10,1,field_error,mark:invented,710.3,1883.83,24.617045,W1,22.0,retail,721.0,1906.0,,22.0,retail,
+5,example_10,1,field_error,width:wrong,739.8,489.24,28.50294,,36.0,hall,752.0,515.0,,30.0,hall,
+5,example_10,1,field_error,room:wrong,273.26,1943.88,14.129473,,48.0,bedroom,260.0,1939.0,,48.0,retail,
+5,example_10,1,field_error,mark:invented,534.73,1946.61,29.617984,W1,30.0,retail,546.0,1974.0,,30.0,retail,
+5,example_10,1,field_error,width:wrong,495.66,2010.97,17.126485,,37.0,retail,479.0,2007.0,,25.0,retail,
+5,example_10,1,false_positive,no_nearby_reference,831.5,1062.5,,,30.0,storage,,,,,,553 px from window mark=None width=30.0 room=hall
+5,example_10,1,false_negative,missed,575.0,1906.0,,,,,575.0,1906.0,,22.0,retail,882 px from window mark=None width=30.0 room=storage
+5,example_10,2,field_error,mark:invented,247.61,1959.19,23.688567,W1,48.0,retail,260.0,1939.0,,48.0,retail,
+5,example_10,2,field_error,room:wrong,583.89,1930.93,26.46766,,22.0,living room,575.0,1906.0,,22.0,retail,
+5,example_10,2,field_error,room:wrong,547.44,1966.6,7.538806,,30.0,bedroom,546.0,1974.0,,30.0,retail,
+5,example_10,2,field_error,width:wrong,349.59,543.47,29.222748,,30.0,ada bath,343.0,515.0,,24.0,ada bath,
+5,example_10,2,field_error,width:wrong,756.7,1956.94,17.074355,,24.0,retail,756.0,1974.0,,30.0,retail,
+5,example_10,2,field_error,width:wrong,822.98,2003.04,4.956006,,31.0,retail,820.0,2007.0,,25.0,retail,
+5,example_10,2,field_error,width:wrong,494.0,2020.87,20.429804,,19.0,retail,479.0,2007.0,,25.0,retail,
+5,example_10,2,field_error,room:wrong,748.66,514.56,3.368857,,30.0,living room,752.0,515.0,,30.0,hall,
+5,example_10,2,field_error,room:wrong,511.25,526.37,13.484784,,24.0,living room,504.0,515.0,,24.0,ada bath,
+5,example_10,2,false_positive,no_nearby_reference,256.5,859.5,,,36.0,ada bath,,,,,,355 px from window mark=None width=24.0 room=ada bath
+5,example_10,2,false_positive,no_nearby_reference,345.0,96.5,,,32.0,storage,,,,,,419 px from window mark=None width=24.0 room=ada bath
+7,example_01,1,field_error,width:assembly,1172.93,216.66,7.974817,A,120.0,tv room,1180.82,215.5,A,40.0,tv room,
+7,example_01,1,field_error,width:wrong,3968.11,1503.04,6.033921,L,79.0,bathroom 2,3974.0,1501.73,L,60.0,bathroom 2,
+7,example_01,1,field_error,width:assembly,2412.5,2120.1,15.081446,E,72.0,entry,2423.7,2110.0,E,36.0,entry,
+7,example_01,1,false_negative,missed,3974.0,979.99,,,,,3974.0,979.99,B,24.0,primary bathroom,
+7,example_01,1,false_negative,missed,891.0,1680.66,,,,,891.0,1680.66,F,36.0,sport court,
+7,example_01,2,field_error,width:assembly,228.71,2676.45,12.001542,I,96.0,garage,222.5,2666.18,I,48.0,garage,
+7,example_01,2,field_error,width:assembly,224.18,2662.84,3.738716,I,96.0,garage,222.5,2666.18,I,48.0,garage,
+7,example_01,2,field_error,width:wrong,3965.82,1493.83,11.372001,L,79.0,bathroom 2,3974.0,1501.73,L,60.0,bathroom 2,
+7,example_01,2,field_error,width:assembly,1191.78,217.5,11.140987,A,120.0,tv room,1180.82,215.5,A,40.0,tv room,
+7,example_01,2,field_error,width:assembly,2173.3,2115.97,9.200049,E,72.0,entry,2166.3,2110.0,E,36.0,entry,
+7,example_01,2,false_negative,missed,1331.0,2666.18,,,,,1331.0,2666.18,I,96.0,garage,
+7,example_01,2,false_negative,missed,891.0,1444.79,,,,,891.0,1444.79,F,36.0,sport court,
+7,example_02,1,false_negative,missed,195.0,2447.0,,,,,195.0,2447.0,,38.0,living,
+7,example_03,1,field_error,width:assembly,457.36,1028.08,6.243877,,84.0,bedroom,452.5,1032.0,,28.0,bedroom,
+7,example_03,1,field_error,width:assembly,820.34,1232.6,2.967086,,108.0,bedroom,817.4,1233.0,,36.0,bedroom,
+7,example_03,1,field_error,width:assembly,454.88,949.18,5.161473,,84.0,bedroom,452.5,944.6,,28.0,bedroom,
+7,example_03,1,field_error,width:wrong,630.19,1206.58,4.470906,,108.0,bedroom,630.1,1211.05,,48.0,bedroom,
+7,example_03,1,false_negative,missed,3159.0,541.0,,,,,3159.0,541.0,,28.0,garage,
+7,example_03,1,false_negative,missed,3246.4,541.0,,,,,3246.4,541.0,,28.0,garage,
+7,example_03,2,field_error,width:assembly,1411.37,525.81,6.651992,,84.0,living room,1405.6,522.5,,28.0,living room,
+7,example_03,2,field_error,width:assembly,595.04,1237.34,4.978875,,108.0,bedroom,592.6,1233.0,,36.0,bedroom,
+7,example_03,2,field_error,width:assembly,810.98,1231.04,6.712526,,108.0,bedroom,817.4,1233.0,,36.0,bedroom,
+7,example_03,2,field_error,width:assembly,711.4,1236.6,7.343024,,108.0,bedroom,705.0,1233.0,,36.0,bedroom,
+7,example_03,2,field_error,width:assembly,442.91,946.77,9.832446,,84.0,bedroom,452.5,944.6,,28.0,bedroom,
+7,example_03,2,field_error,width:assembly,1075.5,1041.05,5.838878,,60.0,dining,1071.2,1045.0,,30.0,dining,
+7,example_03,2,field_error,width:assembly,461.29,1121.37,9.008052,,84.0,bedroom,452.5,1119.4,,28.0,bedroom,
+7,example_03,2,field_error,width:assembly,3167.03,544.27,8.670283,,84.0,garage,3159.0,541.0,,28.0,garage,
+7,example_03,2,field_error,width:assembly,1170.24,1039.83,7.504832,,60.0,dining,1164.8,1045.0,,30.0,dining,
+7,example_03,2,field_error,width:assembly,1575.54,519.65,5.634013,,84.0,living room,1580.4,522.5,,28.0,living room,
+7,example_03,2,false_negative,missed,607.0,522.5,,,,,607.0,522.5,,24.0,bath,
+7,example_04,1,field_error,width:assembly,977.07,603.3,5.933372,N114,102.0,kitchen,983.0,603.1,N114,51.25,kitchen,
+7,example_04,1,field_error,width:assembly,2328.45,2114.76,8.709196,N107,114.0,office,2321.9,2120.5,N107,38.5,office,
+7,example_04,1,field_error,width:assembly,2296.54,2117.41,3.93722,N108,114.25,office,2294.1,2120.5,N108,75.75,office,
+7,example_04,2,field_error,width:assembly,985.5,599.16,4.666219,N114,102.5,kitchen,983.0,603.1,N114,51.25,kitchen,
+7,example_04,2,field_error,width:assembly,2293.09,2116.93,3.710121,N108,114.25,office,2294.1,2120.5,N108,75.75,office,
+7,example_04,2,field_error,width:assembly,1189.4,1763.42,5.077046,N111,137.0,living,1194.1,1761.5,N111,68.5,living,
+7,example_04,2,false_negative,assembly_collapsed,2684.0,661.5,,,,,2684.0,661.5,N101,36.0,primary bedroom,0 px from window mark=N102 width=36.0 room=primary bedroom
+7,example_04,2,false_negative,missed,1221.9,1761.5,,,,,1221.9,1761.5,N110,68.5,living,
+7,example_05,1,field_error,width:wrong,2087.49,1778.01,6.011672,2,159.0,foyer,2088.0,1784.0,2,12.0,foyer,
+7,example_05,1,field_error,width:assembly,2632.42,2391.34,2.071714,8,207.0,living room,2634.0,2390.0,8,103.5,living room,
+7,example_05,1,field_error,width:assembly,2209.92,1858.23,7.889823,3,569.0,foyer,2211.5,1850.5,3,220.0,foyer,
+7,example_05,1,field_error,width:assembly,1918.51,1885.1,5.121533,3,569.0,gallery,1920.0,1890.0,3,174.5,gallery,
+7,example_05,2,field_error,width:assembly,2636.06,2394.01,4.508181,8,207.0,living room,2634.0,2390.0,8,103.5,living room,
+7,example_05,2,field_error,width:assembly,2202.96,2520.58,8.801023,9,569.0,living room,2211.0,2517.0,9,187.75,living room,
+7,example_05,2,field_error,width:wrong,1917.03,1888.85,3.18487,1,159.0,gallery,1920.0,1890.0,1,69.0,gallery,
+7,example_05,2,field_error,width:assembly,2216.86,2517.73,5.905294,9,569.0,living room,2211.0,2517.0,9,187.75,living room,
+7,example_06,1,field_error,width:wrong,1961.8,837.44,5.532052,9,108.0,dining room,1958.5,833.0,9,72.0,dining room,
+7,example_06,1,field_error,width:assembly,1961.39,2277.37,8.888026,,120.0,kitchen,1952.9,2280.0,,30.0,kitchen,
+7,example_06,1,field_error,width:assembly,1859.56,2273.87,6.176933,,120.0,kitchen,1858.8,2280.0,,30.0,kitchen,
+7,example_06,1,field_error,width:wrong,3472.12,836.77,3.932849,,102.0,bedroom 1,3471.0,833.0,,30.0,bedroom 1,
+7,example_06,1,false_negative,missed,2539.0,2157.0,,,,,2539.0,2157.0,1,48.0,kitchen,
+7,example_06,1,false_negative,assembly_collapsed,2492.0,676.0,,,,,2492.0,676.0,,38.0,living room,0 px from window mark=None width=42.0 room=living room
+7,example_06,2,field_error,width:wrong,2492.98,681.46,5.547252,,42.0,living room,2492.0,676.0,,38.0,living room,
+7,example_06,2,field_error,width:assembly,1856.93,2285.72,6.017915,,120.0,kitchen,1858.8,2280.0,,30.0,kitchen,
+7,example_06,2,field_error,width:assembly,1952.77,2273.78,6.221358,,120.0,kitchen,1952.9,2280.0,,30.0,kitchen,
+7,example_06,2,field_error,width:assembly,1798.56,834.41,9.663421,8,108.0,dining room,1789.0,833.0,8,36.0,dining room,
+7,example_06,2,field_error,width:assembly,2052.1,2280.57,5.032385,,120.0,kitchen,2047.1,2280.0,,30.0,kitchen,
+7,example_06,2,field_error,width:wrong,1967.78,836.23,9.826052,9,108.0,dining room,1958.5,833.0,9,72.0,dining room,
+7,example_06,2,false_negative,missed,3471.0,833.0,,,,,3471.0,833.0,,30.0,bedroom 1,
+7,example_06,2,false_negative,assembly_collapsed,3010.0,751.0,,,,,3010.0,751.0,,36.0,living room,0 px from window mark=None width=36.0 room=living room
+7,example_07,1,field_error,width:assembly,2368.7,612.37,8.111036,103,72.0,butler,2374.5,606.7,103,36.0,butler,
+7,example_07,1,field_error,width:assembly,3262.49,2621.27,3.543586,117,80.0,garage,3265.5,2619.4,117,40.0,garage,
+7,example_07,1,field_error,width:assembly,3266.72,2585.01,5.721582,117,80.0,garage,3265.5,2590.6,117,40.0,garage,
+7,example_07,1,field_error,width:assembly,2374.59,574.99,2.911391,103,72.0,butler,2374.5,577.9,103,36.0,butler,
+7,example_07,1,false_negative,missed,769.5,272.0,,,,,769.5,272.0,100A,24.0,family,
+7,example_07,1,false_negative,missed,1242.5,2150.0,,,,,1242.5,2150.0,105,73.25,entry,
+7,example_07,1,false_negative,missed,1965.5,2084.4,,,,,1965.5,2084.4,105,30.0,entry,
+7,example_07,2,field_error,width:assembly,2380.71,607.82,6.31019,103,72.0,butler,2374.5,606.7,103,36.0,butler,
+7,example_08,1,field_error,width:assembly,2300.3,2224.24,7.618825,TW2,154.0,great room,2306.63,2220.0,TW2,77.0,great room,
+7,example_08,1,field_error,width:assembly,1608.88,2335.24,3.540056,W5,334.0,great room,1607.5,2338.5,W5,83.5,great room,
+7,example_08,1,field_error,width:assembly,1774.85,1405.81,7.086508,TW1,334.0,great room,1778.3,1412.0,TW1,83.5,great room,
+7,example_08,1,field_error,width:assembly,1564.7,2331.76,9.22592,W5,334.0,great room,1571.0,2338.5,W5,83.5,great room,
+7,example_08,1,field_error,width:assembly,1533.52,2342.1,3.75851,W5,334.0,great room,1534.6,2338.5,W5,83.5,great room,
+7,example_08,1,field_error,width:assembly,1251.26,1406.63,8.007528,TW1,334.0,great room,1257.2,1412.0,TW1,83.5,great room,
+7,example_08,1,field_error,width:assembly,1265.82,1416.14,9.562636,TW1,334.0,great room,1257.2,1412.0,TW1,83.5,great room,
+7,example_08,1,field_error,width:assembly,1784.04,1412.16,5.74223,TW1,334.0,great room,1778.3,1412.0,TW1,83.5,great room,
+7,example_08,1,field_error,width:assembly,1495.74,2339.2,2.461625,TW1,334.0,great room,1498.1,2338.5,TW1,83.5,great room,
+7,example_08,1,field_error,width:assembly,1578.09,2334.32,8.230462,TW1,334.0,great room,1571.0,2338.5,TW1,83.5,great room,
+7,example_08,1,false_negative,missed,513.8,1238.4,,,,,513.8,1238.4,W2,45.0,bridge,
+7,example_08,1,false_negative,assembly_collapsed,2223.6,1412.0,,,,,2223.6,1412.0,W3,61.0,great room,0 px from window mark=TW1 width=83.5 room=great room
+7,example_08,1,false_negative,assembly_collapsed,2306.63,2220.0,,,,,2306.63,2220.0,W4,59.0,great room,0 px from window mark=TW2 width=77.0 room=great room
+7,example_08,2,field_error,width:assembly,1610.68,2335.31,4.504276,TW1,334.0,great room,1607.5,2338.5,TW1,83.5,great room,
+7,example_08,2,field_error,width:assembly,1493.2,2339.27,4.960131,TW1,334.0,great room,1498.1,2338.5,TW1,83.5,great room,
+7,example_08,2,field_error,width:assembly,2298.91,2220.26,7.724377,TW2,154.0,great room,2306.63,2220.0,TW2,77.0,great room,
+7,example_08,2,field_error,width:assembly,1537.46,2335.64,4.044651,W5,334.0,great room,1534.6,2338.5,W5,83.5,great room,
+7,example_08,2,field_error,width:assembly,1773.36,1405.79,7.935219,TW1,334.0,great room,1778.3,1412.0,TW1,83.5,great room,
+7,example_08,2,field_error,width:assembly,1566.69,2339.62,4.453145,TW1,334.0,great room,1571.0,2338.5,TW1,83.5,great room,
+7,example_08,2,false_negative,assembly_collapsed,2223.6,1412.0,,,,,2223.6,1412.0,W3,61.0,great room,0 px from window mark=TW1 width=83.5 room=great room
+7,example_08,2,false_negative,assembly_collapsed,845.9,2338.5,,,,,845.9,2338.5,W5,83.5,great room,0 px from window mark=TW1 width=83.5 room=great room
+7,example_08,2,false_negative,missed,1257.2,1412.0,,,,,1257.2,1412.0,TW1,83.5,great room,
+7,example_08,2,false_negative,missed,1257.2,1412.0,,,,,1257.2,1412.0,TW1,83.5,great room,
+7,example_08,2,false_negative,assembly_collapsed,709.0,2192.63,,,,,709.0,2192.63,TW2,77.0,great room,0 px from window mark=W4 width=59.0 room=great room
+7,example_09,1,field_error,width:assembly,1545.3,1207.9,6.989278,,36.0,living room,1539.5,1211.8,,18.0,living room,
+7,example_09,1,field_error,width:assembly,927.22,2301.93,4.362029,,54.0,music room / adu bedroom,928.5,2306.1,,27.0,music room / adu bedroom,
+7,example_09,1,field_error,width:assembly,2662.43,588.5,6.289905,,84.0,kitchen,2668.7,589.0,,28.0,kitchen,
+7,example_09,1,field_error,width:assembly,1376.2,1400.35,7.201562,,54.0,mudroom,1369.0,1400.2,,27.0,mudroom,
+7,example_09,1,field_error,width:assembly,931.76,2874.47,7.155732,,81.0,music room / adu bedroom,928.5,2868.1,,27.0,music room / adu bedroom,
+7,example_09,1,field_error,width:assembly,2487.43,594.81,8.048664,,84.0,kitchen,2493.0,589.0,,28.0,kitchen,
+7,example_09,1,field_error,width:assembly,2176.17,2905.89,6.95852,,54.0,hangout / adu bedroom,2177.6,2912.7,,27.0,hangout / adu bedroom,
+7,example_09,1,field_error,width:assembly,2366.68,2913.12,1.828879,,54.0,hangout / adu bedroom,2364.9,2912.7,,27.0,hangout / adu bedroom,
+7,example_09,1,field_error,width:assembly,922.35,2700.36,6.396882,,81.0,music room / adu bedroom,928.5,2698.6,,27.0,music room / adu bedroom,
+7,example_09,1,field_error,width:assembly,1364.33,1490.02,6.929885,,54.0,mudroom,1369.0,1484.9,,27.0,mudroom,
+7,example_09,1,field_error,width:assembly,2894.7,1894.68,4.390717,,81.0,craft room,2890.5,1893.4,,27.0,craft room,
+7,example_09,1,field_error,width:assembly,2891.66,1805.48,3.422572,,81.0,craft room,2890.5,1808.7,,27.0,craft room,
+7,example_09,1,field_error,width:assembly,2896.85,1977.11,6.442872,,81.0,craft room,2890.5,1978.2,,27.0,craft room,
+7,example_09,1,field_error,width:assembly,1074.3,2914.16,5.690483,,81.0,music room / adu bedroom,1068.8,2912.7,,27.0,music room / adu bedroom,
+7,example_09,1,field_error,width:assembly,995.82,454.63,4.756816,,54.0,office,998.5,450.7,,27.0,office,
+7,example_09,1,false_negative,missed,928.5,2390.9,,,,,928.5,2390.9,,27.0,music room / adu bedroom,
+7,example_09,2,field_error,width:assembly,1001.67,882.44,3.170252,,54.0,office,998.5,882.4,,27.0,office,
+7,example_09,2,field_error,width:assembly,931.38,2395.05,5.051426,,54.0,music room / adu bedroom,928.5,2390.9,,27.0,music room / adu bedroom,
+7,example_09,2,field_error,width:assembly,1147.72,2916.49,6.995606,,81.0,music room / adu bedroom,1153.6,2912.7,,27.0,music room / adu bedroom,
+7,example_09,2,field_error,width:assembly,1368.11,1483.85,1.376445,,54.0,mudroom,1369.0,1484.9,,27.0,mudroom,
+7,example_09,2,field_error,width:assembly,2896.96,1804.14,7.907288,,81.0,craft room,2890.5,1808.7,,27.0,craft room,
+7,example_09,2,field_error,width:assembly,935.08,2705.15,9.284336,,81.0,music room / adu bedroom,928.5,2698.6,,27.0,music room / adu bedroom,
+7,example_09,2,field_error,width:assembly,2884.58,1891.23,6.30518,,81.0,craft room,2890.5,1893.4,,27.0,craft room,
+7,example_09,2,field_error,width:assembly,1377.0,1406.94,10.460765,,54.0,mudroom,1369.0,1400.2,,27.0,mudroom,
+7,example_09,2,field_error,width:assembly,1001.52,454.34,4.729693,,54.0,office,998.5,450.7,,27.0,office,
+7,example_09,2,false_negative,missed,2668.7,589.0,,,,,2668.7,589.0,,28.0,kitchen,

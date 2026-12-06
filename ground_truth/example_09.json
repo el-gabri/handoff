@@ -1,0 +1,358 @@
+{
+  "test_n": 9,
+  "input": "Identify every wall-window unit represented anywhere on the complete floor_plan.png, across all rooms and attached areas. Include retained existing, new and replacement windows. Exclude doors, roof skylights and removed or patch/fill openings. Use supporting schedules and elevations to resolve sizes and joined/stacked units. Return one row per separately framed physical window unit. All locations are pixel points on this full plan; units sharing an opening can share its anchor. Supporting views do not create extra quantity. Include new, replacement and retained wall windows, including narrow sidelites. No window marks are printed here; do not invent marks. Some individual widths are derived from group dimensions or approximate production measurements. Roof windows or units on the other floor are excluded.",
+  "floor_plan": "inputs/example_09/floor_plan.png",
+  "floor_plan_size_px": [
+    4039,
+    3452
+  ],
+  "supporting_rois": [
+    "inputs/example_09/elevation_v10.png",
+    "inputs/example_09/elevation_v11.png",
+    "inputs/example_09/elevation_v5.png",
+    "inputs/example_09/elevation_v7.png"
+  ],
+  "project_group": "project_09",
+  "rows": [
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1233.1,
+        309.5
+      ],
+      "width_in": 35.0,
+      "room": "office"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1595.1,
+        309.5
+      ],
+      "width_in": 35.0,
+      "room": "laundry"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        998.5,
+        450.7
+      ],
+      "width_in": 27.0,
+      "room": "office"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        998.5,
+        535.4
+      ],
+      "width_in": 27.0,
+      "room": "office"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        998.5,
+        797.6
+      ],
+      "width_in": 27.0,
+      "room": "office"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        998.5,
+        882.4
+      ],
+      "width_in": 27.0,
+      "room": "office"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1369.0,
+        1400.2
+      ],
+      "width_in": 27.0,
+      "room": "mudroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1369.0,
+        1484.9
+      ],
+      "width_in": 27.0,
+      "room": "mudroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1369.0,
+        1689.9
+      ],
+      "width_in": 27.0,
+      "room": "guest bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1369.0,
+        1774.6
+      ],
+      "width_in": 27.0,
+      "room": "guest bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1147.0,
+        2172.3
+      ],
+      "width_in": 27.0,
+      "room": "music room / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1231.8,
+        2172.3
+      ],
+      "width_in": 27.0,
+      "room": "music room / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        928.5,
+        2306.1
+      ],
+      "width_in": 27.0,
+      "room": "music room / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        928.5,
+        2390.9
+      ],
+      "width_in": 27.0,
+      "room": "music room / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        928.5,
+        2698.6
+      ],
+      "width_in": 27.0,
+      "room": "music room / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        928.5,
+        2783.3
+      ],
+      "width_in": 27.0,
+      "room": "music room / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        928.5,
+        2868.1
+      ],
+      "width_in": 27.0,
+      "room": "music room / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        984.1,
+        2912.7
+      ],
+      "width_in": 27.0,
+      "room": "music room / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1068.8,
+        2912.7
+      ],
+      "width_in": 27.0,
+      "room": "music room / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1153.6,
+        2912.7
+      ],
+      "width_in": 27.0,
+      "room": "music room / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2177.6,
+        2912.7
+      ],
+      "width_in": 27.0,
+      "room": "hangout / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2262.4,
+        2912.7
+      ],
+      "width_in": 27.0,
+      "room": "hangout / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2364.9,
+        2912.7
+      ],
+      "width_in": 27.0,
+      "room": "hangout / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2449.6,
+        2912.7
+      ],
+      "width_in": 27.0,
+      "room": "hangout / adu bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2890.5,
+        1808.7
+      ],
+      "width_in": 27.0,
+      "room": "craft room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2890.5,
+        1893.4
+      ],
+      "width_in": 27.0,
+      "room": "craft room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2890.5,
+        1978.2
+      ],
+      "width_in": 27.0,
+      "room": "craft room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2053.7,
+        589.0
+      ],
+      "width_in": 16.0,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2252.0,
+        589.0
+      ],
+      "width_in": 16.0,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2493.0,
+        589.0
+      ],
+      "width_in": 28.0,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2580.8,
+        589.0
+      ],
+      "width_in": 28.0,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2668.7,
+        589.0
+      ],
+      "width_in": 28.0,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1539.5,
+        1042.2
+      ],
+      "width_in": 18.0,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1539.5,
+        1211.8
+      ],
+      "width_in": 18.0,
+      "room": "living room"
+    }
+  ]
+}

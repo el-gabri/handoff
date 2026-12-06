@@ -1,0 +1,177 @@
+{
+  "evaluator_version": "0.1.0",
+  "python": "3.15.0",
+  "eval_config": {
+    "gate_frac": 0.02,
+    "attr_penalty": 0.1,
+    "unmatched_cost": 0.5,
+    "near_radius_mult": 3.0,
+    "window_kinds": [
+      "window"
+    ],
+    "width_abs_tol_in": 1.0,
+    "width_rel_tol": 0.02,
+    "width_exact_tol_in": 0.125,
+    "max_assembly_multiple": 8,
+    "strict_fields": [
+      "mark",
+      "width",
+      "room"
+    ],
+    "tight_frac": 0.005,
+    "poor_run_f1": 0.8,
+    "expected_runs": [
+      1,
+      2
+    ],
+    "bootstrap_samples": 5000,
+    "bootstrap_seed": 20261204,
+    "gate_sweep": [
+      0.0025,
+      0.005,
+      0.01,
+      0.015,
+      0.02,
+      0.03,
+      0.05
+    ]
+  },
+  "review_costs": {
+    "labor_usd_per_hour": 60.0,
+    "minutes_missed_unit": 3.0,
+    "minutes_spurious_unit": 1.0,
+    "minutes_width_fix": 2.0,
+    "minutes_mark_fix": 1.0,
+    "minutes_room_fix": 0.5
+  },
+  "scenarios": [
+    {
+      "key": "async_review",
+      "name": "Asynchronous takeoff, estimator reviews before quoting (primary objective)",
+      "rationale": "Takeoffs are queued jobs returned within minutes; the cost that matters is API cost plus the estimator time spent correcting errors.",
+      "max_p90_latency_s": 300,
+      "max_mean_cost_usd": 1.0,
+      "rank_by": "expected_total_usd"
+    },
+    {
+      "key": "interactive",
+      "name": "Interactive takeoff while the estimator waits",
+      "rationale": "The result must come back while the user stays on the page (p90 <= 2 min).",
+      "max_p90_latency_s": 120,
+      "max_mean_cost_usd": null,
+      "rank_by": "expected_total_usd"
+    },
+    {
+      "key": "instant",
+      "name": "Instant preview",
+      "rationale": "A first-pass count shown within about 45 s (p90).",
+      "max_p90_latency_s": 45,
+      "max_mean_cost_usd": null,
+      "rank_by": "expected_total_usd"
+    },
+    {
+      "key": "budget",
+      "name": "High-volume screening at <= $0.03 per plan",
+      "rationale": "Thousands of bid-invitation plans screened at a hard API budget.",
+      "max_p90_latency_s": null,
+      "max_mean_cost_usd": 0.03,
+      "rank_by": "expected_total_usd"
+    },
+    {
+      "key": "unreviewed",
+      "name": "Unreviewed output, quality only",
+      "rationale": "No human review downstream: only the end-to-end takeoff quality counts.",
+      "max_p90_latency_s": null,
+      "max_mean_cost_usd": null,
+      "rank_by": "strict_f1"
+    }
+  ],
+  "systems": {
+    "2": "model_outputs/2.json",
+    "4": "model_outputs/4.json",
+    "5": "model_outputs/5.json",
+    "7": "model_outputs/7.json"
+  },
+  "cases": {
+    "example_01": {
+      "plan": "inputs/example_01/floor_plan.png",
+      "plan_size": [
+        4179,
+        3446
+      ],
+      "units": 31
+    },
+    "example_02": {
+      "plan": "inputs/example_02/floor_plan.png",
+      "plan_size": [
+        4443,
+        3505
+      ],
+      "units": 13
+    },
+    "example_03": {
+      "plan": "inputs/example_03/floor_plan.png",
+      "plan_size": [
+        3659,
+        1863
+      ],
+      "units": 18
+    },
+    "example_04": {
+      "plan": "inputs/example_04/floor_plan.png",
+      "plan_size": [
+        3482,
+        3039
+      ],
+      "units": 16
+    },
+    "example_05": {
+      "plan": "inputs/example_05/floor_plan.png",
+      "plan_size": [
+        4783,
+        4236
+      ],
+      "units": 20
+    },
+    "example_06": {
+      "plan": "inputs/example_06/floor_plan.png",
+      "plan_size": [
+        5275,
+        3460
+      ],
+      "units": 35
+    },
+    "example_07": {
+      "plan": "inputs/example_07/floor_plan.png",
+      "plan_size": [
+        3600,
+        3476
+      ],
+      "units": 22
+    },
+    "example_08": {
+      "plan": "inputs/example_08/floor_plan.png",
+      "plan_size": [
+        4561,
+        3387
+      ],
+      "units": 41
+    },
+    "example_09": {
+      "plan": "inputs/example_09/floor_plan.png",
+      "plan_size": [
+        4039,
+        3452
+      ],
+      "units": 34
+    },
+    "example_10": {
+      "plan": "inputs/example_10/floor_plan.png",
+      "plan_size": [
+        1274,
+        2181
+      ],
+      "units": 11
+    }
+  }
+}

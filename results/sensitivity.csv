@@ -1,0 +1,14 @@
+variant,description,2,2_micro,4,4_micro,5,5_micro,7,7_micro,ranking
+default,default configuration,0.797814,0.791315,0.973977,0.977731,0.529759,0.557185,0.797675,0.776948,4 > 2 > 7 > 5
+gate_0.0025,location gate 0.25% of the plan diagonal,0.276053,0.262967,0.973977,0.977731,0.039606,0.044966,0.779328,0.759872,4 > 7 > 2 > 5
+gate_0.005,location gate 0.5% of the plan diagonal,0.774431,0.769602,0.973977,0.977731,0.10975,0.119257,0.797675,0.776948,4 > 7 > 2 > 5
+gate_0.01,location gate 1% of the plan diagonal,0.797814,0.791315,0.973977,0.977731,0.371347,0.394917,0.797675,0.776948,4 > 2 > 7 > 5
+gate_0.015,location gate 1.5% of the plan diagonal,0.797814,0.791315,0.973977,0.977731,0.494809,0.521994,0.797675,0.776948,4 > 2 > 7 > 5
+gate_0.03,location gate 3% of the plan diagonal,0.797814,0.791315,0.973977,0.977731,0.534947,0.56305,0.797675,0.776948,4 > 2 > 7 > 5
+gate_0.05,location gate 5% of the plan diagonal,0.797814,0.791315,0.973977,0.977731,0.543252,0.572825,0.797675,0.776948,4 > 2 > 7 > 5
+no_attr_tiebreak,matching by distance only (attribute penalty 0),0.759858,0.759952,0.92396,0.924708,0.491505,0.516129,0.740491,0.719317,4 > 2 > 7 > 5
+max_cardinality,maximum-cardinality matching inside the gate,0.797814,0.791315,0.973977,0.977731,0.529759,0.557185,0.797675,0.776948,4 > 2 > 7 > 5
+exact_widths,widths must be exact to 1/8 in,0.797814,0.791315,0.973977,0.977731,0.528426,0.55523,0.713323,0.695838,4 > 2 > 7 > 5
+loose_widths,"widths within max(3 in, 5%)",0.797814,0.791315,0.973977,0.977731,0.532032,0.55914,0.797675,0.776948,4 > 2 > 7 > 5
+no_room,room not required for a correct row,0.797814,0.791315,0.973977,0.977731,0.659045,0.682307,0.797675,0.776948,4 > 2 > 7 > 5
+location_only,only location required (maximum-cardinality location matching),0.797814,0.791315,0.973977,0.977731,0.9227,0.928641,0.973726,0.971185,4 > 7 > 5 > 2

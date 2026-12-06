@@ -1,0 +1,369 @@
+{
+  "test_n": 6,
+  "input": "Identify every wall-window unit represented anywhere on the complete floor_plan.png, across all rooms and attached areas. Include retained existing, new and replacement windows. Exclude doors, roof skylights and removed or patch/fill openings. Use supporting schedules and elevations to resolve sizes and joined/stacked units. Return one row per separately framed physical window unit. All locations are pixel points on this full plan; units sharing an opening can share its anchor. Supporting views do not create extra quantity. Include all retained windows as well as altered work. Four upper units clarified in the elevations share their lower-unit plan anchors. Existing windows on another floor are not part of this plan. Unprinted existing-unit sizes are approximate production measurements.",
+  "floor_plan": "inputs/example_06/floor_plan.png",
+  "floor_plan_size_px": [
+    5275,
+    3460
+  ],
+  "supporting_rois": [
+    "inputs/example_06/window_schedule.png",
+    "inputs/example_06/elevation_v11.png",
+    "inputs/example_06/elevation_v5.png",
+    "inputs/example_06/elevation_v7.png",
+    "inputs/example_06/elevation_v9.png"
+  ],
+  "project_group": "project_06",
+  "rows": [
+    {
+      "kind": "window",
+      "mark": "1",
+      "location": [
+        2539.0,
+        2157.0
+      ],
+      "width_in": 48.0,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": "2",
+      "location": [
+        2491.0,
+        2245.0
+      ],
+      "width_in": 24.0,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": "3",
+      "location": [
+        975.0,
+        2246.0
+      ],
+      "width_in": 36.0,
+      "room": "den"
+    },
+    {
+      "kind": "window",
+      "mark": "4",
+      "location": [
+        798.0,
+        1454.0
+      ],
+      "width_in": 72.0,
+      "room": "family room"
+    },
+    {
+      "kind": "window",
+      "mark": "5",
+      "location": [
+        853.0,
+        1332.0
+      ],
+      "width_in": 27.0,
+      "room": "family room"
+    },
+    {
+      "kind": "window",
+      "mark": "6",
+      "location": [
+        1716.0,
+        1282.0
+      ],
+      "width_in": 24.0,
+      "room": "dining room"
+    },
+    {
+      "kind": "window",
+      "mark": "7",
+      "location": [
+        1716.0,
+        882.0
+      ],
+      "width_in": 24.0,
+      "room": "dining room"
+    },
+    {
+      "kind": "window",
+      "mark": "8",
+      "location": [
+        1789.0,
+        833.0
+      ],
+      "width_in": 36.0,
+      "room": "dining room"
+    },
+    {
+      "kind": "window",
+      "mark": "9",
+      "location": [
+        1958.5,
+        833.0
+      ],
+      "width_in": 72.0,
+      "room": "dining room"
+    },
+    {
+      "kind": "window",
+      "mark": "1",
+      "location": [
+        2701.5,
+        1824.0
+      ],
+      "width_in": 30.0,
+      "room": "entry"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2492.0,
+        676.0
+      ],
+      "width_in": 42.0,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2672.0,
+        676.0
+      ],
+      "width_in": 60.0,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2852.0,
+        676.0
+      ],
+      "width_in": 42.0,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2325.0,
+        751.0
+      ],
+      "width_in": 35.0,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3010.0,
+        751.0
+      ],
+      "width_in": 36.0,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3245.0,
+        833.0
+      ],
+      "width_in": 30.0,
+      "room": "bedroom 1"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3358.0,
+        833.0
+      ],
+      "width_in": 42.0,
+      "room": "bedroom 1"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3471.0,
+        833.0
+      ],
+      "width_in": 30.0,
+      "room": "bedroom 1"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3540.0,
+        891.0
+      ],
+      "width_in": 24.0,
+      "room": "bedroom 1"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3871.0,
+        1105.0
+      ],
+      "width_in": 48.0,
+      "room": "3-car garage"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        4452.0,
+        1105.0
+      ],
+      "width_in": 48.0,
+      "room": "3-car garage"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        585.0,
+        1693.0
+      ],
+      "width_in": 36.0,
+      "room": "den"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        709.0,
+        1693.0
+      ],
+      "width_in": 36.0,
+      "room": "den"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        505.0,
+        1762.0
+      ],
+      "width_in": 34.0,
+      "room": "den"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        838.0,
+        2246.0
+      ],
+      "width_in": 36.0,
+      "room": "den"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3238.0,
+        2039.0
+      ],
+      "width_in": 24.0,
+      "room": "powder room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3475.0,
+        2039.0
+      ],
+      "width_in": 24.0,
+      "room": "mud room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1858.8,
+        2280.0
+      ],
+      "width_in": 30.0,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1952.9,
+        2280.0
+      ],
+      "width_in": 30.0,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2047.1,
+        2280.0
+      ],
+      "width_in": 30.0,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2141.2,
+        2280.0
+      ],
+      "width_in": 30.0,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3010.0,
+        751.0
+      ],
+      "width_in": 36.0,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2325.0,
+        751.0
+      ],
+      "width_in": 35.0,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2852.0,
+        676.0
+      ],
+      "width_in": 43.0,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2492.0,
+        676.0
+      ],
+      "width_in": 38.0,
+      "room": "living room"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[project]
+name = "handoff"
+version = "0.1.0"
+description = "Offline evaluation and model selection suite for architectural window takeoffs"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+figures = [
+    "pillow>=10.1",
+]

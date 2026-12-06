@@ -1,0 +1,180 @@
+{
+  "test_n": 4,
+  "input": "Identify every wall-window unit represented anywhere on the complete floor_plan.png, across all rooms and attached areas. Include retained existing, new and replacement windows. Exclude doors, roof skylights and removed or patch/fill openings. Use supporting schedules and elevations to resolve sizes and joined/stacked units. Return one row per separately framed physical window unit. All locations are pixel points on this full plan; units sharing an opening can share its anchor. Supporting views do not create extra quantity. Use nominal unit widths from the window schedule, retaining fractional inches. Roof skylights are excluded even when they have window-style schedule marks.",
+  "floor_plan": "inputs/example_04/floor_plan.png",
+  "floor_plan_size_px": [
+    3482,
+    3039
+  ],
+  "supporting_rois": [
+    "inputs/example_04/window_schedule.png",
+    "inputs/example_04/elevation_v10.png",
+    "inputs/example_04/elevation_v11.png",
+    "inputs/example_04/elevation_v4.png",
+    "inputs/example_04/elevation_v6.png",
+    "inputs/example_04/elevation_v8.png"
+  ],
+  "project_group": "project_04",
+  "rows": [
+    {
+      "kind": "window",
+      "mark": "N112",
+      "location": [
+        983.0,
+        1645.0
+      ],
+      "width_in": 61.375,
+      "room": "living"
+    },
+    {
+      "kind": "window",
+      "mark": "N113",
+      "location": [
+        983.0,
+        630.9
+      ],
+      "width_in": 51.25,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": "N114",
+      "location": [
+        983.0,
+        603.1
+      ],
+      "width_in": 51.25,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": "N108",
+      "location": [
+        2294.1,
+        2120.5
+      ],
+      "width_in": 75.75,
+      "room": "office"
+    },
+    {
+      "kind": "window",
+      "mark": "N105",
+      "location": [
+        2677.0,
+        2120.5
+      ],
+      "width_in": 38.5,
+      "room": "primary bath"
+    },
+    {
+      "kind": "window",
+      "mark": "N107",
+      "location": [
+        2321.9,
+        2120.5
+      ],
+      "width_in": 38.5,
+      "room": "office"
+    },
+    {
+      "kind": "window",
+      "mark": "N106",
+      "location": [
+        2677.0,
+        2120.5
+      ],
+      "width_in": 38.5,
+      "room": "primary bath"
+    },
+    {
+      "kind": "window",
+      "mark": "N109",
+      "location": [
+        1992.0,
+        1621.0
+      ],
+      "width_in": 71.25,
+      "room": "stairs"
+    },
+    {
+      "kind": "window",
+      "mark": "N116",
+      "location": [
+        2116.0,
+        910.0
+      ],
+      "width_in": 36.0,
+      "room": "primary bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": "N103",
+      "location": [
+        2750.0,
+        785.0
+      ],
+      "width_in": 36.0,
+      "room": "primary bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": "N104",
+      "location": [
+        2750.0,
+        785.0
+      ],
+      "width_in": 36.0,
+      "room": "primary bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": "N101",
+      "location": [
+        2684.0,
+        661.5
+      ],
+      "width_in": 36.0,
+      "room": "primary bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": "N102",
+      "location": [
+        2684.0,
+        661.5
+      ],
+      "width_in": 36.0,
+      "room": "primary bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": "N115",
+      "location": [
+        1105.0,
+        443.2
+      ],
+      "width_in": 68.5,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": "N110",
+      "location": [
+        1221.9,
+        1761.5
+      ],
+      "width_in": 68.5,
+      "room": "living"
+    },
+    {
+      "kind": "window",
+      "mark": "N111",
+      "location": [
+        1194.1,
+        1761.5
+      ],
+      "width_in": 68.5,
+      "room": "living"
+    }
+  ]
+}

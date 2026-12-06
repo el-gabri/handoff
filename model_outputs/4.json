@@ -1,0 +1,4775 @@
+{
+  "model_id": "4",
+  "takeoff_preds": [
+    {
+      "valid_file_name": "example_01",
+      "run_id": 1,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "B",
+          "location": [
+            3969.75,
+            721.31
+          ],
+          "width_in": 24,
+          "room": "primary bathroom"
+        },
+        {
+          "kind": "window",
+          "mark": "A",
+          "location": [
+            1182.63,
+            211.76
+          ],
+          "width_in": 40,
+          "room": "tv room"
+        },
+        {
+          "kind": "window",
+          "mark": "F",
+          "location": [
+            895.45,
+            1447.22
+          ],
+          "width_in": 36,
+          "room": "sport court"
+        },
+        {
+          "kind": "window",
+          "mark": "K",
+          "location": [
+            744.86,
+            773.55
+          ],
+          "width_in": 36,
+          "room": "art studio"
+        },
+        {
+          "kind": "window",
+          "mark": "J",
+          "location": [
+            775.15,
+            2275.61
+          ],
+          "width_in": 36,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "A",
+          "location": [
+            1182.16,
+            218.35
+          ],
+          "width_in": 40,
+          "room": "tv room"
+        },
+        {
+          "kind": "window",
+          "mark": "F",
+          "location": [
+            893.52,
+            1209.16
+          ],
+          "width_in": 36,
+          "room": "sport court"
+        },
+        {
+          "kind": "window",
+          "mark": "C",
+          "location": [
+            1846.75,
+            2279.16
+          ],
+          "width_in": 96,
+          "room": "mudroom"
+        },
+        {
+          "kind": "window",
+          "mark": "L",
+          "location": [
+            3970.11,
+            1498.35
+          ],
+          "width_in": 60,
+          "room": "bathroom 2"
+        },
+        {
+          "kind": "window",
+          "mark": "D",
+          "location": [
+            2519.91,
+            2179.7
+          ],
+          "width_in": 36,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": "I",
+          "location": [
+            1334.74,
+            2665.51
+          ],
+          "width_in": 96,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "J",
+          "location": [
+            443.2,
+            2274.62
+          ],
+          "width_in": 36,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "D",
+          "location": [
+            2073.19,
+            2175.71
+          ],
+          "width_in": 36,
+          "room": "mudroom"
+        },
+        {
+          "kind": "window",
+          "mark": "I",
+          "location": [
+            224.67,
+            2666.58
+          ],
+          "width_in": 48,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "F",
+          "location": [
+            888.92,
+            1678.56
+          ],
+          "width_in": 36,
+          "room": "sport court"
+        },
+        {
+          "kind": "window",
+          "mark": "K",
+          "location": [
+            653.34,
+            766.81
+          ],
+          "width_in": 36,
+          "room": "art studio"
+        },
+        {
+          "kind": "window",
+          "mark": "B",
+          "location": [
+            3978.52,
+            589.09
+          ],
+          "width_in": 24,
+          "room": "primary bathroom"
+        },
+        {
+          "kind": "window",
+          "mark": "I",
+          "location": [
+            222.39,
+            2666.96
+          ],
+          "width_in": 48,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "B",
+          "location": [
+            3976.46,
+            977.83
+          ],
+          "width_in": 24,
+          "room": "primary bathroom"
+        },
+        {
+          "kind": "window",
+          "mark": "E",
+          "location": [
+            2420.47,
+            2109.72
+          ],
+          "width_in": 36,
+          "room": "entry"
+        },
+        {
+          "kind": "window",
+          "mark": "G",
+          "location": [
+            1613.65,
+            1219.82
+          ],
+          "width_in": 252,
+          "room": "sport court"
+        },
+        {
+          "kind": "window",
+          "mark": "D",
+          "location": [
+            2968.88,
+            2186.44
+          ],
+          "width_in": 36,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": "F",
+          "location": [
+            894.51,
+            1915.43
+          ],
+          "width_in": 36,
+          "room": "sport court"
+        },
+        {
+          "kind": "window",
+          "mark": "B",
+          "location": [
+            1671.52,
+            451.41
+          ],
+          "width_in": 24,
+          "room": "bathroom 3"
+        },
+        {
+          "kind": "window",
+          "mark": "F",
+          "location": [
+            889.31,
+            974.98
+          ],
+          "width_in": 36,
+          "room": "sport court"
+        },
+        {
+          "kind": "window",
+          "mark": "E",
+          "location": [
+            2161.34,
+            2108.11
+          ],
+          "width_in": 36,
+          "room": "entry"
+        },
+        {
+          "kind": "window",
+          "mark": "B",
+          "location": [
+            3824.1,
+            1601.74
+          ],
+          "width_in": 24,
+          "room": "bathroom 2"
+        },
+        {
+          "kind": "window",
+          "mark": "K",
+          "location": [
+            550.92,
+            773.39
+          ],
+          "width_in": 36,
+          "room": "art studio"
+        },
+        {
+          "kind": "window",
+          "mark": "C",
+          "location": [
+            2749.66,
+            2277.94
+          ],
+          "width_in": 96,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": "B",
+          "location": [
+            3972.16,
+            656.62
+          ],
+          "width_in": 24,
+          "room": "primary bathroom"
+        },
+        {
+          "kind": "window",
+          "mark": "A",
+          "location": [
+            1178.33,
+            213.3
+          ],
+          "width_in": 40,
+          "room": "tv room"
+        }
+      ],
+      "time_to_takeoff_sec": 156.082,
+      "cost_usd": 0.311822
+    },
+    {
+      "valid_file_name": "example_01",
+      "run_id": 2,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "I",
+          "location": [
+            1330.79,
+            2667.14
+          ],
+          "width_in": 96,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "C",
+          "location": [
+            1843.84,
+            2281.19
+          ],
+          "width_in": 96,
+          "room": "mudroom"
+        },
+        {
+          "kind": "window",
+          "mark": "B",
+          "location": [
+            1674.88,
+            453.67
+          ],
+          "width_in": 24,
+          "room": "bathroom 3"
+        },
+        {
+          "kind": "window",
+          "mark": "B",
+          "location": [
+            3972.17,
+            653.5
+          ],
+          "width_in": 24,
+          "room": "primary bathroom"
+        },
+        {
+          "kind": "window",
+          "mark": "E",
+          "location": [
+            2163.84,
+            2113.03
+          ],
+          "width_in": 36,
+          "room": "entry"
+        },
+        {
+          "kind": "window",
+          "mark": "J",
+          "location": [
+            441.32,
+            2273.46
+          ],
+          "width_in": 36,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "K",
+          "location": [
+            652.34,
+            770.56
+          ],
+          "width_in": 36,
+          "room": "art studio"
+        },
+        {
+          "kind": "window",
+          "mark": "F",
+          "location": [
+            891.11,
+            974.82
+          ],
+          "width_in": 36,
+          "room": "sport court"
+        },
+        {
+          "kind": "window",
+          "mark": "F",
+          "location": [
+            888.17,
+            1678.04
+          ],
+          "width_in": 36,
+          "room": "sport court"
+        },
+        {
+          "kind": "window",
+          "mark": "C",
+          "location": [
+            2751.23,
+            2275.27
+          ],
+          "width_in": 96,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": "A",
+          "location": [
+            1176.41,
+            212.68
+          ],
+          "width_in": 40,
+          "room": "tv room"
+        },
+        {
+          "kind": "window",
+          "mark": "F",
+          "location": [
+            895.49,
+            1211.92
+          ],
+          "width_in": 36,
+          "room": "sport court"
+        },
+        {
+          "kind": "window",
+          "mark": "F",
+          "location": [
+            889.36,
+            1446.58
+          ],
+          "width_in": 36,
+          "room": "sport court"
+        },
+        {
+          "kind": "window",
+          "mark": "B",
+          "location": [
+            3972.72,
+            583.34
+          ],
+          "width_in": 24,
+          "room": "primary bathroom"
+        },
+        {
+          "kind": "window",
+          "mark": "E",
+          "location": [
+            2425.83,
+            2113.61
+          ],
+          "width_in": 36,
+          "room": "entry"
+        },
+        {
+          "kind": "window",
+          "mark": "G",
+          "location": [
+            1617.22,
+            1221.25
+          ],
+          "width_in": 252,
+          "room": "sport court"
+        },
+        {
+          "kind": "window",
+          "mark": "B",
+          "location": [
+            3822.52,
+            1602.54
+          ],
+          "width_in": 24,
+          "room": "bathroom 2"
+        },
+        {
+          "kind": "window",
+          "mark": "J",
+          "location": [
+            777.4,
+            2272.02
+          ],
+          "width_in": 36,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "D",
+          "location": [
+            2521.41,
+            2176.35
+          ],
+          "width_in": 36,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": "I",
+          "location": [
+            219.39,
+            2663.81
+          ],
+          "width_in": 48,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "K",
+          "location": [
+            558.45,
+            768.92
+          ],
+          "width_in": 36,
+          "room": "art studio"
+        },
+        {
+          "kind": "window",
+          "mark": "A",
+          "location": [
+            1176.49,
+            218.04
+          ],
+          "width_in": 40,
+          "room": "tv room"
+        },
+        {
+          "kind": "window",
+          "mark": "A",
+          "location": [
+            1177.6,
+            218.63
+          ],
+          "width_in": 40,
+          "room": "tv room"
+        },
+        {
+          "kind": "window",
+          "mark": "F",
+          "location": [
+            887.47,
+            1915.52
+          ],
+          "width_in": 36,
+          "room": "sport court"
+        },
+        {
+          "kind": "window",
+          "mark": "B",
+          "location": [
+            3971.27,
+            725.61
+          ],
+          "width_in": 24,
+          "room": "primary bathroom"
+        },
+        {
+          "kind": "window",
+          "mark": "D",
+          "location": [
+            2967.99,
+            2186.36
+          ],
+          "width_in": 36,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": "B",
+          "location": [
+            3976.49,
+            977.07
+          ],
+          "width_in": 24,
+          "room": "primary bathroom"
+        },
+        {
+          "kind": "window",
+          "mark": "I",
+          "location": [
+            224.67,
+            2663.09
+          ],
+          "width_in": 48,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "D",
+          "location": [
+            2067.98,
+            2173.09
+          ],
+          "width_in": 36,
+          "room": "mudroom"
+        },
+        {
+          "kind": "window",
+          "mark": "K",
+          "location": [
+            742.05,
+            768.48
+          ],
+          "width_in": 36,
+          "room": "art studio"
+        },
+        {
+          "kind": "window",
+          "mark": "L",
+          "location": [
+            3976.15,
+            1501.81
+          ],
+          "width_in": 60,
+          "room": "bathroom 2"
+        }
+      ],
+      "time_to_takeoff_sec": 191.171,
+      "cost_usd": 0.335177
+    },
+    {
+      "valid_file_name": "example_02",
+      "run_id": 1,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "W06",
+          "location": [
+            3548.17,
+            622.99
+          ],
+          "width_in": 36,
+          "room": "adu bedroom+ living"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3019.05,
+            1056.66
+          ],
+          "width_in": 72,
+          "room": "bedroom 2"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2056.59,
+            2556.02
+          ],
+          "width_in": 36,
+          "room": "bath"
+        },
+        {
+          "kind": "window",
+          "mark": "W10",
+          "location": [
+            3442.81,
+            745.66
+          ],
+          "width_in": 48,
+          "room": "adu bedroom+ living"
+        },
+        {
+          "kind": "window",
+          "mark": "W14",
+          "location": [
+            374.72,
+            1052.39
+          ],
+          "width_in": 72,
+          "room": "living"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2200.15,
+            1056.33
+          ],
+          "width_in": 72,
+          "room": "bedroom 1"
+        },
+        {
+          "kind": "window",
+          "mark": "W12",
+          "location": [
+            3771.96,
+            2444.34
+          ],
+          "width_in": 60,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2925.03,
+            2615.28
+          ],
+          "width_in": 72,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2384.07,
+            2557.56
+          ],
+          "width_in": 36,
+          "room": "bath"
+        },
+        {
+          "kind": "window",
+          "mark": "W05",
+          "location": [
+            4324.29,
+            2139.71
+          ],
+          "width_in": 24,
+          "room": "adu bath"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            995.14,
+            2446.96
+          ],
+          "width_in": 48,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            197.97,
+            2450.25
+          ],
+          "width_in": 38,
+          "room": "living"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            90.23,
+            2346.56
+          ],
+          "width_in": 38,
+          "room": "living"
+        }
+      ],
+      "time_to_takeoff_sec": 116.799,
+      "cost_usd": 0.246788
+    },
+    {
+      "valid_file_name": "example_02",
+      "run_id": 2,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "W14",
+          "location": [
+            375.35,
+            1049.98
+          ],
+          "width_in": 72,
+          "room": "living"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2919.54,
+            2618.13
+          ],
+          "width_in": 72,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2384.1,
+            2556.38
+          ],
+          "width_in": 36,
+          "room": "bath"
+        },
+        {
+          "kind": "window",
+          "mark": "W06",
+          "location": [
+            3542.96,
+            617.84
+          ],
+          "width_in": 36,
+          "room": "adu bedroom+ living"
+        },
+        {
+          "kind": "window",
+          "mark": "W10",
+          "location": [
+            3445.03,
+            749.18
+          ],
+          "width_in": 48,
+          "room": "adu bedroom+ living"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            93.32,
+            2349.65
+          ],
+          "width_in": 38,
+          "room": "living"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3014.05,
+            1049.58
+          ],
+          "width_in": 72,
+          "room": "bedroom 2"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2202.4,
+            1052.42
+          ],
+          "width_in": 72,
+          "room": "bedroom 1"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            994.66,
+            2450.28
+          ],
+          "width_in": 48,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            195.45,
+            2447.49
+          ],
+          "width_in": 38,
+          "room": "living"
+        },
+        {
+          "kind": "window",
+          "mark": "W12",
+          "location": [
+            3769.48,
+            2448.45
+          ],
+          "width_in": 60,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": "W05",
+          "location": [
+            4322.8,
+            2140.83
+          ],
+          "width_in": 24,
+          "room": "adu bath"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2055.09,
+            2560.15
+          ],
+          "width_in": 36,
+          "room": "bath"
+        }
+      ],
+      "time_to_takeoff_sec": 112.466,
+      "cost_usd": 0.238684
+    },
+    {
+      "valid_file_name": "example_03",
+      "run_id": 1,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3073.42,
+            542.21
+          ],
+          "width_in": 28,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1405.21,
+            523.21
+          ],
+          "width_in": 28,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            604.4,
+            521.06
+          ],
+          "width_in": 24,
+          "room": "bath"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            451.72,
+            944.25
+          ],
+          "width_in": 28,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            820.26,
+            1234.54
+          ],
+          "width_in": 36,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1584.11,
+            523.45
+          ],
+          "width_in": 28,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1071.15,
+            1045.29
+          ],
+          "width_in": 30,
+          "room": "dining"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            593.99,
+            1231.74
+          ],
+          "width_in": 36,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1493.13,
+            523.6
+          ],
+          "width_in": 28,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            783.28,
+            1209.24
+          ],
+          "width_in": 48,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            455.6,
+            1031.74
+          ],
+          "width_in": 28,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3161.37,
+            539.47
+          ],
+          "width_in": 28,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3245.46,
+            542.85
+          ],
+          "width_in": 28,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1167.61,
+            1046.22
+          ],
+          "width_in": 30,
+          "room": "dining"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1198.08,
+            523.71
+          ],
+          "width_in": 36,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            705.09,
+            1234.2
+          ],
+          "width_in": 36,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            632.13,
+            1212.99
+          ],
+          "width_in": 48,
+          "room": "bedroom"
+        }
+      ],
+      "time_to_takeoff_sec": 155.937,
+      "cost_usd": 0.252028
+    },
+    {
+      "valid_file_name": "example_03",
+      "run_id": 2,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            452.59,
+            946.79
+          ],
+          "width_in": 28,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1402.71,
+            524.59
+          ],
+          "width_in": 28,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            455.55,
+            1119.73
+          ],
+          "width_in": 28,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            709.39,
+            1233.0
+          ],
+          "width_in": 36,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            604.76,
+            521.35
+          ],
+          "width_in": 24,
+          "room": "bath"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3072.5,
+            539.73
+          ],
+          "width_in": 28,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1197.19,
+            520.8
+          ],
+          "width_in": 36,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            633.71,
+            1210.45
+          ],
+          "width_in": 48,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1493.98,
+            520.95
+          ],
+          "width_in": 28,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            818.5,
+            1234.65
+          ],
+          "width_in": 36,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1067.78,
+            1046.9
+          ],
+          "width_in": 30,
+          "room": "dining"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3242.63,
+            541.48
+          ],
+          "width_in": 28,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            449.84,
+            1031.93
+          ],
+          "width_in": 28,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1168.3,
+            1046.67
+          ],
+          "width_in": 30,
+          "room": "dining"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3159.85,
+            542.98
+          ],
+          "width_in": 28,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            776.11,
+            1209.76
+          ],
+          "width_in": 48,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            595.11,
+            1231.74
+          ],
+          "width_in": 36,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1580.83,
+            524.58
+          ],
+          "width_in": 28,
+          "room": "living room"
+        }
+      ],
+      "time_to_takeoff_sec": 141.1,
+      "cost_usd": 0.248084
+    },
+    {
+      "valid_file_name": "example_04",
+      "run_id": 1,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "N110",
+          "location": [
+            1224.32,
+            1760.64
+          ],
+          "width_in": 68.5,
+          "room": "living"
+        },
+        {
+          "kind": "window",
+          "mark": "N106",
+          "location": [
+            2678.89,
+            2123.48
+          ],
+          "width_in": 38.5,
+          "room": "primary bath"
+        },
+        {
+          "kind": "window",
+          "mark": "N116",
+          "location": [
+            2119.46,
+            912.6
+          ],
+          "width_in": 36.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "N112",
+          "location": [
+            981.15,
+            1647.84
+          ],
+          "width_in": 61.375,
+          "room": "living"
+        },
+        {
+          "kind": "window",
+          "mark": "N111",
+          "location": [
+            1192.85,
+            1763.73
+          ],
+          "width_in": 68.5,
+          "room": "living"
+        },
+        {
+          "kind": "window",
+          "mark": "N108",
+          "location": [
+            2291.5,
+            2121.56
+          ],
+          "width_in": 75.75,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": "N107",
+          "location": [
+            2324.9,
+            2122.62
+          ],
+          "width_in": 38.5,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": "N101",
+          "location": [
+            2683.05,
+            660.74
+          ],
+          "width_in": 36.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "N114",
+          "location": [
+            982.9,
+            601.77
+          ],
+          "width_in": 51.25,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": "N113",
+          "location": [
+            984.7,
+            631.77
+          ],
+          "width_in": 51.25,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": "N103",
+          "location": [
+            2753.11,
+            783.08
+          ],
+          "width_in": 36.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "N109",
+          "location": [
+            1992.19,
+            1620.4
+          ],
+          "width_in": 71.25,
+          "room": "stairs"
+        },
+        {
+          "kind": "window",
+          "mark": "N105",
+          "location": [
+            2679.77,
+            2119.01
+          ],
+          "width_in": 38.5,
+          "room": "primary bath"
+        },
+        {
+          "kind": "window",
+          "mark": "N115",
+          "location": [
+            1105.05,
+            441.81
+          ],
+          "width_in": 68.5,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": "N104",
+          "location": [
+            2752.75,
+            783.83
+          ],
+          "width_in": 36.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "N102",
+          "location": [
+            2684.28,
+            658.76
+          ],
+          "width_in": 36.0,
+          "room": "primary bedroom"
+        }
+      ],
+      "time_to_takeoff_sec": 121.067,
+      "cost_usd": 0.25441
+    },
+    {
+      "valid_file_name": "example_04",
+      "run_id": 2,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "N112",
+          "location": [
+            984.56,
+            1644.83
+          ],
+          "width_in": 61.375,
+          "room": "living"
+        },
+        {
+          "kind": "window",
+          "mark": "N107",
+          "location": [
+            2322.2,
+            2123.24
+          ],
+          "width_in": 38.5,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": "N109",
+          "location": [
+            1995.42,
+            1623.88
+          ],
+          "width_in": 71.25,
+          "room": "stairs"
+        },
+        {
+          "kind": "window",
+          "mark": "N111",
+          "location": [
+            1194.98,
+            1763.05
+          ],
+          "width_in": 68.5,
+          "room": "living"
+        },
+        {
+          "kind": "window",
+          "mark": "N115",
+          "location": [
+            1104.93,
+            444.79
+          ],
+          "width_in": 68.5,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": "N102",
+          "location": [
+            2686.71,
+            661.02
+          ],
+          "width_in": 36.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "N106",
+          "location": [
+            2674.82,
+            2119.33
+          ],
+          "width_in": 38.5,
+          "room": "primary bath"
+        },
+        {
+          "kind": "window",
+          "mark": "N113",
+          "location": [
+            982.36,
+            632.73
+          ],
+          "width_in": 51.25,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": "N110",
+          "location": [
+            1219.26,
+            1760.87
+          ],
+          "width_in": 68.5,
+          "room": "living"
+        },
+        {
+          "kind": "window",
+          "mark": "N103",
+          "location": [
+            2751.13,
+            784.34
+          ],
+          "width_in": 36.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "N114",
+          "location": [
+            985.72,
+            605.69
+          ],
+          "width_in": 51.25,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": "N104",
+          "location": [
+            2751.63,
+            787.22
+          ],
+          "width_in": 36.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "N101",
+          "location": [
+            2686.39,
+            664.11
+          ],
+          "width_in": 36.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "N105",
+          "location": [
+            2680.43,
+            2119.04
+          ],
+          "width_in": 38.5,
+          "room": "primary bath"
+        },
+        {
+          "kind": "window",
+          "mark": "N116",
+          "location": [
+            2113.55,
+            907.27
+          ],
+          "width_in": 36.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "N108",
+          "location": [
+            2295.22,
+            2118.11
+          ],
+          "width_in": 75.75,
+          "room": "office"
+        }
+      ],
+      "time_to_takeoff_sec": 119.286,
+      "cost_usd": 0.243396
+    },
+    {
+      "valid_file_name": "example_05",
+      "run_id": 1,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "9",
+          "location": [
+            2206.44,
+            2519.67
+          ],
+          "width_in": 193.5,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": "2",
+          "location": [
+            2092.63,
+            1784.62
+          ],
+          "width_in": 12.0,
+          "room": "foyer"
+        },
+        {
+          "kind": "window",
+          "mark": "9",
+          "location": [
+            2213.79,
+            2516.17
+          ],
+          "width_in": 187.75,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": "12",
+          "location": [
+            1336.53,
+            2377.79
+          ],
+          "width_in": 133.0,
+          "room": "family room"
+        },
+        {
+          "kind": "window",
+          "mark": "8",
+          "location": [
+            2637.43,
+            2392.74
+          ],
+          "width_in": 103.5,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": "8",
+          "location": [
+            2633.41,
+            2387.64
+          ],
+          "width_in": 103.5,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": "10",
+          "location": [
+            1770.96,
+            2421.6
+          ],
+          "width_in": 138.0,
+          "room": "dining room"
+        },
+        {
+          "kind": "window",
+          "mark": "7",
+          "location": [
+            2870.18,
+            2158.83
+          ],
+          "width_in": 201.0,
+          "room": "sitting area"
+        },
+        {
+          "kind": "window",
+          "mark": "13",
+          "location": [
+            1241.56,
+            2348.88
+          ],
+          "width_in": 32.0,
+          "room": "family room"
+        },
+        {
+          "kind": "window",
+          "mark": "2",
+          "location": [
+            2330.75,
+            1782.86
+          ],
+          "width_in": 12.0,
+          "room": "foyer"
+        },
+        {
+          "kind": "window",
+          "mark": "11",
+          "location": [
+            1442.1,
+            2350.73
+          ],
+          "width_in": 32.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": "3",
+          "location": [
+            2208.72,
+            1853.71
+          ],
+          "width_in": 220.0,
+          "room": "foyer"
+        },
+        {
+          "kind": "window",
+          "mark": "5",
+          "location": [
+            3785.91,
+            1601.98
+          ],
+          "width_in": null,
+          "room": "master bath"
+        },
+        {
+          "kind": "window",
+          "mark": "14",
+          "location": [
+            1145.79,
+            1776.05
+          ],
+          "width_in": 36.0,
+          "room": "butler's pantry"
+        },
+        {
+          "kind": "window",
+          "mark": "9",
+          "location": [
+            2213.09,
+            2513.35
+          ],
+          "width_in": 187.75,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": "6",
+          "location": [
+            3031.12,
+            2041.8
+          ],
+          "width_in": 136.0,
+          "room": "sitting area"
+        },
+        {
+          "kind": "window",
+          "mark": "1",
+          "location": [
+            1919.11,
+            1891.4
+          ],
+          "width_in": 69.0,
+          "room": "gallery"
+        },
+        {
+          "kind": "window",
+          "mark": "3",
+          "location": [
+            1915.94,
+            1890.51
+          ],
+          "width_in": 174.5,
+          "room": "gallery"
+        },
+        {
+          "kind": "window",
+          "mark": "3",
+          "location": [
+            2505.25,
+            1886.01
+          ],
+          "width_in": 174.5,
+          "room": "gallery"
+        },
+        {
+          "kind": "window",
+          "mark": "4",
+          "location": [
+            2503.21,
+            1886.46
+          ],
+          "width_in": 66.0,
+          "room": "gallery"
+        }
+      ],
+      "time_to_takeoff_sec": 164.784,
+      "cost_usd": 0.325925
+    },
+    {
+      "valid_file_name": "example_05",
+      "run_id": 2,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "9",
+          "location": [
+            2209.48,
+            2519.83
+          ],
+          "width_in": 187.75,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": "10",
+          "location": [
+            1776.77,
+            2424.1
+          ],
+          "width_in": 138.0,
+          "room": "dining room"
+        },
+        {
+          "kind": "window",
+          "mark": "8",
+          "location": [
+            2638.59,
+            2388.56
+          ],
+          "width_in": 103.5,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": "4",
+          "location": [
+            2505.02,
+            1887.17
+          ],
+          "width_in": 66.0,
+          "room": "gallery"
+        },
+        {
+          "kind": "window",
+          "mark": "14",
+          "location": [
+            1148.49,
+            1780.49
+          ],
+          "width_in": 36.0,
+          "room": "butler's pantry"
+        },
+        {
+          "kind": "window",
+          "mark": "12",
+          "location": [
+            1337.27,
+            2383.47
+          ],
+          "width_in": 133.0,
+          "room": "family room"
+        },
+        {
+          "kind": "window",
+          "mark": "3",
+          "location": [
+            2502.6,
+            1893.17
+          ],
+          "width_in": 174.5,
+          "room": "gallery"
+        },
+        {
+          "kind": "window",
+          "mark": "3",
+          "location": [
+            1922.7,
+            1886.05
+          ],
+          "width_in": 174.5,
+          "room": "gallery"
+        },
+        {
+          "kind": "window",
+          "mark": "9",
+          "location": [
+            2207.34,
+            2518.09
+          ],
+          "width_in": 193.5,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": "8",
+          "location": [
+            2629.5,
+            2389.94
+          ],
+          "width_in": 103.5,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": "5",
+          "location": [
+            3791.49,
+            1602.83
+          ],
+          "width_in": null,
+          "room": "master bath"
+        },
+        {
+          "kind": "window",
+          "mark": "3",
+          "location": [
+            2208.48,
+            1851.55
+          ],
+          "width_in": 220.0,
+          "room": "foyer"
+        },
+        {
+          "kind": "window",
+          "mark": "13",
+          "location": [
+            1235.25,
+            2351.77
+          ],
+          "width_in": 32.0,
+          "room": "family room"
+        },
+        {
+          "kind": "window",
+          "mark": "6",
+          "location": [
+            3030.29,
+            2045.41
+          ],
+          "width_in": 136.0,
+          "room": "sitting area"
+        },
+        {
+          "kind": "window",
+          "mark": "9",
+          "location": [
+            2207.91,
+            2513.19
+          ],
+          "width_in": 187.75,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": "2",
+          "location": [
+            2090.35,
+            1781.09
+          ],
+          "width_in": 12.0,
+          "room": "foyer"
+        },
+        {
+          "kind": "window",
+          "mark": "2",
+          "location": [
+            2335.28,
+            1783.9
+          ],
+          "width_in": 12.0,
+          "room": "foyer"
+        },
+        {
+          "kind": "window",
+          "mark": "7",
+          "location": [
+            2873.4,
+            2161.95
+          ],
+          "width_in": 201.0,
+          "room": "sitting area"
+        },
+        {
+          "kind": "window",
+          "mark": "11",
+          "location": [
+            1447.67,
+            2351.78
+          ],
+          "width_in": 32.0,
+          "room": "kitchen"
+        }
+      ],
+      "time_to_takeoff_sec": 139.899,
+      "cost_usd": 0.309614
+    },
+    {
+      "valid_file_name": "example_06",
+      "run_id": 1,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "1",
+          "location": [
+            2703.44,
+            1821.57
+          ],
+          "width_in": 30.0,
+          "room": "entry"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3468.12,
+            834.12
+          ],
+          "width_in": 30.0,
+          "room": "bedroom 1"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3008.92,
+            754.4
+          ],
+          "width_in": 36.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2673.12,
+            675.45
+          ],
+          "width_in": 60.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3235.83,
+            2035.66
+          ],
+          "width_in": 24.0,
+          "room": "powder room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3249.59,
+            833.17
+          ],
+          "width_in": 30.0,
+          "room": "bedroom 1"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3477.42,
+            2037.68
+          ],
+          "width_in": 24.0,
+          "room": "mud room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2849.49,
+            673.88
+          ],
+          "width_in": 42.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            840.15,
+            2247.18
+          ],
+          "width_in": 36.0,
+          "room": "den"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3354.48,
+            830.99
+          ],
+          "width_in": 42.0,
+          "room": "bedroom 1"
+        },
+        {
+          "kind": "window",
+          "mark": "3",
+          "location": [
+            973.33,
+            2247.13
+          ],
+          "width_in": 36.0,
+          "room": "den"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2319.86,
+            750.8
+          ],
+          "width_in": 35.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            588.53,
+            1695.37
+          ],
+          "width_in": 36.0,
+          "room": "den"
+        },
+        {
+          "kind": "window",
+          "mark": "8",
+          "location": [
+            1784.5,
+            835.74
+          ],
+          "width_in": 36.0,
+          "room": "dining room"
+        },
+        {
+          "kind": "window",
+          "mark": "9",
+          "location": [
+            1960.59,
+            832.79
+          ],
+          "width_in": 72.0,
+          "room": "dining room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3542.48,
+            888.2
+          ],
+          "width_in": 24.0,
+          "room": "bedroom 1"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3875.38,
+            1101.69
+          ],
+          "width_in": 48.0,
+          "room": "3-car garage"
+        },
+        {
+          "kind": "window",
+          "mark": "7",
+          "location": [
+            1712.17,
+            879.56
+          ],
+          "width_in": 24.0,
+          "room": "dining room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2493.93,
+            676.34
+          ],
+          "width_in": 38.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            502.3,
+            1759.77
+          ],
+          "width_in": 34.0,
+          "room": "den"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2324.91,
+            752.82
+          ],
+          "width_in": 35.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            4451.35,
+            1103.02
+          ],
+          "width_in": 48.0,
+          "room": "3-car garage"
+        },
+        {
+          "kind": "window",
+          "mark": "1",
+          "location": [
+            2543.88,
+            2154.21
+          ],
+          "width_in": 48.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": "4",
+          "location": [
+            798.84,
+            1454.89
+          ],
+          "width_in": 72.0,
+          "room": "family room"
+        },
+        {
+          "kind": "window",
+          "mark": "6",
+          "location": [
+            1717.24,
+            1282.41
+          ],
+          "width_in": 24.0,
+          "room": "dining room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1953.25,
+            2280.6
+          ],
+          "width_in": 30.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1854.17,
+            2277.39
+          ],
+          "width_in": 30.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2140.41,
+            2277.01
+          ],
+          "width_in": 30.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            712.09,
+            1694.76
+          ],
+          "width_in": 36.0,
+          "room": "den"
+        },
+        {
+          "kind": "window",
+          "mark": "2",
+          "location": [
+            2492.41,
+            2247.55
+          ],
+          "width_in": 24.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3013.51,
+            748.88
+          ],
+          "width_in": 36.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2047.95,
+            2282.11
+          ],
+          "width_in": 30.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": "5",
+          "location": [
+            850.68,
+            1332.3
+          ],
+          "width_in": 27.0,
+          "room": "family room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2851.05,
+            674.6
+          ],
+          "width_in": 43.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2488.4,
+            673.82
+          ],
+          "width_in": 42.0,
+          "room": "living room"
+        }
+      ],
+      "time_to_takeoff_sec": 165.456,
+      "cost_usd": 0.353254
+    },
+    {
+      "valid_file_name": "example_06",
+      "run_id": 2,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "7",
+          "location": [
+            1720.74,
+            879.98
+          ],
+          "width_in": 24.0,
+          "room": "dining room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3008.07,
+            752.5
+          ],
+          "width_in": 36.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            842.47,
+            2248.51
+          ],
+          "width_in": 36.0,
+          "room": "den"
+        },
+        {
+          "kind": "window",
+          "mark": "4",
+          "location": [
+            793.7,
+            1450.63
+          ],
+          "width_in": 72.0,
+          "room": "family room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2322.34,
+            753.05
+          ],
+          "width_in": 35.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2320.13,
+            751.02
+          ],
+          "width_in": 35.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3472.51,
+            2040.24
+          ],
+          "width_in": 24.0,
+          "room": "mud room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1957.9,
+            2280.55
+          ],
+          "width_in": 30.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3538.16,
+            892.94
+          ],
+          "width_in": 24.0,
+          "room": "bedroom 1"
+        },
+        {
+          "kind": "window",
+          "mark": "3",
+          "location": [
+            978.62,
+            2243.05
+          ],
+          "width_in": 36.0,
+          "room": "den"
+        },
+        {
+          "kind": "window",
+          "mark": "1",
+          "location": [
+            2702.39,
+            1823.95
+          ],
+          "width_in": 30.0,
+          "room": "entry"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2496.72,
+            677.72
+          ],
+          "width_in": 38.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": "8",
+          "location": [
+            1787.17,
+            831.75
+          ],
+          "width_in": 36.0,
+          "room": "dining room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2856.31,
+            675.92
+          ],
+          "width_in": 43.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": "2",
+          "location": [
+            2494.83,
+            2242.42
+          ],
+          "width_in": 24.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3868.39,
+            1106.85
+          ],
+          "width_in": 48.0,
+          "room": "3-car garage"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            501.56,
+            1762.98
+          ],
+          "width_in": 34.0,
+          "room": "den"
+        },
+        {
+          "kind": "window",
+          "mark": "9",
+          "location": [
+            1955.93,
+            833.96
+          ],
+          "width_in": 72.0,
+          "room": "dining room"
+        },
+        {
+          "kind": "window",
+          "mark": "1",
+          "location": [
+            2537.26,
+            2159.43
+          ],
+          "width_in": 48.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3362.54,
+            836.44
+          ],
+          "width_in": 42.0,
+          "room": "bedroom 1"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            589.45,
+            1690.49
+          ],
+          "width_in": 36.0,
+          "room": "den"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3474.92,
+            832.55
+          ],
+          "width_in": 30.0,
+          "room": "bedroom 1"
+        },
+        {
+          "kind": "window",
+          "mark": "5",
+          "location": [
+            853.89,
+            1331.78
+          ],
+          "width_in": 27.0,
+          "room": "family room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            703.84,
+            1692.06
+          ],
+          "width_in": 36.0,
+          "room": "den"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3015.19,
+            751.55
+          ],
+          "width_in": 36.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            4449.9,
+            1103.3
+          ],
+          "width_in": 48.0,
+          "room": "3-car garage"
+        },
+        {
+          "kind": "window",
+          "mark": "6",
+          "location": [
+            1715.45,
+            1280.23
+          ],
+          "width_in": 24.0,
+          "room": "dining room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2673.37,
+            677.65
+          ],
+          "width_in": 60.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2043.87,
+            2276.9
+          ],
+          "width_in": 30.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3240.56,
+            834.68
+          ],
+          "width_in": 30.0,
+          "room": "bedroom 1"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            3240.08,
+            2041.69
+          ],
+          "width_in": 24.0,
+          "room": "powder room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1857.67,
+            2277.71
+          ],
+          "width_in": 30.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2145.4,
+            2280.75
+          ],
+          "width_in": 30.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2856.28,
+            675.89
+          ],
+          "width_in": 42.0,
+          "room": "living room"
+        }
+      ],
+      "time_to_takeoff_sec": 168.381,
+      "cost_usd": 0.328723
+    },
+    {
+      "valid_file_name": "example_07",
+      "run_id": 1,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "114",
+          "location": [
+            2256.28,
+            2274.25
+          ],
+          "width_in": 48.0,
+          "room": "hallway"
+        },
+        {
+          "kind": "window",
+          "mark": "110B",
+          "location": [
+            843.03,
+            3050.32
+          ],
+          "width_in": 18.0,
+          "room": "primary bath"
+        },
+        {
+          "kind": "window",
+          "mark": "100B",
+          "location": [
+            1124.08,
+            274.2
+          ],
+          "width_in": 24.0,
+          "room": "family"
+        },
+        {
+          "kind": "window",
+          "mark": "100A",
+          "location": [
+            769.55,
+            271.45
+          ],
+          "width_in": 24.0,
+          "room": "family"
+        },
+        {
+          "kind": "window",
+          "mark": "110C",
+          "location": [
+            565.24,
+            3049.58
+          ],
+          "width_in": 30.0,
+          "room": "primary bath"
+        },
+        {
+          "kind": "window",
+          "mark": "104C",
+          "location": [
+            2072.34,
+            1689.63
+          ],
+          "width_in": 59.25,
+          "room": "kitchen/living"
+        },
+        {
+          "kind": "window",
+          "mark": "112",
+          "location": [
+            1449.25,
+            3052.4
+          ],
+          "width_in": 30.0,
+          "room": "bath"
+        },
+        {
+          "kind": "window",
+          "mark": "104A",
+          "location": [
+            2074.48,
+            1270.71
+          ],
+          "width_in": 59.25,
+          "room": "kitchen/living"
+        },
+        {
+          "kind": "window",
+          "mark": "103",
+          "location": [
+            2376.58,
+            604.65
+          ],
+          "width_in": 36.0,
+          "room": "butler"
+        },
+        {
+          "kind": "window",
+          "mark": "101",
+          "location": [
+            1588.92,
+            270.46
+          ],
+          "width_in": 20.0,
+          "room": "pwr."
+        },
+        {
+          "kind": "window",
+          "mark": "113A",
+          "location": [
+            1647.81,
+            3051.33
+          ],
+          "width_in": 28.0,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "102",
+          "location": [
+            1763.66,
+            269.06
+          ],
+          "width_in": 24.0,
+          "room": "pantry"
+        },
+        {
+          "kind": "window",
+          "mark": "117",
+          "location": [
+            3263.81,
+            2620.49
+          ],
+          "width_in": 40.0,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "117",
+          "location": [
+            3264.97,
+            2588.37
+          ],
+          "width_in": 40.0,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "113B",
+          "location": [
+            1997.02,
+            3051.37
+          ],
+          "width_in": 28.0,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "110A",
+          "location": [
+            446.39,
+            2800.87
+          ],
+          "width_in": 28.0,
+          "room": "primary bath"
+        },
+        {
+          "kind": "window",
+          "mark": "108A",
+          "location": [
+            549.84,
+            2276.29
+          ],
+          "width_in": 30.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "104B",
+          "location": [
+            2072.02,
+            1482.7
+          ],
+          "width_in": 59.25,
+          "room": "kitchen/living"
+        },
+        {
+          "kind": "window",
+          "mark": "103",
+          "location": [
+            2376.93,
+            580.41
+          ],
+          "width_in": 36.0,
+          "room": "butler"
+        },
+        {
+          "kind": "window",
+          "mark": "105",
+          "location": [
+            1242.93,
+            2153.24
+          ],
+          "width_in": 73.25,
+          "room": "entry"
+        },
+        {
+          "kind": "window",
+          "mark": "108B",
+          "location": [
+            990.35,
+            2274.85
+          ],
+          "width_in": 30.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "105",
+          "location": [
+            1962.45,
+            2086.96
+          ],
+          "width_in": 30.0,
+          "room": "entry"
+        }
+      ],
+      "time_to_takeoff_sec": 136.646,
+      "cost_usd": 0.272894
+    },
+    {
+      "valid_file_name": "example_07",
+      "run_id": 2,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "113B",
+          "location": [
+            2002.67,
+            3052.48
+          ],
+          "width_in": 28.0,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "102",
+          "location": [
+            1766.89,
+            269.88
+          ],
+          "width_in": 24.0,
+          "room": "pantry"
+        },
+        {
+          "kind": "window",
+          "mark": "114",
+          "location": [
+            2255.06,
+            2274.32
+          ],
+          "width_in": 48.0,
+          "room": "hallway"
+        },
+        {
+          "kind": "window",
+          "mark": "105",
+          "location": [
+            1245.92,
+            2148.33
+          ],
+          "width_in": 73.25,
+          "room": "entry"
+        },
+        {
+          "kind": "window",
+          "mark": "110A",
+          "location": [
+            442.88,
+            2799.05
+          ],
+          "width_in": 28.0,
+          "room": "primary bath"
+        },
+        {
+          "kind": "window",
+          "mark": "110B",
+          "location": [
+            848.05,
+            3050.06
+          ],
+          "width_in": 18.0,
+          "room": "primary bath"
+        },
+        {
+          "kind": "window",
+          "mark": "100B",
+          "location": [
+            1127.38,
+            269.1
+          ],
+          "width_in": 24.0,
+          "room": "family"
+        },
+        {
+          "kind": "window",
+          "mark": "103",
+          "location": [
+            2376.17,
+            606.37
+          ],
+          "width_in": 36.0,
+          "room": "butler"
+        },
+        {
+          "kind": "window",
+          "mark": "108B",
+          "location": [
+            985.84,
+            2276.31
+          ],
+          "width_in": 30.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "117",
+          "location": [
+            3266.36,
+            2619.64
+          ],
+          "width_in": 40.0,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "117",
+          "location": [
+            3263.24,
+            2591.18
+          ],
+          "width_in": 40.0,
+          "room": "garage"
+        },
+        {
+          "kind": "window",
+          "mark": "104B",
+          "location": [
+            2072.09,
+            1482.13
+          ],
+          "width_in": 59.25,
+          "room": "kitchen/living"
+        },
+        {
+          "kind": "window",
+          "mark": "104A",
+          "location": [
+            2072.92,
+            1275.12
+          ],
+          "width_in": 59.25,
+          "room": "kitchen/living"
+        },
+        {
+          "kind": "window",
+          "mark": "112",
+          "location": [
+            1444.09,
+            3051.43
+          ],
+          "width_in": 30.0,
+          "room": "bath"
+        },
+        {
+          "kind": "window",
+          "mark": "100A",
+          "location": [
+            770.54,
+            274.0
+          ],
+          "width_in": 24.0,
+          "room": "family"
+        },
+        {
+          "kind": "window",
+          "mark": "113A",
+          "location": [
+            1647.07,
+            3050.08
+          ],
+          "width_in": 28.0,
+          "room": "bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "103",
+          "location": [
+            2376.37,
+            577.64
+          ],
+          "width_in": 36.0,
+          "room": "butler"
+        },
+        {
+          "kind": "window",
+          "mark": "110C",
+          "location": [
+            564.14,
+            3054.13
+          ],
+          "width_in": 30.0,
+          "room": "primary bath"
+        },
+        {
+          "kind": "window",
+          "mark": "108A",
+          "location": [
+            548.23,
+            2270.81
+          ],
+          "width_in": 30.0,
+          "room": "primary bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": "104C",
+          "location": [
+            2077.59,
+            1691.24
+          ],
+          "width_in": 59.25,
+          "room": "kitchen/living"
+        }
+      ],
+      "time_to_takeoff_sec": 153.056,
+      "cost_usd": 0.274488
+    },
+    {
+      "valid_file_name": "example_08",
+      "run_id": 1,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            1259.97,
+            1410.08
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W1",
+          "location": [
+            290.67,
+            1237.15
+          ],
+          "width_in": 40.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            1497.02,
+            2335.29
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W5",
+          "location": [
+            847.67,
+            2341.59
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W2",
+          "location": [
+            630.38,
+            1356.87
+          ],
+          "width_in": 45.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "W5",
+          "location": [
+            1494.31,
+            2339.73
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W8",
+          "location": [
+            2455.27,
+            1412.6
+          ],
+          "width_in": 72.0,
+          "room": "stairway 2"
+        },
+        {
+          "kind": "window",
+          "mark": "W12",
+          "location": [
+            3793.7,
+            1165.3
+          ],
+          "width_in": 60.0,
+          "room": "tv room"
+        },
+        {
+          "kind": "window",
+          "mark": "W1",
+          "location": [
+            523.05,
+            1476.8
+          ],
+          "width_in": 40.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "W11",
+          "location": [
+            3792.47,
+            1733.11
+          ],
+          "width_in": 24.5,
+          "room": "tv room"
+        },
+        {
+          "kind": "window",
+          "mark": "W5",
+          "location": [
+            1606.67,
+            2338.67
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW2",
+          "location": [
+            704.81,
+            2194.2
+          ],
+          "width_in": 77.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W1",
+          "location": [
+            405.88,
+            1359.11
+          ],
+          "width_in": 40.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "W5",
+          "location": [
+            2211.27,
+            2340.93
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W4",
+          "location": [
+            709.67,
+            2216.62
+          ],
+          "width_in": 59.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W10",
+          "location": [
+            3730.5,
+            1838.43
+          ],
+          "width_in": 36.0,
+          "room": "tv room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            1604.0,
+            2341.61
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W3",
+          "location": [
+            2226.99,
+            1408.95
+          ],
+          "width_in": 61.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W5",
+          "location": [
+            1574.06,
+            2341.84
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            1569.19,
+            2335.2
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            1778.55,
+            1413.88
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            2219.35,
+            1410.83
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W3",
+          "location": [
+            810.63,
+            1413.63
+          ],
+          "width_in": 61.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W1",
+          "location": [
+            643.52,
+            1590.83
+          ],
+          "width_in": 40.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            1258.11,
+            1410.24
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W5",
+          "location": [
+            1538.74,
+            2338.84
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            1778.62,
+            1414.83
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            848.77,
+            2339.63
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W4",
+          "location": [
+            708.62,
+            2189.72
+          ],
+          "width_in": 59.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W2",
+          "location": [
+            395.74,
+            1121.55
+          ],
+          "width_in": 45.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "TW2",
+          "location": [
+            710.57,
+            2191.82
+          ],
+          "width_in": 77.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W4",
+          "location": [
+            2337.93,
+            2223.03
+          ],
+          "width_in": 59.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            1534.63,
+            2339.37
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W9",
+          "location": [
+            2730.02,
+            992.27
+          ],
+          "width_in": 82.0,
+          "room": "stairway 2"
+        },
+        {
+          "kind": "window",
+          "mark": "TW2",
+          "location": [
+            2334.74,
+            1993.2
+          ],
+          "width_in": 77.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W4",
+          "location": [
+            2307.39,
+            2218.6
+          ],
+          "width_in": 59.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W2",
+          "location": [
+            509.61,
+            1241.6
+          ],
+          "width_in": 45.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "W27",
+          "location": [
+            2722.26,
+            1836.77
+          ],
+          "width_in": 60.0,
+          "room": "bath 3"
+        }
+      ],
+      "time_to_takeoff_sec": 204.28,
+      "cost_usd": 0.401265
+    },
+    {
+      "valid_file_name": "example_08",
+      "run_id": 2,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": "TW2",
+          "location": [
+            2306.96,
+            2221.01
+          ],
+          "width_in": 77.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W2",
+          "location": [
+            628.95,
+            1356.22
+          ],
+          "width_in": 45.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "W4",
+          "location": [
+            2332.19,
+            2218.97
+          ],
+          "width_in": 59.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W1",
+          "location": [
+            404.75,
+            1358.91
+          ],
+          "width_in": 40.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "W9",
+          "location": [
+            2734.36,
+            991.88
+          ],
+          "width_in": 82.0,
+          "room": "stairway 2"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            1254.43,
+            1415.32
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            1781.31,
+            1409.75
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            846.05,
+            2336.38
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            1254.18,
+            1409.91
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W1",
+          "location": [
+            524.86,
+            1478.61
+          ],
+          "width_in": 40.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "W2",
+          "location": [
+            516.42,
+            1236.23
+          ],
+          "width_in": 45.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "W4",
+          "location": [
+            708.65,
+            2220.91
+          ],
+          "width_in": 59.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W5",
+          "location": [
+            842.11,
+            2341.16
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W3",
+          "location": [
+            809.23,
+            1410.23
+          ],
+          "width_in": 61.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W4",
+          "location": [
+            2303.11,
+            2216.93
+          ],
+          "width_in": 59.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W12",
+          "location": [
+            3793.3,
+            1166.31
+          ],
+          "width_in": 60.0,
+          "room": "tv room"
+        },
+        {
+          "kind": "window",
+          "mark": "W5",
+          "location": [
+            1611.14,
+            2339.52
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W5",
+          "location": [
+            1536.55,
+            2335.37
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W5",
+          "location": [
+            1499.51,
+            2341.68
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W5",
+          "location": [
+            2211.21,
+            2337.4
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW2",
+          "location": [
+            712.0,
+            2190.59
+          ],
+          "width_in": 77.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W2",
+          "location": [
+            398.55,
+            1123.12
+          ],
+          "width_in": 45.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "W5",
+          "location": [
+            1574.93,
+            2340.6
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W10",
+          "location": [
+            3725.95,
+            1834.57
+          ],
+          "width_in": 36.0,
+          "room": "tv room"
+        },
+        {
+          "kind": "window",
+          "mark": "W3",
+          "location": [
+            2222.09,
+            1413.28
+          ],
+          "width_in": 61.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            1572.9,
+            2340.01
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W1",
+          "location": [
+            287.04,
+            1238.51
+          ],
+          "width_in": 40.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "TW1",
+          "location": [
+            805.57,
+            1410.89
+          ],
+          "width_in": 83.5,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W11",
+          "location": [
+            3789.68,
+            1734.13
+          ],
+          "width_in": 24.5,
+          "room": "tv room"
+        },
+        {
+          "kind": "window",
+          "mark": "TW2",
+          "location": [
+            712.15,
+            2193.02
+          ],
+          "width_in": 77.0,
+          "room": "great room"
+        },
+        {
+          "kind": "window",
+          "mark": "W27",
+          "location": [
+            2729.26,
+            1838.84
+          ],
+          "width_in": 60.0,
+          "room": "bath 3"
+        },
+        {
+          "kind": "window",
+          "mark": "W1",
+          "location": [
+            640.01,
+            1595.21
+          ],
+          "width_in": 40.0,
+          "room": "bridge"
+        },
+        {
+          "kind": "window",
+          "mark": "W8",
+          "location": [
+            2455.92,
+            1409.24
+          ],
+          "width_in": 72.0,
+          "room": "stairway 2"
+        },
+        {
+          "kind": "window",
+          "mark": "W4",
+          "location": [
+            708.07,
+            2190.03
+          ],
+          "width_in": 59.0,
+          "room": "great room"
+        }
+      ],
+      "time_to_takeoff_sec": 228.948,
+      "cost_usd": 0.413765
+    },
+    {
+      "valid_file_name": "example_09",
+      "run_id": 1,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1000.94,
+            532.07
+          ],
+          "width_in": 27.0,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1598.38,
+            309.85
+          ],
+          "width_in": 35.0,
+          "room": "laundry"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2892.44,
+            1808.91
+          ],
+          "width_in": 27.0,
+          "room": "craft room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            928.99,
+            2392.89
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1368.59,
+            1776.75
+          ],
+          "width_in": 27.0,
+          "room": "guest bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1153.56,
+            2912.61
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            995.73,
+            882.61
+          ],
+          "width_in": 27.0,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2893.37,
+            1975.35
+          ],
+          "width_in": 27.0,
+          "room": "craft room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2052.25,
+            586.77
+          ],
+          "width_in": 16.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1369.52,
+            1689.81
+          ],
+          "width_in": 27.0,
+          "room": "guest bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            926.88,
+            2785.31
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2251.17,
+            589.58
+          ],
+          "width_in": 16.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            998.42,
+            452.58
+          ],
+          "width_in": 27.0,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2577.66,
+            587.31
+          ],
+          "width_in": 28.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1367.99,
+            1399.48
+          ],
+          "width_in": 27.0,
+          "room": "mudroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1228.17,
+            2169.57
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1365.27,
+            1482.54
+          ],
+          "width_in": 27.0,
+          "room": "mudroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2489.35,
+            587.37
+          ],
+          "width_in": 28.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1000.98,
+            795.5
+          ],
+          "width_in": 27.0,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            927.26,
+            2697.73
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1541.42,
+            1209.7
+          ],
+          "width_in": 18.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2175.13,
+            2909.79
+          ],
+          "width_in": 27.0,
+          "room": "hangout / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1536.5,
+            1042.09
+          ],
+          "width_in": 18.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            929.06,
+            2868.34
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            985.91,
+            2914.59
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1143.32,
+            2173.42
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2262.7,
+            2911.63
+          ],
+          "width_in": 27.0,
+          "room": "hangout / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2365.31,
+            2911.14
+          ],
+          "width_in": 27.0,
+          "room": "hangout / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2891.76,
+            1891.1
+          ],
+          "width_in": 27.0,
+          "room": "craft room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2448.74,
+            2910.48
+          ],
+          "width_in": 27.0,
+          "room": "hangout / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            930.78,
+            2305.85
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1235.92,
+            311.07
+          ],
+          "width_in": 35.0,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2671.16,
+            592.38
+          ],
+          "width_in": 28.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1068.44,
+            2913.47
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        }
+      ],
+      "time_to_takeoff_sec": 163.283,
+      "cost_usd": 0.340784
+    },
+    {
+      "valid_file_name": "example_09",
+      "run_id": 2,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1148.82,
+            2173.58
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2055.97,
+            588.52
+          ],
+          "width_in": 16.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2582.39,
+            591.09
+          ],
+          "width_in": 28.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1068.03,
+            2912.3
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            998.59,
+            448.8
+          ],
+          "width_in": 27.0,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1000.28,
+            797.31
+          ],
+          "width_in": 27.0,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2249.76,
+            591.84
+          ],
+          "width_in": 16.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1150.14,
+            2913.11
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            929.93,
+            2303.65
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2670.43,
+            587.33
+          ],
+          "width_in": 28.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2265.8,
+            2913.9
+          ],
+          "width_in": 27.0,
+          "room": "hangout / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1538.81,
+            1210.64
+          ],
+          "width_in": 18.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1370.87,
+            1774.43
+          ],
+          "width_in": 27.0,
+          "room": "guest bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            928.52,
+            2868.8
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2891.35,
+            1808.4
+          ],
+          "width_in": 27.0,
+          "room": "craft room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2446.99,
+            2913.18
+          ],
+          "width_in": 27.0,
+          "room": "hangout / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2888.55,
+            1894.26
+          ],
+          "width_in": 27.0,
+          "room": "craft room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            930.05,
+            2700.01
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            995.39,
+            881.96
+          ],
+          "width_in": 27.0,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            932.2,
+            2389.94
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            999.32,
+            532.96
+          ],
+          "width_in": 27.0,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1228.44,
+            2173.7
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2365.08,
+            2909.99
+          ],
+          "width_in": 27.0,
+          "room": "hangout / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            986.05,
+            2915.81
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2891.6,
+            1977.52
+          ],
+          "width_in": 27.0,
+          "room": "craft room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            927.83,
+            2782.63
+          ],
+          "width_in": 27.0,
+          "room": "music room / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1535.6,
+            1042.57
+          ],
+          "width_in": 18.0,
+          "room": "living room"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2491.79,
+            592.34
+          ],
+          "width_in": 28.0,
+          "room": "kitchen"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1371.52,
+            1481.83
+          ],
+          "width_in": 27.0,
+          "room": "mudroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            2179.93,
+            2910.72
+          ],
+          "width_in": 27.0,
+          "room": "hangout / adu bedroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1372.44,
+            1398.57
+          ],
+          "width_in": 27.0,
+          "room": "mudroom"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1236.15,
+            306.78
+          ],
+          "width_in": 35.0,
+          "room": "office"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            1367.53,
+            1686.53
+          ],
+          "width_in": 27.0,
+          "room": "guest bedroom"
+        }
+      ],
+      "time_to_takeoff_sec": 151.773,
+      "cost_usd": 0.323661
+    },
+    {
+      "valid_file_name": "example_10",
+      "run_id": 1,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            751.35,
+            517.17
+          ],
+          "width_in": 30,
+          "room": "hall"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            260.91,
+            1939.85
+          ],
+          "width_in": 48.0,
+          "room": "retail"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            153.72,
+            2005.45
+          ],
+          "width_in": 48.0,
+          "room": "retail"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            344.27,
+            516.19
+          ],
+          "width_in": 24,
+          "room": "ada bath"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            478.39,
+            2006.43
+          ],
+          "width_in": 25.0,
+          "room": "retail"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            755.13,
+            1973.54
+          ],
+          "width_in": 30.0,
+          "room": "retail"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            819.46,
+            2008.79
+          ],
+          "width_in": 25.0,
+          "room": "retail"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            505.16,
+            516.96
+          ],
+          "width_in": 24,
+          "room": "ada bath"
+        }
+      ],
+      "time_to_takeoff_sec": 110.321,
+      "cost_usd": 0.233122
+    },
+    {
+      "valid_file_name": "example_10",
+      "run_id": 2,
+      "rows": [
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            504.32,
+            516.2
+          ],
+          "width_in": 24,
+          "room": "ada bath"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            260.67,
+            1938.81
+          ],
+          "width_in": 48.0,
+          "room": "retail"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            819.57,
+            2006.78
+          ],
+          "width_in": 25.0,
+          "room": "retail"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            754.83,
+            1974.59
+          ],
+          "width_in": 30.0,
+          "room": "retail"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            546.44,
+            1972.63
+          ],
+          "width_in": 30.0,
+          "room": "retail"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            478.97,
+            2005.76
+          ],
+          "width_in": 25.0,
+          "room": "retail"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            751.77,
+            515.19
+          ],
+          "width_in": 30,
+          "room": "hall"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            152.75,
+            2005.98
+          ],
+          "width_in": 48.0,
+          "room": "retail"
+        },
+        {
+          "kind": "window",
+          "mark": null,
+          "location": [
+            342.12,
+            514.76
+          ],
+          "width_in": 24,
+          "room": "ada bath"
+        }
+      ],
+      "time_to_takeoff_sec": 119.818,
+      "cost_usd": 0.227008
+    }
+  ]
+}

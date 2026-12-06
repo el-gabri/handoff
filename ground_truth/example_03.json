@@ -1,0 +1,197 @@
+{
+  "test_n": 3,
+  "input": "Identify every wall-window unit represented anywhere on the complete floor_plan.png, across all rooms and attached areas. Include retained existing, new and replacement windows. Exclude doors, roof skylights and openings marked removed or patch/fill. Use schedules and elevations to resolve sizes and joined/stacked units. Return one row per physical unit; all locations are pixel points on this full plan. Units sharing a plan opening may share its anchor. Supporting views do not add physical quantity or introduce output coordinate systems. Dashed SKYLT symbols are roof openings and are excluded. Include the upper fixed bedroom units and the lower units. Existing-residence windows visible only on other elevations are outside this plan inventory.",
+  "floor_plan": "inputs/example_03/floor_plan.png",
+  "floor_plan_size_px": [
+    3659,
+    1863
+  ],
+  "supporting_rois": [
+    "inputs/example_03/elevation_rear.png",
+    "inputs/example_03/elevation_north.png",
+    "inputs/example_03/elevation_south.png"
+  ],
+  "project_group": "project_03",
+  "rows": [
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        607.0,
+        522.5
+      ],
+      "width_in": 24,
+      "room": "bath"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1194.0,
+        522.5
+      ],
+      "width_in": 36,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1405.6,
+        522.5
+      ],
+      "width_in": 28,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1493.0,
+        522.5
+      ],
+      "width_in": 28,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1580.4,
+        522.5
+      ],
+      "width_in": 28,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3071.6,
+        541.0
+      ],
+      "width_in": 28,
+      "room": "garage"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3159.0,
+        541.0
+      ],
+      "width_in": 28,
+      "room": "garage"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3246.4,
+        541.0
+      ],
+      "width_in": 28,
+      "room": "garage"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        452.5,
+        944.6
+      ],
+      "width_in": 28,
+      "room": "bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        452.5,
+        1032.0
+      ],
+      "width_in": 28,
+      "room": "bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        452.5,
+        1119.4
+      ],
+      "width_in": 28,
+      "room": "bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1071.2,
+        1045.0
+      ],
+      "width_in": 30,
+      "room": "dining"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        1164.8,
+        1045.0
+      ],
+      "width_in": 30,
+      "room": "dining"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        630.1,
+        1211.05
+      ],
+      "width_in": 48,
+      "room": "bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        779.9,
+        1211.05
+      ],
+      "width_in": 48,
+      "room": "bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        592.6,
+        1233.0
+      ],
+      "width_in": 36,
+      "room": "bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        705.0,
+        1233.0
+      ],
+      "width_in": 36,
+      "room": "bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        817.4,
+        1233.0
+      ],
+      "width_in": 36,
+      "room": "bedroom"
+    }
+  ]
+}

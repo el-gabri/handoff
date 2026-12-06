@@ -1,0 +1,149 @@
+{
+  "test_n": 2,
+  "input": "Identify every wall-window unit represented anywhere on the complete floor_plan.png, across all rooms and attached areas. Include retained existing, new and replacement windows. Exclude doors, roof skylights and openings marked removed or patch/fill. Use schedules and elevations to resolve sizes and joined/stacked units. Return one row per physical unit; all locations are pixel points on this full plan. Units sharing a plan opening may share its anchor. Supporting views do not add physical quantity or introduce output coordinate systems. Existing windows are part of this inventory; do not restrict the output to the altered ADU or replacement work. Other drawings may show openings outside this plan; only units represented on this plan are in scope.",
+  "floor_plan": "inputs/example_02/floor_plan.png",
+  "floor_plan_size_px": [
+    4443,
+    3505
+  ],
+  "supporting_rois": [
+    "inputs/example_02/window_schedule.png",
+    "inputs/example_02/elevation_west_east.png",
+    "inputs/example_02/elevation_rear.png",
+    "inputs/example_02/elevation_front.png",
+    "inputs/example_02/elevation_recesses.png"
+  ],
+  "project_group": "project_02",
+  "rows": [
+    {
+      "kind": "window",
+      "mark": "W05",
+      "location": [
+        4324.0,
+        2137.0
+      ],
+      "width_in": 24,
+      "room": "adu bath"
+    },
+    {
+      "kind": "window",
+      "mark": "W06",
+      "location": [
+        3548.0,
+        620.0
+      ],
+      "width_in": 36,
+      "room": "adu bedroom+ living"
+    },
+    {
+      "kind": "window",
+      "mark": "W10",
+      "location": [
+        3441.0,
+        746.0
+      ],
+      "width_in": 48,
+      "room": "adu bedroom+ living"
+    },
+    {
+      "kind": "window",
+      "mark": "W12",
+      "location": [
+        3767.0,
+        2445.0
+      ],
+      "width_in": 60,
+      "room": "office"
+    },
+    {
+      "kind": "window",
+      "mark": "W14",
+      "location": [
+        378.0,
+        1053.0
+      ],
+      "width_in": 72,
+      "room": "living"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2203.0,
+        1053.0
+      ],
+      "width_in": 72,
+      "room": "bedroom 1"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        3015.0,
+        1053.0
+      ],
+      "width_in": 72,
+      "room": "bedroom 2"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        93.0,
+        2346.0
+      ],
+      "width_in": 38,
+      "room": "living"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        195.0,
+        2447.0
+      ],
+      "width_in": 38,
+      "room": "living"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        994.0,
+        2447.0
+      ],
+      "width_in": 48,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2058.0,
+        2560.0
+      ],
+      "width_in": 36,
+      "room": "bath"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2379.0,
+        2560.0
+      ],
+      "width_in": 36,
+      "room": "bath"
+    },
+    {
+      "kind": "window",
+      "mark": null,
+      "location": [
+        2921.0,
+        2614.0
+      ],
+      "width_in": 72,
+      "room": "primary bedroom"
+    }
+  ]
+}

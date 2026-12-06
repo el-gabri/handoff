@@ -1,0 +1,432 @@
+{
+  "test_n": 8,
+  "input": "Identify every wall-window unit represented anywhere on the complete floor_plan.png, across all rooms and attached areas. Include retained existing, new and replacement windows. Exclude doors, roof skylights and removed or patch/fill openings. Use supporting schedules and elevations to resolve sizes and joined/stacked units. Return one row per separately framed physical window unit. All locations are pixel points on this full plan; units sharing an opening can share its anchor. Supporting views do not create extra quantity. Include separately framed TW1 and TW2 transoms above windows and glazed doors. The doors themselves are excluded; a transom can use its underlying door-opening anchor. The two TW3 units visible only on the elevation have no unambiguous floor-plan opening anchor and are outside this plan-grounded inventory. Windows anchored to the separate exterior plan are also outside this primary image. Different joined configurations can share a window mark. Use the architectural window drawings rather than the energy-model door names. Approximate unit splits in the reference are not fabrication dimensions; the drawings prohibit scaled dimensions for ordering.",
+  "floor_plan": "inputs/example_08/floor_plan.png",
+  "floor_plan_size_px": [
+    4561,
+    3387
+  ],
+  "supporting_rois": [
+    "inputs/example_08/window_schedule_s3.png",
+    "inputs/example_08/window_schedule_s5.png",
+    "inputs/example_08/window_schedule_s6.png",
+    "inputs/example_08/elevation_v11.png",
+    "inputs/example_08/elevation_v6.png",
+    "inputs/example_08/elevation_v7.png",
+    "inputs/example_08/elevation_v8.png",
+    "inputs/example_08/elevation_v9.png"
+  ],
+  "project_group": "project_08",
+  "rows": [
+    {
+      "kind": "window",
+      "mark": "W1",
+      "location": [
+        290.2,
+        1239.7
+      ],
+      "width_in": 40.0,
+      "room": "bridge"
+    },
+    {
+      "kind": "window",
+      "mark": "W1",
+      "location": [
+        408.1,
+        1357.6
+      ],
+      "width_in": 40.0,
+      "room": "bridge"
+    },
+    {
+      "kind": "window",
+      "mark": "W1",
+      "location": [
+        525.9,
+        1475.4
+      ],
+      "width_in": 40.0,
+      "room": "bridge"
+    },
+    {
+      "kind": "window",
+      "mark": "W1",
+      "location": [
+        643.8,
+        1593.4
+      ],
+      "width_in": 40.0,
+      "room": "bridge"
+    },
+    {
+      "kind": "window",
+      "mark": "W2",
+      "location": [
+        395.9,
+        1120.6
+      ],
+      "width_in": 45.0,
+      "room": "bridge"
+    },
+    {
+      "kind": "window",
+      "mark": "W2",
+      "location": [
+        513.8,
+        1238.4
+      ],
+      "width_in": 45.0,
+      "room": "bridge"
+    },
+    {
+      "kind": "window",
+      "mark": "W2",
+      "location": [
+        631.7,
+        1356.2
+      ],
+      "width_in": 45.0,
+      "room": "bridge"
+    },
+    {
+      "kind": "window",
+      "mark": "W3",
+      "location": [
+        808.3,
+        1412.0
+      ],
+      "width_in": 61.0,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "W3",
+      "location": [
+        2223.6,
+        1412.0
+      ],
+      "width_in": 61.0,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "W5",
+      "location": [
+        845.9,
+        2338.5
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "W5",
+      "location": [
+        1498.1,
+        2338.5
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "W5",
+      "location": [
+        1534.6,
+        2338.5
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "W5",
+      "location": [
+        1571.0,
+        2338.5
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "W5",
+      "location": [
+        1607.5,
+        2338.5
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "W5",
+      "location": [
+        2207.8,
+        2338.5
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "W8",
+      "location": [
+        2458.4,
+        1412.0
+      ],
+      "width_in": 72.0,
+      "room": "stairway 2"
+    },
+    {
+      "kind": "window",
+      "mark": "W9",
+      "location": [
+        2730.6,
+        995.0
+      ],
+      "width_in": 82.0,
+      "room": "stairway 2"
+    },
+    {
+      "kind": "window",
+      "mark": "W10",
+      "location": [
+        3730.1,
+        1837.5
+      ],
+      "width_in": 36.0,
+      "room": "tv room"
+    },
+    {
+      "kind": "window",
+      "mark": "W11",
+      "location": [
+        3789.5,
+        1732.6
+      ],
+      "width_in": 24.5,
+      "room": "tv room"
+    },
+    {
+      "kind": "window",
+      "mark": "W12",
+      "location": [
+        3789.5,
+        1166.1
+      ],
+      "width_in": 60.0,
+      "room": "tv room"
+    },
+    {
+      "kind": "window",
+      "mark": "W27",
+      "location": [
+        2726.8,
+        1838.0
+      ],
+      "width_in": 60.0,
+      "room": "bath 3"
+    },
+    {
+      "kind": "window",
+      "mark": "W4",
+      "location": [
+        709.0,
+        2192.63
+      ],
+      "width_in": 59.0,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "W4",
+      "location": [
+        709.0,
+        2220.0
+      ],
+      "width_in": 59.0,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "W4",
+      "location": [
+        2306.63,
+        2220.0
+      ],
+      "width_in": 59.0,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "W4",
+      "location": [
+        2334.0,
+        2220.0
+      ],
+      "width_in": 59.0,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW1",
+      "location": [
+        845.9,
+        2338.5
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW1",
+      "location": [
+        1498.1,
+        2338.5
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW1",
+      "location": [
+        1534.6,
+        2338.5
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW1",
+      "location": [
+        1571.0,
+        2338.5
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW1",
+      "location": [
+        1607.5,
+        2338.5
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW1",
+      "location": [
+        2207.8,
+        2338.5
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW1",
+      "location": [
+        2223.6,
+        1412.0
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW1",
+      "location": [
+        1257.2,
+        1412.0
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW1",
+      "location": [
+        1257.2,
+        1412.0
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW1",
+      "location": [
+        1778.3,
+        1412.0
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW1",
+      "location": [
+        1778.3,
+        1412.0
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW1",
+      "location": [
+        808.3,
+        1412.0
+      ],
+      "width_in": 83.5,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW2",
+      "location": [
+        709.0,
+        2192.63
+      ],
+      "width_in": 77.0,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW2",
+      "location": [
+        709.0,
+        2192.63
+      ],
+      "width_in": 77.0,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW2",
+      "location": [
+        2306.63,
+        2220.0
+      ],
+      "width_in": 77.0,
+      "room": "great room"
+    },
+    {
+      "kind": "window",
+      "mark": "TW2",
+      "location": [
+        2334.0,
+        1990.0
+      ],
+      "width_in": 77.0,
+      "room": "great room"
+    }
+  ]
+}

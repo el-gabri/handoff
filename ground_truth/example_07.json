@@ -1,0 +1,240 @@
+{
+  "test_n": 7,
+  "input": "Identify every wall-window unit represented anywhere on the complete floor_plan.png, across all rooms and attached areas. Include retained existing, new and replacement windows. Exclude doors, roof skylights and removed or patch/fill openings. Use supporting schedules and elevations to resolve sizes and joined/stacked units. Return one row per separately framed physical window unit. All locations are pixel points on this full plan; units sharing an opening can share its anchor. Supporting views do not create extra quantity. Repeated printed marks identify types, not unique physical instances. Preserve the scheduled fractional-inch widths. Door and window schedules can use similar identifiers; only windows are in scope.",
+  "floor_plan": "inputs/example_07/floor_plan.png",
+  "floor_plan_size_px": [
+    3600,
+    3476
+  ],
+  "supporting_rois": [
+    "inputs/example_07/window_schedule.png",
+    "inputs/example_07/elevation_v5.png",
+    "inputs/example_07/elevation_v6.png",
+    "inputs/example_07/elevation_v7.png",
+    "inputs/example_07/elevation_v8.png",
+    "inputs/example_07/elevation_v9.png"
+  ],
+  "project_group": "project_07",
+  "rows": [
+    {
+      "kind": "window",
+      "mark": "100A",
+      "location": [
+        769.5,
+        272.0
+      ],
+      "width_in": 24.0,
+      "room": "family"
+    },
+    {
+      "kind": "window",
+      "mark": "100B",
+      "location": [
+        1125.0,
+        272.0
+      ],
+      "width_in": 24.0,
+      "room": "family"
+    },
+    {
+      "kind": "window",
+      "mark": "101",
+      "location": [
+        1587.0,
+        272.0
+      ],
+      "width_in": 20.0,
+      "room": "pwr."
+    },
+    {
+      "kind": "window",
+      "mark": "102",
+      "location": [
+        1766.5,
+        272.0
+      ],
+      "width_in": 24.0,
+      "room": "pantry"
+    },
+    {
+      "kind": "window",
+      "mark": "103",
+      "location": [
+        2374.5,
+        577.9
+      ],
+      "width_in": 36.0,
+      "room": "butler"
+    },
+    {
+      "kind": "window",
+      "mark": "103",
+      "location": [
+        2374.5,
+        606.7
+      ],
+      "width_in": 36.0,
+      "room": "butler"
+    },
+    {
+      "kind": "window",
+      "mark": "104A",
+      "location": [
+        2074.5,
+        1273.4
+      ],
+      "width_in": 59.25,
+      "room": "kitchen/living"
+    },
+    {
+      "kind": "window",
+      "mark": "104B",
+      "location": [
+        2074.5,
+        1481.3
+      ],
+      "width_in": 59.25,
+      "room": "kitchen/living"
+    },
+    {
+      "kind": "window",
+      "mark": "104C",
+      "location": [
+        2074.5,
+        1689.0
+      ],
+      "width_in": 59.25,
+      "room": "kitchen/living"
+    },
+    {
+      "kind": "window",
+      "mark": "105",
+      "location": [
+        1242.5,
+        2150.0
+      ],
+      "width_in": 73.25,
+      "room": "entry"
+    },
+    {
+      "kind": "window",
+      "mark": "108A",
+      "location": [
+        551.6,
+        2274.0
+      ],
+      "width_in": 30.0,
+      "room": "primary bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": "108B",
+      "location": [
+        989.3,
+        2274.0
+      ],
+      "width_in": 30.0,
+      "room": "primary bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": "110A",
+      "location": [
+        445.5,
+        2800.3
+      ],
+      "width_in": 28.0,
+      "room": "primary bath"
+    },
+    {
+      "kind": "window",
+      "mark": "110B",
+      "location": [
+        846.2,
+        3053.0
+      ],
+      "width_in": 18.0,
+      "room": "primary bath"
+    },
+    {
+      "kind": "window",
+      "mark": "110C",
+      "location": [
+        566.8,
+        3053.0
+      ],
+      "width_in": 30.0,
+      "room": "primary bath"
+    },
+    {
+      "kind": "window",
+      "mark": "112",
+      "location": [
+        1445.8,
+        3053.0
+      ],
+      "width_in": 30.0,
+      "room": "bath"
+    },
+    {
+      "kind": "window",
+      "mark": "113A",
+      "location": [
+        1649.4,
+        3053.0
+      ],
+      "width_in": 28.0,
+      "room": "bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": "113B",
+      "location": [
+        2000.1,
+        3053.0
+      ],
+      "width_in": 28.0,
+      "room": "bedroom"
+    },
+    {
+      "kind": "window",
+      "mark": "114",
+      "location": [
+        2255.3,
+        2275.0
+      ],
+      "width_in": 48.0,
+      "room": "hallway"
+    },
+    {
+      "kind": "window",
+      "mark": "117",
+      "location": [
+        3265.5,
+        2590.6
+      ],
+      "width_in": 40.0,
+      "room": "garage"
+    },
+    {
+      "kind": "window",
+      "mark": "117",
+      "location": [
+        3265.5,
+        2619.4
+      ],
+      "width_in": 40.0,
+      "room": "garage"
+    },
+    {
+      "kind": "window",
+      "mark": "105",
+      "location": [
+        1965.5,
+        2084.4
+      ],
+      "width_in": 30.0,
+      "room": "entry"
+    }
+  ]
+}

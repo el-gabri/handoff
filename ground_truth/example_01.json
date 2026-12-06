@@ -1,0 +1,328 @@
+{
+  "test_n": 1,
+  "input": "Identify every wall-window unit represented anywhere on the complete floor_plan.png, across all rooms and attached areas. Include retained existing, new and replacement windows. Exclude doors, roof skylights and openings marked removed or patch/fill. Use schedules and elevations to resolve sizes and joined/stacked units. Return one row per physical unit; all locations are pixel points on this full plan. Units sharing a plan opening may share its anchor. Supporting views do not add physical quantity or introduce output coordinate systems. Use the current plan notes when they replace a scheduled window with a door. Individual A and west-garage I unit widths are derived from their overall assemblies.",
+  "floor_plan": "inputs/example_01/floor_plan.png",
+  "floor_plan_size_px": [
+    4179,
+    3446
+  ],
+  "supporting_rois": [
+    "inputs/example_01/window_schedule.png",
+    "inputs/example_01/elevation_north.png",
+    "inputs/example_01/elevation_west.png",
+    "inputs/example_01/elevation_east_south.png"
+  ],
+  "project_group": "project_01",
+  "rows": [
+    {
+      "kind": "window",
+      "mark": "A",
+      "location": [
+        1180.82,
+        215.5
+      ],
+      "width_in": 40,
+      "room": "tv room"
+    },
+    {
+      "kind": "window",
+      "mark": "B",
+      "location": [
+        1675.0,
+        452.0
+      ],
+      "width_in": 24,
+      "room": "bathroom 3"
+    },
+    {
+      "kind": "window",
+      "mark": "B",
+      "location": [
+        3974.0,
+        587.2
+      ],
+      "width_in": 24,
+      "room": "primary bathroom"
+    },
+    {
+      "kind": "window",
+      "mark": "B",
+      "location": [
+        3974.0,
+        723.49
+      ],
+      "width_in": 24,
+      "room": "primary bathroom"
+    },
+    {
+      "kind": "window",
+      "mark": "B",
+      "location": [
+        3974.0,
+        654.59
+      ],
+      "width_in": 24,
+      "room": "primary bathroom"
+    },
+    {
+      "kind": "window",
+      "mark": "B",
+      "location": [
+        3974.0,
+        979.99
+      ],
+      "width_in": 24,
+      "room": "primary bathroom"
+    },
+    {
+      "kind": "window",
+      "mark": "B",
+      "location": [
+        3822.31,
+        1602.0
+      ],
+      "width_in": 24,
+      "room": "bathroom 2"
+    },
+    {
+      "kind": "window",
+      "mark": "L",
+      "location": [
+        3974.0,
+        1501.73
+      ],
+      "width_in": 60,
+      "room": "bathroom 2"
+    },
+    {
+      "kind": "window",
+      "mark": "K",
+      "location": [
+        746.77,
+        769.5
+      ],
+      "width_in": 36,
+      "room": "art studio"
+    },
+    {
+      "kind": "window",
+      "mark": "K",
+      "location": [
+        651.37,
+        769.5
+      ],
+      "width_in": 36,
+      "room": "art studio"
+    },
+    {
+      "kind": "window",
+      "mark": "K",
+      "location": [
+        555.45,
+        769.5
+      ],
+      "width_in": 36,
+      "room": "art studio"
+    },
+    {
+      "kind": "window",
+      "mark": "D",
+      "location": [
+        2973.0,
+        2187.25
+      ],
+      "width_in": 36,
+      "room": "office"
+    },
+    {
+      "kind": "window",
+      "mark": "D",
+      "location": [
+        2520.0,
+        2176.47
+      ],
+      "width_in": 36,
+      "room": "office"
+    },
+    {
+      "kind": "window",
+      "mark": "E",
+      "location": [
+        2423.7,
+        2110.0
+      ],
+      "width_in": 36,
+      "room": "entry"
+    },
+    {
+      "kind": "window",
+      "mark": "E",
+      "location": [
+        2166.3,
+        2110.0
+      ],
+      "width_in": 36,
+      "room": "entry"
+    },
+    {
+      "kind": "window",
+      "mark": "D",
+      "location": [
+        2071.0,
+        2176.47
+      ],
+      "width_in": 36,
+      "room": "mudroom"
+    },
+    {
+      "kind": "window",
+      "mark": "I",
+      "location": [
+        1331.0,
+        2666.18
+      ],
+      "width_in": 96,
+      "room": "garage"
+    },
+    {
+      "kind": "window",
+      "mark": "G",
+      "location": [
+        1618.0,
+        1218.31
+      ],
+      "width_in": 252,
+      "room": "sport court"
+    },
+    {
+      "kind": "window",
+      "mark": "J",
+      "location": [
+        776.69,
+        2275.0
+      ],
+      "width_in": 36,
+      "room": "garage"
+    },
+    {
+      "kind": "window",
+      "mark": "J",
+      "location": [
+        438.91,
+        2275.0
+      ],
+      "width_in": 36,
+      "room": "garage"
+    },
+    {
+      "kind": "window",
+      "mark": "I",
+      "location": [
+        222.5,
+        2666.18
+      ],
+      "width_in": 48,
+      "room": "garage"
+    },
+    {
+      "kind": "window",
+      "mark": "F",
+      "location": [
+        891.0,
+        1914.83
+      ],
+      "width_in": 36,
+      "room": "sport court"
+    },
+    {
+      "kind": "window",
+      "mark": "F",
+      "location": [
+        891.0,
+        1680.66
+      ],
+      "width_in": 36,
+      "room": "sport court"
+    },
+    {
+      "kind": "window",
+      "mark": "F",
+      "location": [
+        891.0,
+        1444.79
+      ],
+      "width_in": 36,
+      "room": "sport court"
+    },
+    {
+      "kind": "window",
+      "mark": "F",
+      "location": [
+        891.0,
+        1208.22
+      ],
+      "width_in": 36,
+      "room": "sport court"
+    },
+    {
+      "kind": "window",
+      "mark": "F",
+      "location": [
+        891.0,
+        970.92
+      ],
+      "width_in": 36,
+      "room": "sport court"
+    },
+    {
+      "kind": "window",
+      "mark": "C",
+      "location": [
+        2746.81,
+        2278.5
+      ],
+      "width_in": 96,
+      "room": "office"
+    },
+    {
+      "kind": "window",
+      "mark": "C",
+      "location": [
+        1845.12,
+        2278.5
+      ],
+      "width_in": 96,
+      "room": "mudroom"
+    },
+    {
+      "kind": "window",
+      "mark": "A",
+      "location": [
+        1180.82,
+        215.5
+      ],
+      "width_in": 40,
+      "room": "tv room"
+    },
+    {
+      "kind": "window",
+      "mark": "A",
+      "location": [
+        1180.82,
+        215.5
+      ],
+      "width_in": 40,
+      "room": "tv room"
+    },
+    {
+      "kind": "window",
+      "mark": "I",
+      "location": [
+        222.5,
+        2666.18
+      ],
+      "width_in": 48,
+      "room": "garage"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Virtual environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local IDE and assistant config
+.idea/
+.vscode/
+.claude/
+
+# Ad-hoc inspection outputs
+preview.html

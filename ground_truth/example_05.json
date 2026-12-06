@@ -1,0 +1,219 @@
+{
+  "test_n": 5,
+  "input": "Identify every wall-window unit represented anywhere on the complete floor_plan.png, across all rooms and attached areas. Include retained existing, new and replacement windows. Exclude doors, roof skylights and removed or patch/fill openings. Use supporting schedules and elevations to resolve sizes and joined/stacked units. Return one row per separately framed physical window unit. All locations are pixel points on this full plan; units sharing an opening can share its anchor. Supporting views do not create extra quantity. Count separately framed sidelites and upper transoms, including those over doors; exclude the doors themselves. Mark 3 is a three-unit upper entry assembly, mapped left-to-right to the left fixed-panel, central entry-door and right fixed-panel plan anchors. Its individual widths are approximate splits of the scheduled overall width. Mark 9 has three upper frames and mark 8 has two. The unsized mark 5 width remains unknown. Do not infer additional units from unused schedule rows.",
+  "floor_plan": "inputs/example_05/floor_plan.png",
+  "floor_plan_size_px": [
+    4783,
+    4236
+  ],
+  "supporting_rois": [
+    "inputs/example_05/window_schedule.png",
+    "inputs/example_05/elevation_v10.png",
+    "inputs/example_05/elevation_v13.png",
+    "inputs/example_05/elevation_v7.png",
+    "inputs/example_05/elevation_v8.png"
+  ],
+  "project_group": "project_05",
+  "rows": [
+    {
+      "kind": "window",
+      "mark": "13",
+      "location": [
+        1240.0,
+        2350.0
+      ],
+      "width_in": 32.0,
+      "room": "family room"
+    },
+    {
+      "kind": "window",
+      "mark": "12",
+      "location": [
+        1339.0,
+        2381.0
+      ],
+      "width_in": 133.0,
+      "room": "family room"
+    },
+    {
+      "kind": "window",
+      "mark": "11",
+      "location": [
+        1444.0,
+        2350.0
+      ],
+      "width_in": 32.0,
+      "room": "kitchen"
+    },
+    {
+      "kind": "window",
+      "mark": "10",
+      "location": [
+        1775.0,
+        2420.0
+      ],
+      "width_in": 138.0,
+      "room": "dining room"
+    },
+    {
+      "kind": "window",
+      "mark": "1",
+      "location": [
+        1920.0,
+        1890.0
+      ],
+      "width_in": 69.0,
+      "room": "gallery"
+    },
+    {
+      "kind": "window",
+      "mark": "2",
+      "location": [
+        2088.0,
+        1784.0
+      ],
+      "width_in": 12.0,
+      "room": "foyer"
+    },
+    {
+      "kind": "window",
+      "mark": "9",
+      "location": [
+        2211.0,
+        2517.0
+      ],
+      "width_in": 187.75,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": "2",
+      "location": [
+        2335.0,
+        1784.0
+      ],
+      "width_in": 12.0,
+      "room": "foyer"
+    },
+    {
+      "kind": "window",
+      "mark": "4",
+      "location": [
+        2504.0,
+        1890.0
+      ],
+      "width_in": 66.0,
+      "room": "gallery"
+    },
+    {
+      "kind": "window",
+      "mark": "8",
+      "location": [
+        2634.0,
+        2390.0
+      ],
+      "width_in": 103.5,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": "7",
+      "location": [
+        2873.0,
+        2158.0
+      ],
+      "width_in": 201.0,
+      "room": "sitting area"
+    },
+    {
+      "kind": "window",
+      "mark": "6",
+      "location": [
+        3030.0,
+        2045.0
+      ],
+      "width_in": 136.0,
+      "room": "sitting area"
+    },
+    {
+      "kind": "window",
+      "mark": "5",
+      "location": [
+        3790.0,
+        1602.0
+      ],
+      "width_in": null,
+      "room": "master bath"
+    },
+    {
+      "kind": "window",
+      "mark": "14",
+      "location": [
+        1149.0,
+        1780.0
+      ],
+      "width_in": 36.0,
+      "room": "butler's pantry"
+    },
+    {
+      "kind": "window",
+      "mark": "9",
+      "location": [
+        2211.0,
+        2517.0
+      ],
+      "width_in": 193.5,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": "9",
+      "location": [
+        2211.0,
+        2517.0
+      ],
+      "width_in": 187.75,
+      "room": "living room"
+    },
+    {
+      "kind": "window",
+      "mark": "3",
+      "location": [
+        2504.0,
+        1890.0
+      ],
+      "width_in": 174.5,
+      "room": "gallery"
+    },
+    {
+      "kind": "window",
+      "mark": "3",
+      "location": [
+        2211.5,
+        1850.5
+      ],
+      "width_in": 220.0,
+      "room": "foyer"
+    },
+    {
+      "kind": "window",
+      "mark": "3",
+      "location": [
+        1920.0,
+        1890.0
+      ],
+      "width_in": 174.5,
+      "room": "gallery"
+    },
+    {
+      "kind": "window",
+      "mark": "8",
+      "location": [
+        2634.0,
+        2390.0
+      ],
+      "width_in": 103.5,
+      "room": "living room"
+    }
+  ]
+}
