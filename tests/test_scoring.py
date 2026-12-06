@@ -26,6 +26,7 @@ class ClearSuccessesTest(unittest.TestCase):
         self.assertEqual(s.count_error, 0)
         self.assertEqual((s.mark_acc, s.width_acc, s.width_exact_acc, s.room_acc), (1.0, 1.0, 1.0, 1.0))
         self.assertEqual(s.order_f1, 1.0)
+        self.assertEqual((s.tb_coverage, s.tb_p25, s.tb_composite), (1.0, 1.0, 1.0))
 
     def test_small_placement_jitter_still_matches(self):
         preds = [row(r.x + 30, r.y - 20, r.mark, r.width_in, r.room) for r in REFS]
@@ -63,6 +64,7 @@ class ClearSuccessesTest(unittest.TestCase):
             rng.shuffle(shuffled_refs)
             s = score_run(run(shuffled_preds), case(shuffled_refs), CFG)
             self.assertEqual((s.tp, s.fp, s.fn, s.strict_tp), (baseline.tp, baseline.fp, baseline.fn, baseline.strict_tp))
+            self.assertAlmostEqual(s.tb_composite, baseline.tb_composite)
 
 
 class SharedAnchorTieTest(unittest.TestCase):
@@ -167,6 +169,7 @@ class ClearFailuresTest(unittest.TestCase):
         s = score_run(run([]), case(REFS), CFG)
         self.assertEqual((s.tp, s.fp, s.fn), (0, 0, 5))
         self.assertEqual((s.precision, s.recall, s.f1, s.strict_f1), (0.0, 0.0, 0.0, 0.0))
+        self.assertEqual((s.tb_coverage, s.tb_p25, s.tb_composite), (0.0, 0.0, 0.0))
         self.assertEqual({u.reason for u in s.false_negatives}, {"missed"})
 
     def test_missing_output_is_scored_as_empty_and_keeps_its_status(self):
@@ -297,6 +300,27 @@ class CountAndOrderTest(unittest.TestCase):
         wrong = [row(r.x, r.y, r.mark, (r.width_in or 0) + 12, r.room) for r in REFS]
         s = score_run(run(wrong), case(REFS), CFG)
         self.assertEqual((s.tp, s.order_f1), (5, 0.0))
+
+    def test_takeoffbench_rollup_combines_spec_coverage_and_p25_band(self):
+        # REFS has 3 specs: (A, 40) x3, (B, 24) x1, (K, 36) x1.
+        # Predict 2 of A (33% off -> covered, fails P@.25), 1 of B far away (0% off -> covered, passes P@.25),
+        # miss K, and add an unmatched spurious spec D1 (ignored by both denominators).
+        preds = [row(1000, 1000, "A", 40, "tv room"), row(1000, 1000, "A", 40, "tv room"),
+                 row(2800, 3800, "B", 24, "wrong room"), row(1500, 900, "D1", 32, "hall")]
+        s = score_run(run(preds), case(REFS), CFG)
+        self.assertAlmostEqual(s.tb_coverage, 2 / 3)
+        self.assertAlmostEqual(s.tb_p25, 1 / 2)
+        self.assertAlmostEqual(s.tb_composite, (2 / 3) ** 0.4 * (1 / 2) ** 0.6)
+
+    def test_takeoffbench_p25_boundary_and_empty_reference(self):
+        refs = [row(200 * i, 500, "W1", 36) for i in range(4)]
+        # 3 of 4 is 25% off (passes P@.25); 2 of 4 is 50% off (fails P@.25 -> composite 0).
+        s_pass = score_run(run(refs[:3]), case(refs), CFG)
+        s_fail = score_run(run(refs[:2]), case(refs), CFG)
+        s_empty_ref = score_run(run([]), case([]), CFG)
+        self.assertEqual((s_pass.tb_coverage, s_pass.tb_p25, s_pass.tb_composite), (1.0, 1.0, 1.0))
+        self.assertEqual((s_fail.tb_coverage, s_fail.tb_p25, s_fail.tb_composite), (1.0, 0.0, 0.0))
+        self.assertEqual((s_empty_ref.tb_coverage, s_empty_ref.tb_p25, s_empty_ref.tb_composite), (1.0, 1.0, 1.0))
 
 
 if __name__ == "__main__":

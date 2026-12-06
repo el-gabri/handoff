@@ -56,19 +56,19 @@ Following the README: one row per separately framed physical wall-window unit (r
 
 **Metrics, aggregation and economics:**
 
-- Primary metric: **Strict F1** (associated + mark, width and room all correct). Reported alongside **Detection F1** (unit found, whatever its fields), **Order F1** (location-free `(mark, width)` multiset match), **count error**, field accuracies, placement error and ops (API cost, mean/p90 latency).
+- Primary metric: **Strict F1** (associated + mark, width and room all correct). Reported alongside **Detection F1** (unit found, whatever its fields), **Order F1** (location-free `(mark, width)` multiset match), **TakeoffBench** (`Coverage^0.4 × P@.25^0.6`, a deterministic `(mark, width)` spec-rollup analogue of *TakeoffBench-v1*, Chicelli et al., 2026), **count error**, field accuracies, placement error and ops (API cost, mean/p90 latency).
 - Repeated runs are averaged per plan first, then **macro-averaged over the 10 projects** so repeats never count as extra projects. 95% CIs and paired differences use a 5,000-resample bootstrap over plans (fixed seed).
 - **Decision model:** converts errors into marginal correction minutes (missed unit 3 min, spurious row 1 min, width 2 min, mark 1 min, room 0.5 min) at $60/h, then ranks systems that meet scenario latency/API caps by expected cost (plus break-even labor rates).
-- **Sanity checks:** 99 stdlib `unittest` tests verify the Hungarian solver against brute force, detection vs attribute-aware matching (duplicates never count as detections), shared anchors and tied pairings, row-order invariance, error reasons, invalid/all-missing model files (including full CLI/report generation), systems without API costs, run merging and decision rules.
+- **Sanity checks:** 101 stdlib `unittest` tests verify the Hungarian solver against brute force, detection vs attribute-aware matching (duplicates never count as detections), shared anchors and tied pairings, row-order invariance, error reasons, invalid/all-missing model files (including full CLI/report generation), systems without API costs, run merging and decision rules.
 
 ## 3. Results
 
-| System | Strict F1 [95% CI] | Detection F1 | Order F1 | Precision | Recall | Count err | API $/plan | Latency mean / p90 (s) | Review min/plan | Expected $/plan |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **4** | **0.974** [0.945, 0.994] | 0.974 | 0.974 | 1.000 | 0.952 | 4.8% | 0.297 | 151 / 192 | 3.1 | **3.45** |
-| 2 | 0.798 [0.730, 0.858] | 0.798 | 0.804 | 0.938 | 0.713 | 24.1% | 0.015 | 25 / 32 | 24.1 | 24.07 |
-| 7 | 0.798 [0.716, 0.878] | 0.974 | 0.799 | 1.000 | 0.950 | 5.0% | 0.082 | 73 / 91 | 13.2 | 13.23 |
-| 5 | 0.530 [0.446, 0.589] | 0.921 | 0.723 | 0.876 | 0.979 | 15.0% | 0.050 | 50 / 65 | 16.5 | 16.53 |
+| System | Strict F1 [95% CI] | Detection F1 | Order F1 | TakeoffBench | Precision | Recall | Count err | API $/plan | Latency mean / p90 (s) | Review min/plan | Expected $/plan |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **4** | **0.974** [0.945, 0.994] | 0.974 | 0.974 | **0.971** | 1.000 | 0.952 | 4.8% | 0.297 | 151 / 192 | 3.1 | **3.45** |
+| 2 | 0.798 [0.730, 0.858] | 0.798 | 0.804 | 0.804 | 0.938 | 0.713 | 24.1% | 0.015 | 25 / 32 | 24.1 | 24.07 |
+| 7 | 0.798 [0.716, 0.878] | 0.974 | 0.799 | 0.826 | 1.000 | 0.950 | 5.0% | 0.082 | 73 / 91 | 13.2 | 13.23 |
+| 5 | 0.530 [0.446, 0.589] | 0.921 | 0.723 | 0.769 | 0.876 | 0.979 | 15.0% | 0.050 | 50 / 65 | 16.5 | 16.53 |
 
 | System | Mark | Width (tol. / exact) | Room | Tight placement (≤ 0.5% diag) | Median loc. error | Run-to-run strict F1 gap |
 |---|---|---|---|---|---|---|
@@ -77,7 +77,7 @@ Following the README: one row per separately framed physical wall-window unit (r
 | 7 | 100% | 82% / 73% | 100% | 100% | 0.13% | 0.102 |
 | 5 | 85% | 85% / 85% | 86% | 21% | 0.84% | 0.129 |
 
-Per-plan strict F1 (full breakdown in `results/summary.md`): System 4 scores 0.98–1.00 on 8 of 10 plans and dips only on **example_08** (0.93, transoms) and **example_10** (0.87, storefront returns). System 7 wins example_10 (1.00) and drops to 0.55 on example_03 and 0.63 on example_09. Systems 2 and 7 are statistically tied overall (paired difference 0.000 [−0.109, +0.118]).
+Per-plan strict F1 (full breakdown in `results/summary.md`): System 4 scores 0.98–1.00 on 8 of 10 plans and dips only on **example_08** (0.93, transoms) and **example_10** (0.87, storefront returns). System 7 wins example_10 (1.00) and drops to 0.55 on example_03 and 0.63 on example_09. Systems 2 and 7 are statistically tied overall on Strict F1 (paired difference 0.000 [−0.109, +0.118]); under the location-free **TakeoffBench** roll-up (`tb_coverage` / `tb_p25` in `leaderboard.csv`), System 4 still leads (0.971), System 7 edges System 2 (0.826 vs 0.804, since surviving unit widths still cover the spec), and System 5 jumps to 0.769 because spec roll-ups ignore `[x, y]` jitter, `room` errors and unmatched spurious specs.
 
 **Robustness (`sensitivity.csv` and constraint sweeps):**
 

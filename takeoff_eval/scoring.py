@@ -64,6 +64,9 @@ class RunScore:
     false_negatives: list[Unmatched] = field(default_factory=list)
     spatial_tp: int = 0
     order_matched: int = 0
+    tb_coverage: float = 0.0
+    tb_p25: float = 0.0
+    tb_composite: float = 0.0
     time_sec: float | None = None
     cost_usd: float | None = None
 
@@ -214,6 +217,38 @@ def order_level_matches(preds: list[Row], refs: list[Row], cfg: EvalConfig) -> i
     return len(match_with_unmatched_cost(costs, cfg.unmatched_cost))
 
 
+def takeoffbench_rollup(preds: list[Row], refs: list[Row], cfg: EvalConfig) -> tuple[float, float, float]:
+    """Deterministic (mark, width) spec-rollup analogue of TakeoffBench-v1 (Coverage^0.4 * P@.25^0.6).
+
+    Reference units are grouped into distinct (normalized mark, width) specifications with reference
+    quantities. Predicted rows matching a spec (within the width tolerance, closest reference width
+    first) add to its predicted quantity. Coverage is the share of reference specs with predicted
+    quantity >= 1; P@.25 is the share of covered specs whose predicted quantity is within 25% of the
+    reference quantity; unmatched extra predicted specs do not enter either denominator.
+    """
+    if not refs:
+        return 1.0, 1.0, 1.0
+    gt_specs: dict[tuple[str | None, float | None], int] = {}
+    for r in refs:
+        key = (normalize_mark(r.mark), r.width_in)
+        gt_specs[key] = gt_specs.get(key, 0) + 1
+    pred_counts = {k: 0 for k in gt_specs}
+    for p in preds:
+        nm = normalize_mark(p.mark)
+        cands = [k for k in gt_specs
+                 if k[0] == nm and compare_width(p.width_in, k[1], cfg, pred_invalid=p.width_invalid) in WIDTH_OK]
+        if cands:
+            best = min(cands, key=lambda k: (0.0 if k[1] is None else abs((p.width_in or 0.0) - k[1]), k[1] or -1.0))
+            pred_counts[best] += 1
+    covered = [k for k in gt_specs if pred_counts[k] > 0]
+    if not covered:
+        return 0.0, 0.0, 0.0
+    cov = len(covered) / len(gt_specs)
+    p25 = sum(1 for k in covered if abs(pred_counts[k] - gt_specs[k]) <= 0.25 * gt_specs[k] + 1e-12) / len(covered)
+    comp = (cov ** 0.4) * (p25 ** 0.6) if p25 > 0.0 else 0.0
+    return cov, p25, comp
+
+
 def _is_mislocated_pair(pred: Row, ref: Row, d: float, radius: float, near: float, cfg: EvalConfig) -> bool:
     """Whether an unmatched prediction and unmatched reference plausibly represent the same unit."""
     if d > near:
@@ -320,4 +355,5 @@ def score_run(run: RunOutput, case: Case, cfg: EvalConfig) -> RunScore:
     # found openings are extra_unit and never count, so Detection F1 agrees with the error classes.
     score.spatial_tp = score.tp + len(inside)
     score.order_matched = order_level_matches(windows, refs, cfg)
+    score.tb_coverage, score.tb_p25, score.tb_composite = takeoffbench_rollup(windows, refs, cfg)
     return score

@@ -17,14 +17,14 @@ Evaluator 0.1.0, Python 3.15.0. 10 plans, 241 reference units, 4 systems, 80 sco
 
 Macro average over the 10 plans (each plan's value is the mean of its runs); 95% bootstrap interval over plans (5000 resamples). **Strict F1** counts a row as correct only if it is placed at a reference unit (gate 2% of the plan diagonal) and its mark, width, room are correct. Expected cost = API cost + estimator review time at $60/h.
 
-| System | Strict F1 [95% CI] | Detection F1 | Precision | Recall | Order F1 | Count error | Poor runs | API $/plan | Latency mean / p90 (s) | Review min/plan | Expected $/plan |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| **4** | **0.974** [0.945, 0.994] | 0.974 | 1.000 | 0.952 | 0.974 | 4.8% | 0% | 0.297 | 151 / 192 | 3.1 | 3.45 |
-| **2** | **0.798** [0.730, 0.858] | 0.798 | 0.938 | 0.713 | 0.804 | 24.1% | 35% | 0.015 | 25 / 32 | 24.1 | 24.07 |
-| **7** | **0.798** [0.716, 0.878] | 0.974 | 1.000 | 0.950 | 0.799 | 5.0% | 45% | 0.082 | 73 / 91 | 13.2 | 13.23 |
-| **5** | **0.530** [0.446, 0.589] | 0.921 | 0.876 | 0.979 | 0.723 | 15.0% | 100% | 0.050 | 50 / 65 | 16.5 | 16.53 |
+| System | Strict F1 [95% CI] | Detection F1 | Precision | Recall | Order F1 | TakeoffBench | Count error | Poor runs | API $/plan | Latency mean / p90 (s) | Review min/plan | Expected $/plan |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **4** | **0.974** [0.945, 0.994] | 0.974 | 1.000 | 0.952 | 0.974 | 0.971 | 4.8% | 0% | 0.297 | 151 / 192 | 3.1 | 3.45 |
+| **2** | **0.798** [0.730, 0.858] | 0.798 | 0.938 | 0.713 | 0.804 | 0.804 | 24.1% | 35% | 0.015 | 25 / 32 | 24.1 | 24.07 |
+| **7** | **0.798** [0.716, 0.878] | 0.974 | 1.000 | 0.950 | 0.799 | 0.826 | 5.0% | 45% | 0.082 | 73 / 91 | 13.2 | 13.23 |
+| **5** | **0.530** [0.446, 0.589] | 0.921 | 0.876 | 0.979 | 0.723 | 0.769 | 15.0% | 100% | 0.050 | 50 / 65 | 16.5 | 16.53 |
 
-*Detection F1*, *Precision* and *Recall* count a unit as found when it has an attribute-aware pair, or when a leftover row inside the 2% location gate was rejected only for its fields (error class *mislocated*, paired one-to-one); duplicates at found units never count. *Order F1* ignores location: it compares the (mark, width) quantities a purchase order would contain. *Count error* is the mean absolute count difference relative to the reference count. *Poor runs* is the share of runs with strict F1 below 0.8.
+*Detection F1*, *Precision* and *Recall* count a unit as found when it has an attribute-aware pair, or when a leftover row inside the 2% location gate was rejected only for its fields (error class *mislocated*, paired one-to-one); duplicates at found units never count. *Order F1* ignores location: it compares the (mark, width) quantities a purchase order would contain. *TakeoffBench* (`Coverage^0.4 * P@.25^0.6`; `tb_coverage` and `tb_p25` in the CSVs) is a deterministic (mark, width) spec-rollup analogue of TakeoffBench-v1 (Chicelli et al., 2026): share of reference specs found combined with the share of found specs within 25% of reference quantity. *Count error* is the mean absolute count difference relative to the reference count. *Poor runs* is the share of runs with strict F1 below 0.8.
 
 ## Field accuracy on found units
 

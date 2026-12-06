@@ -21,9 +21,10 @@ from .matching import WIDTH_OK
 from .scoring import MatchedPair, RunScore
 
 RUN_MEAN_METRICS = ("strict_f1", "f1", "precision", "recall", "strict_precision", "strict_recall", "order_f1",
-                    "count_error", "abs_count_error_rel", "time_sec", "cost_usd")
+                    "tb_composite", "tb_coverage", "tb_p25", "count_error", "abs_count_error_rel", "time_sec",
+                    "cost_usd")
 POOLED_METRICS = ("mark_acc", "width_acc", "width_exact_acc", "room_acc", "tight_rate", "loc_err_rel")
-CI_METRICS = ("strict_f1", "f1", "precision", "recall", "order_f1", "mark_acc", "width_acc", "room_acc")
+CI_METRICS = ("strict_f1", "f1", "precision", "recall", "order_f1", "tb_composite", "mark_acc", "width_acc", "room_acc")
 
 
 def _mean(values: Iterable[float | None]) -> float | None:
@@ -35,6 +36,7 @@ def run_metrics(s: RunScore) -> dict[str, float | None]:
     return {
         "strict_f1": s.strict_f1, "f1": s.f1, "precision": s.precision, "recall": s.recall,
         "strict_precision": s.strict_precision, "strict_recall": s.strict_recall, "order_f1": s.order_f1,
+        "tb_composite": s.tb_composite, "tb_coverage": s.tb_coverage, "tb_p25": s.tb_p25,
         "count_error": float(s.count_error), "abs_count_error_rel": s.abs_count_error_rel,
         "mark_acc": s.mark_acc, "width_acc": s.width_acc, "width_exact_acc": s.width_exact_acc,
         "room_acc": s.room_acc, "tight_rate": s.tight_rate, "loc_err_rel": s.loc_err_median_rel,

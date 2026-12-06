@@ -148,18 +148,22 @@ def summary_markdown(ev: Evaluation, sens: list[dict], merged: list[dict] | None
         return f"[{fmt(ci[0])}, {fmt(ci[1])}]" if ci else "–"
 
     out.append(_table(
-        ["System", "Strict F1 [95% CI]", "Detection F1", "Precision", "Recall", "Order F1", "Count error",
-         "Poor runs", "API $/plan", "Latency mean / p90 (s)", "Review min/plan", "Expected $/plan"],
+        ["System", "Strict F1 [95% CI]", "Detection F1", "Precision", "Recall", "Order F1", "TakeoffBench",
+         "Count error", "Poor runs", "API $/plan", "Latency mean / p90 (s)", "Review min/plan", "Expected $/plan"],
         [[f"**{m}**", f"**{fmt(S[m].metrics['strict_f1'])}** {_ci_str(S[m], 'strict_f1')}",
           fmt(S[m].metrics["f1"]), fmt(S[m].metrics["precision"]),
-          fmt(S[m].metrics["recall"]), fmt(S[m].metrics["order_f1"]), pct(S[m].metrics["abs_count_error_rel"]),
+          fmt(S[m].metrics["recall"]), fmt(S[m].metrics["order_f1"]), fmt(S[m].metrics["tb_composite"]),
+          pct(S[m].metrics["abs_count_error_rel"]),
           pct(S[m].poor_run_rate, 0), fmt(S[m].ops["cost_mean"], 3),
           f"{fmt(S[m].ops['time_mean'], 0)} / {fmt(S[m].ops['time_p90'], 0)}", fmt(S[m].ops["review_minutes"], 1),
           fmt(S[m].ops["expected_total_usd"], 2)] for m in ranked]))
     out += ["", "*Detection F1*, *Precision* and *Recall* count a unit as found when it has an attribute-aware pair, "
             f"or when a leftover row inside the {cfg.gate_frac * 100:g}% location gate was rejected only for its fields "
             "(error class *mislocated*, paired one-to-one); duplicates at found units never count. *Order F1* ignores location: "
-            "it compares the (mark, width) quantities a purchase order would contain. *Count error* is the mean "
+            "it compares the (mark, width) quantities a purchase order would contain. *TakeoffBench* (`Coverage^0.4 * P@.25^0.6`; "
+            "`tb_coverage` and `tb_p25` in the CSVs) is a deterministic (mark, width) spec-rollup analogue of TakeoffBench-v1 "
+            "(Chicelli et al., 2026): share of reference specs found combined with the share of found specs within 25% of reference "
+            "quantity. *Count error* is the mean "
             "absolute count difference relative to the reference count. *Poor runs* is the share of runs with strict "
             f"F1 below {cfg.poor_run_f1}.", ""]
 
