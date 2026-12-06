@@ -4,6 +4,7 @@ All plans here are 3000 x 4000 px, so the association radius is 2% x 5000 = 100 
 """
 import random
 import unittest
+from dataclasses import replace
 
 from takeoff_eval.scoring import score_run
 from tests.helpers import CFG, case, row, run
@@ -62,6 +63,103 @@ class ClearSuccessesTest(unittest.TestCase):
             rng.shuffle(shuffled_refs)
             s = score_run(run(shuffled_preds), case(shuffled_refs), CFG)
             self.assertEqual((s.tp, s.fp, s.fn, s.strict_tp), (baseline.tp, baseline.fp, baseline.fn, baseline.strict_tp))
+
+
+class SharedAnchorTieTest(unittest.TestCase):
+    """Units sharing an anchor can be paired in several ways at the same cost; the row order must not pick one."""
+
+    @staticmethod
+    def score_in_every_order(preds, refs, cfg=CFG):
+        return [score_run(run(p), case(r), cfg) for p in (preds, preds[::-1]) for r in (refs, refs[::-1])]
+
+    def assert_same_pairs_in_every_order(self, preds, refs, cfg=CFG):
+        def said(r):  # what a row says, as opposed to where it sits in the file
+            return (r.kind, r.x, r.y, r.mark, r.width_in, r.width_invalid, r.room)
+
+        scores = self.score_in_every_order(preds, refs, cfg)
+        self.assertEqual({s.tp for s in scores}, {len(refs)})
+        pairings = {frozenset((said(m.pred), said(m.ref)) for m in s.matches) for s in scores}
+        self.assertEqual(len(pairings), 1, pairings)
+
+    def test_equal_cost_pairings_keep_the_fully_correct_row(self):
+        # Pairing the fully correct row with its unit leaves the other row with two wrong fields; the swap
+        # leaves each row with one wrong field. Both cost 0.2, and only the first keeps a fully correct row.
+        great = "great room"
+        fixtures = {
+            "W5 rows": ([("W5", great), ("TW1", great)], [("W5", great), ("W5", "kitchen")]),
+            "TW1 rows": ([("TW1", great), ("W5", great)], [("TW1", "den"), ("TW1", great)]),
+        }
+        for name, (ref_labels, pred_labels) in fixtures.items():
+            with self.subTest(name):
+                refs = [row(500, 500, mark, 83.5, room) for mark, room in ref_labels]
+                preds = [row(500, 500, mark, 83.5, room) for mark, room in pred_labels]
+                outcomes = {(s.tp, s.strict_tp, s.mark_acc, s.room_acc)
+                            for s in self.score_in_every_order(preds, refs)}
+                self.assertEqual(outcomes, {(2, 1, 0.5, 0.5)})
+
+    def test_exact_widths_decide_before_fully_correct_rows(self):
+        # Pairing by width gives two exact widths and one wrong field on each row. Pairing the W5 kitchen row
+        # with the W5 kitchen unit keeps a fully correct row, but on two rounded widths. Exact widths rank first.
+        refs = [row(500, 500, "W5", 42.0, "kitchen"), row(500, 500, "TW1", 43.0, "kitchen")]
+        preds = [row(500, 500, "W5", 43.0, "kitchen"), row(500, 500, "W5", 42.0, "den")]
+        for s in self.score_in_every_order(preds, refs):
+            self.assertEqual((s.tp, s.strict_tp), (2, 0))
+            self.assertEqual({m.width for m in s.matches}, {"exact"})
+
+    def test_fully_correct_follows_the_configured_strict_fields(self):
+        # With the room not required, the pairing that gets both marks right has two fully correct rows and
+        # the one that gets both rooms right has none. Both cost the same.
+        cfg = replace(CFG, strict_fields=("mark", "width"))
+        refs = [row(500, 500, "A", 36.0, "kitchen"), row(500, 500, "B", 36.0, "den")]
+        preds = [row(490, 500, "B", 36.0, "kitchen"), row(510, 500, "A", 36.0, "den")]
+        outcomes = {(s.tp, s.strict_tp, s.mark_acc, s.room_acc) for s in self.score_in_every_order(preds, refs, cfg)}
+        self.assertEqual(outcomes, {(2, 2, 1.0, 0.0)})
+
+    def test_pairings_with_equally_many_correct_rows_do_not_depend_on_row_order(self):
+        # No pairing has a fully correct row: either both rooms are wrong or both marks are.
+        refs = [row(500, 500, "W5", 83.5, "great room"), row(500, 500, "TW1", 83.5, "kitchen")]
+        preds = [row(500, 500, "W5", 83.5, "kitchen"), row(500, 500, "TW1", 83.5, "great room")]
+        outcomes = {(s.tp, s.strict_tp, s.mark_acc, s.room_acc) for s in self.score_in_every_order(preds, refs)}
+        self.assertEqual(len(outcomes), 1, outcomes)
+
+    def test_rows_differing_in_one_field_get_the_same_reference_in_every_order(self):
+        # Each pair of rows fits the two units equally well, so the counts cannot differ; the reported pairs
+        # could. "x and y" is System 7, example_06, run 2: two 43 in rows by an anchor shared by a 42 in and
+        # a 43 in unit.
+        units = [row(500, 500, "W5", 36.0, "kitchen"), row(500, 500, "TW1", 36.0, "kitchen")]
+        no_width = row(500, 500, "W5", None, "kitchen")
+        fixtures = {
+            "x": (units, [row(490, 500, "W5", 36.0, "kitchen"), row(510, 500, "W5", 36.0, "kitchen")]),
+            "y": (units, [row(500, 490, "W5", 36.0, "kitchen"), row(500, 510, "W5", 36.0, "kitchen")]),
+            "x and y": ([row(2852, 676, None, 42.0, "living room"), row(2852, 676, None, 43.0, "living room")],
+                        [row(2843.1, 674.14, None, 43.0, "living room"),
+                         row(2851.08, 673.38, None, 43.0, "living room")]),
+            "mark": (units, [row(500, 500, "X1", 36.0, "kitchen"), row(500, 500, "X2", 36.0, "kitchen")]),
+            "no mark": (units, [row(500, 500, None, 36.0, "kitchen"), row(500, 500, "X1", 36.0, "kitchen")]),
+            "width": (units, [row(500, 500, "W5", 50.0, "kitchen"), row(500, 500, "W5", 60.0, "kitchen")]),
+            "no width": (units, [no_width, row(500, 500, "W5", 50.0, "kitchen")]),
+            "unreadable width": (units, [no_width, replace(no_width, width_invalid=True)]),
+            "room": (units, [row(500, 500, "W5", 36.0, "den"), row(500, 500, "W5", 36.0, "hall")]),
+            "no room": (units, [row(500, 500, "W5", 36.0, None), row(500, 500, "W5", 36.0, "den")]),
+        }
+        for name, (refs, preds) in fixtures.items():
+            with self.subTest(name):
+                self.assert_same_pairs_in_every_order(preds, refs)
+
+    def test_rows_differing_only_in_kind_get_the_same_reference_in_every_order(self):
+        # Only possible when several kinds are scored as windows; the kind is not compared with the reference.
+        units = [row(500, 500, "W5", 36.0, "kitchen"), row(500, 500, "TW1", 36.0, "kitchen")]
+        preds = [row(500, 500, "W5", 36.0, "kitchen"), row(500, 500, "W5", 36.0, "kitchen", kind="skylight")]
+        self.assert_same_pairs_in_every_order(preds, units, replace(CFG, window_kinds=("window", "skylight")))
+
+    def test_distance_only_matching_pairs_units_at_one_anchor_as_they_come(self):
+        # With no attribute penalty nothing tells two units at one anchor apart, and ordering the rows by
+        # what they say would bring the attributes back in.
+        cfg = replace(CFG, attr_penalty=0.0)
+        refs = [row(500, 500, "A"), row(500, 500, "B")]
+        as_listed, swapped = [row(500, 500, "A"), row(500, 500, "B")], [row(500, 500, "B"), row(500, 500, "A")]
+        self.assertEqual(score_run(run(as_listed), case(refs), cfg).strict_tp, 2)
+        self.assertEqual(score_run(run(swapped), case(refs), cfg).strict_tp, 0)
 
 
 class ClearFailuresTest(unittest.TestCase):

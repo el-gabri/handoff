@@ -11,6 +11,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from .data import Issue
 from .matching import WIDTH_OK
 from .scoring import RunScore
 
@@ -183,10 +184,21 @@ def render(score: RunScore, plan_path: Path, box, out_path: Path, title: str, wi
 
 
 def render_figures(ev, out_dir: Path, specs=FIGURE_SPECS) -> list[Path]:
+    """Render the curated figures and return the files written.
+
+    The curated list names the four supplied systems. A figure whose system, plan or run is not part of
+    this evaluation is skipped and recorded as a warning in `ev.issues`.
+    """
     paths = []
     kinds = {k.lower() for k in ev.config.window_kinds}
     for spec in specs:
         score = ev.score(spec.model, spec.case, spec.run_id)
+        if score is None:
+            issue = Issue("warning", "figures", f"figure {spec.name} skipped: no scored output of system "
+                          f"{spec.model} for {spec.case} run {spec.run_id}", spec.model, spec.case, spec.run_id)
+            if issue not in ev.issues:  # the outputs may be written more than once from one evaluation
+                ev.issues.append(issue)
+            continue
         others = [r for r in ev.models[spec.model].runs[(spec.case, spec.run_id)].rows if r.kind not in kinds]
         plan = ev.data_root / ev.cases[spec.case].plan_path
         paths.append(render(score, plan, spec.box, Path(out_dir) / f"{spec.name}.png", spec.title, spec.width,

@@ -46,10 +46,11 @@ def add_review_economics(summaries: dict[str, ModelSummary], scores: Sequence[Ru
             runs = [s for s in scores if s.model == model and s.case == c]
             per_case.append(sum(review_minutes(s, costs) for s in runs) / len(runs))
         minutes = sum(per_case) / len(per_case)
-        api = summary.ops.get("cost_mean") or 0.0
+        api = summary.ops.get("cost_mean")
         summary.ops["review_minutes"] = minutes
         summary.ops["review_usd"] = minutes * costs.labor_usd_per_hour / 60
-        summary.ops["expected_total_usd"] = api + summary.ops["review_usd"]
+        # No API cost on any run leaves the total unknown: a missing price is not a free API.
+        summary.ops["expected_total_usd"] = None if api is None else api + summary.ops["review_usd"]
 
 
 @dataclass(frozen=True)
@@ -133,12 +134,18 @@ def decision_map(summaries: dict[str, ModelSummary], constraint: str, objective:
 
 
 def breakeven_labor_rates(summaries: dict[str, ModelSummary]) -> list[dict]:
-    """For each pair where the pricier system needs less review: labor rate at which both cost the same."""
+    """For each pair where the pricier system needs less review: labor rate at which both cost the same.
+
+    Pairs with an unknown API cost or review time are left out: no break-even can be stated for them.
+    """
     rows = []
     for a, sa in summaries.items():
         for b, sb in summaries.items():
-            da = (sa.ops.get("cost_mean") or 0.0) - (sb.ops.get("cost_mean") or 0.0)
-            dm = (sb.ops.get("review_minutes") or 0.0) - (sa.ops.get("review_minutes") or 0.0)
+            cost_a, cost_b = sa.ops.get("cost_mean"), sb.ops.get("cost_mean")
+            min_a, min_b = sa.ops.get("review_minutes"), sb.ops.get("review_minutes")
+            if None in (cost_a, cost_b, min_a, min_b):
+                continue
+            da, dm = cost_a - cost_b, min_b - min_a
             if da > 0 and dm > 0:
                 rows.append({"pricier": a, "cheaper": b, "extra_api_usd": da, "minutes_saved": dm,
                              "breakeven_usd_per_hour": da / dm * 60})

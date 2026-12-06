@@ -36,6 +36,18 @@ class MergeRunsTest(unittest.TestCase):
         merged = merge_runs(first, second, self.case, CFG)
         self.assertEqual((len(merged.rows), merged.status), (1, "ok"))
 
+    def test_merged_cost_is_unknown_when_one_run_reports_no_cost(self):
+        # Both runs are paid for, so the known half is not the cost of the pair.
+        first = run([row(505, 500, "A")], cost_usd=0.10)
+        second = run([row(1502, 500, "B")], run_id=2, cost_usd=None)
+        self.assertIsNone(merge_runs(first, second, self.case, CFG).cost_usd)
+
+    def test_merged_latency_is_unknown_when_one_run_reports_no_time(self):
+        # The slower run sets the latency, and the run without a time may be the slower one.
+        first = run([row(505, 500, "A")], time_sec=10.0)
+        second = run([row(1502, 500, "B")], run_id=2, time_sec=None)
+        self.assertIsNone(merge_runs(first, second, self.case, CFG).time_sec)
+
     def test_invalid_rows_from_both_runs_are_preserved(self):
         first = run([row(505, 500, "A")], invalid_rows=1)
         second = run([row(1502, 500, "B")], run_id=2, invalid_rows=2)

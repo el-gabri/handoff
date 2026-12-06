@@ -59,6 +59,29 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("perfect", leaderboard)
         self.assertIn("empty", leaderboard)
 
+    def test_score_lookup_returns_none_for_a_run_that_was_not_evaluated(self):
+        ev = evaluate(self.refs, self.preds, EvalConfig(bootstrap_samples=10))
+        self.assertEqual(ev.score("perfect", "example_01", 1).strict_f1, 1.0)
+        self.assertIsNone(ev.score("4", "example_01", 1))    # system not in the predictions folder
+        self.assertIsNone(ev.score("perfect", "example_09", 1))  # plan not in the references
+        self.assertIsNone(ev.score("perfect", "example_01", 7))  # run the system did not report
+
+    def test_system_without_api_costs_has_unknown_costs_in_the_two_run_merge_table(self):
+        from takeoff_eval.pipeline import merged_runs_table
+
+        preds = [{"valid_file_name": c, "run_id": r, "rows": [], "time_to_takeoff_sec": 5.0}
+                 for c in ("example_01", "example_02") for r in (1, 2)]  # no cost_usd on any run
+        (self.preds / "unpriced.json").write_text(json.dumps({"model_id": "unpriced", "takeoff_preds": preds}))
+        ev = evaluate(self.refs, self.preds, EvalConfig(bootstrap_samples=50))
+        merged = {r["system"]: r for r in merged_runs_table(ev)}
+        self.assertIsNone(merged["unpriced"]["api_usd_per_plan_merged"])
+        self.assertIsNone(merged["unpriced"]["expected_usd_per_plan_merged"])
+        self.assertAlmostEqual(merged["half"]["api_usd_per_plan_merged"], 0.10)  # two runs at $0.05 each
+
+        write_outputs(ev, self.out, figures=False)  # unknown costs must not break the report
+        summary = (self.out / "summary.md").read_text(encoding="utf-8")
+        self.assertIn("unpriced", summary)
+
     def test_system_with_all_missing_runs_generates_report_and_cli_without_crashing(self):
         import io
         from contextlib import redirect_stdout

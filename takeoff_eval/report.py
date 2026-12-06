@@ -288,6 +288,11 @@ def write_outputs(ev: Evaluation, out_dir: Path, figures: bool = False) -> list[
         _write_csv(out_dir / name, rows)
         written.append(out_dir / name)
 
+    figure_paths: list[Path] = []
+    if figures:  # first, so that a skipped figure is listed in issues.csv and counted in the summary
+        from .figures import render_figures
+        figure_paths = render_figures(ev, out_dir / "figures")
+
     save_csv("leaderboard.csv", leaderboard_rows(ev))
     save_csv("per_run.csv", per_run_rows(ev))
     save_csv("per_case.csv", per_case_rows(ev))
@@ -320,7 +325,4 @@ def write_outputs(ev: Evaluation, out_dir: Path, figures: bool = False) -> list[
     (out_dir / "summary.md").write_text(summary_markdown(ev, sens, merged), encoding="utf-8")
     written.append(out_dir / "summary.md")
     written.append(write_viewer(ev, out_dir))
-    if figures:
-        from .figures import render_figures
-        written += render_figures(ev, out_dir / "figures")
-    return written
+    return written + figure_paths

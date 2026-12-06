@@ -390,7 +390,7 @@ model,case,run_id,outcome,reason,x,y,distance_px,pred_mark,pred_width_in,pred_ro
 5,example_08,2,field_error,room:wrong,693.96,2221.34,15.099576,W4,59.0,kitchen,709.0,2220.0,W4,59.0,great room,
 5,example_08,2,field_error,mark:wrong,1765.38,1408.22,13.461605,W5,83.5,great room,1778.3,1412.0,TW1,83.5,great room,
 5,example_08,2,field_error,mark:wrong,653.06,1597.18,10.0018,TW2,40.0,bridge,643.8,1593.4,W1,40.0,bridge,
-5,example_08,2,field_error,room:wrong,1484.48,2383.38,46.90116,TW1,83.5,living room,1498.1,2338.5,TW1,83.5,great room,
+5,example_08,2,field_error,room:wrong,1484.48,2383.38,67.277253,TW1,83.5,living room,1534.6,2338.5,TW1,83.5,great room,
 5,example_08,2,field_error,mark:wrong,1571.72,2328.28,10.245331,W2,83.5,great room,1571.0,2338.5,W5,83.5,great room,
 5,example_08,2,field_error,width:wrong,781.57,1378.65,42.740091,W3,73.0,great room,808.3,1412.0,W3,61.0,great room,
 5,example_08,2,field_error,room:wrong,1512.76,2316.21,31.206245,W5,83.5,living room,1534.6,2338.5,W5,83.5,great room,
@@ -398,7 +398,7 @@ model,case,run_id,outcome,reason,x,y,distance_px,pred_mark,pred_width_in,pred_ro
 5,example_08,2,field_error,width:wrong,3757.11,1767.0,47.249043,W11,18.5,tv room,3789.5,1732.6,W11,24.5,tv room,
 5,example_08,2,field_error,mark:wrong;width:wrong,1471.63,2353.0,30.181301,TW1,95.5,great room,1498.1,2338.5,W5,83.5,great room,
 5,example_08,2,field_error,width:wrong,813.07,2377.5,50.978514,W5,89.5,great room,845.9,2338.5,W5,83.5,great room,
-5,example_08,2,field_error,room:wrong,1484.48,2383.38,67.277253,TW1,83.5,living room,1534.6,2338.5,TW1,83.5,great room,
+5,example_08,2,field_error,room:wrong,1484.48,2383.38,46.90116,TW1,83.5,living room,1498.1,2338.5,TW1,83.5,great room,
 5,example_08,2,field_error,width:wrong,2202.32,1410.92,21.307388,W3,73.0,great room,2223.6,1412.0,W3,61.0,great room,
 5,example_08,2,false_positive,no_nearby_reference,3061.1,995.0,,SD2,108.0,tv room,,,,,,330 px from window mark=W9 width=82.0 room=stairway 2
 5,example_08,2,false_positive,no_nearby_reference,2870.0,1517.0,,D6,60.0,tv room,,,,,,351 px from window mark=W27 width=60.0 room=bath 3

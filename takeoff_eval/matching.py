@@ -90,16 +90,23 @@ def compare_width(pred: float | None, ref: float | None, cfg: EvalConfig,
     return "wrong"
 
 
-def attribute_disagreements(pred: Row, ref: Row, cfg: EvalConfig) -> int:
-    """Number of disagreeing fields among mark, width and room (used only to break near-ties)."""
-    mark = compare_mark(pred.mark, ref.mark) != "ok"
-    width = compare_width(pred.width_in, ref.width_in, cfg, pred_invalid=pred.width_invalid) not in WIDTH_OK
-    room = compare_room(pred.room, ref.room) != "ok"
-    return int(mark) + int(width) + int(room)
+def field_errors(pred: Row, ref: Row, cfg: EvalConfig) -> dict[str, bool]:
+    """Which of mark, width and room disagree between a predicted and a reference row."""
+    return {
+        "mark": compare_mark(pred.mark, ref.mark) != "ok",
+        "width": compare_width(pred.width_in, ref.width_in, cfg, pred_invalid=pred.width_invalid) not in WIDTH_OK,
+        "room": compare_room(pred.room, ref.room) != "ok",
+    }
 
 
 def distance(a: Row, b: Row) -> float:
     return math.hypot(a.x - b.x, a.y - b.y)
+
+
+# Tie-breaks, as fractions of attr_penalty. They only decide between otherwise equal pairings, in practice
+# units sharing an anchor, and each is far below the one before it.
+_CLOSE_WIDTH_TIEBREAK = 0.01    # prefer the exact width to a close (rounded) one
+_IMPERFECT_ROW_TIEBREAK = 1e-4  # then prefer the pairing that keeps more fully correct rows
 
 
 def pair_cost(pred: Row, ref: Row, radius: float, cfg: EvalConfig) -> float | None:
@@ -107,12 +114,20 @@ def pair_cost(pred: Row, ref: Row, radius: float, cfg: EvalConfig) -> float | No
     d = distance(pred, ref)
     if d > radius:
         return None
-    cost = d / radius + cfg.attr_penalty * attribute_disagreements(pred, ref, cfg)
+    errors = field_errors(pred, ref, cfg)
+    cost = d / radius + cfg.attr_penalty * sum(errors.values())
     if cfg.attr_penalty > 0 and compare_width(pred.width_in, ref.width_in, cfg, pred_invalid=pred.width_invalid) == "close":
-        # A tiny cost on every close (not exact) width: it only decides between otherwise equal pairings,
-        # in practice units sharing an anchor, in favor of the exact width.
-        cost += 0.01 * cfg.attr_penalty
+        cost += _CLOSE_WIDTH_TIEBREAK * cfg.attr_penalty
+    if cfg.attr_penalty > 0 and any(errors[f] for f in cfg.strict_fields):
+        # Two wrong fields on one row and none on the other cost the same as one wrong field on each;
+        # the first pairing keeps a fully correct row, so it is the one to report.
+        cost += _IMPERFECT_ROW_TIEBREAK * cfg.attr_penalty
     return cost
+
+
+def _canonical_key(row: Row) -> tuple:
+    """Sort key over everything a row says, leaving out only its place in the file (a missing value sorts as empty)."""
+    return (row.x, row.y, row.kind, row.mark or "", row.width_in or 0.0, row.width_invalid, row.room or "")
 
 
 def associate(preds: Sequence[Row], refs: Sequence[Row], radius: float, cfg: EvalConfig
@@ -121,6 +136,17 @@ def associate(preds: Sequence[Row], refs: Sequence[Row], radius: float, cfg: Eva
 
     Minimizes the total pair cost plus `unmatched_cost` for each unmatched prediction or reference,
     so a pair is accepted only when its cost is below 2 x unmatched_cost (1.0 by default).
+
+    Rows are solved in a canonical order, so pairings that still cost the same after the tie-breaks
+    resolve the same way whatever order the rows arrive in. With `attr_penalty` 0 the association is by
+    distance alone: units sharing an anchor are then interchangeable and are paired in input order,
+    since ordering them by what they say would bring the attributes back in.
     """
-    costs = [[pair_cost(p, r, radius, cfg) for r in refs] for p in preds]
-    return match_with_unmatched_cost(costs, cfg.unmatched_cost)
+    if cfg.attr_penalty > 0:
+        pred_order = sorted(range(len(preds)), key=lambda i: _canonical_key(preds[i]))
+        ref_order = sorted(range(len(refs)), key=lambda j: _canonical_key(refs[j]))
+    else:
+        pred_order, ref_order = list(range(len(preds))), list(range(len(refs)))
+    costs = [[pair_cost(preds[i], refs[j], radius, cfg) for j in ref_order] for i in pred_order]
+    pairs = match_with_unmatched_cost(costs, cfg.unmatched_cost)
+    return sorted((pred_order[a], ref_order[b]) for a, b in pairs)

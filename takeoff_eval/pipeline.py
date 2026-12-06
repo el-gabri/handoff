@@ -31,8 +31,9 @@ class Evaluation:
     def ranked_models(self, metric: str = "strict_f1") -> list[str]:
         return sorted(self.summaries, key=lambda m: -(self.summaries[m].metrics.get(metric) or 0.0))
 
-    def score(self, model: str, case: str, run_id: int) -> RunScore:
-        return next(s for s in self.scores if (s.model, s.case, s.run_id) == (model, case, run_id))
+    def score(self, model: str, case: str, run_id: int) -> RunScore | None:
+        """The score of one run, or None when that system, plan or run is not part of this evaluation."""
+        return next((s for s in self.scores if (s.model, s.case, s.run_id) == (model, case, run_id)), None)
 
 
 def score_all(cases: dict[str, Case], models: dict[str, ModelOutputs], cfg: EvalConfig) -> list[RunScore]:
@@ -100,7 +101,8 @@ def merge_runs(first: RunOutput, second: RunOutput, case: Case, cfg: EvalConfig)
     """The first run's rows plus the second run's window rows that match none of them.
 
     Rows are paired with the scoring association (same gate and attribute penalty), so a unit both runs
-    report is kept once. Both runs are paid for; run in parallel, the slower one sets the latency.
+    report is kept once. Both runs are paid for; run in parallel, the slower one sets the latency. If
+    either run reports no cost (or no time), the merged cost (or latency) is unknown rather than partial.
     A missing or invalid run contributes nothing.
     """
     usable = [r for r in (first, second) if r.status == "ok"]
@@ -111,12 +113,12 @@ def merge_runs(first: RunOutput, second: RunOutput, case: Case, cfg: EvalConfig)
     w2 = [r for r in second.rows if r.kind.lower() in kinds]
     matched = {i for i, _ in associate(w2, w1, cfg.gate_frac * case.diagonal, cfg)}
     extra = [r for i, r in enumerate(w2) if i not in matched]
-    costs = [r.cost_usd for r in usable if r.cost_usd is not None]
-    times = [r.time_sec for r in usable if r.time_sec is not None]
+    costs = [r.cost_usd for r in usable]
+    times = [r.time_sec for r in usable]
     return replace(first, rows=list(first.rows) + extra,
                    invalid_rows=first.invalid_rows + second.invalid_rows,
-                   cost_usd=sum(costs) if costs else None,
-                   time_sec=max(times) if times else None)
+                   cost_usd=None if None in costs else sum(costs),
+                   time_sec=None if None in times else max(times))
 
 
 def merged_runs_table(ev: Evaluation) -> list[dict]:
@@ -134,11 +136,12 @@ def merged_runs_table(ev: Evaluation) -> list[dict]:
             merged = merge_runs(first, second, ev.cases[name], ev.config)
             s = score_run(merged, ev.cases[name], ev.config)
             added = len(merged.rows) - len(first.rows)  # a missing run has no rows
-            per_case.append((s, added, merged.cost_usd or 0.0, merged.time_sec, review_minutes(s, ev.review_costs)))
+            per_case.append((s, added, merged.cost_usd, merged.time_sec, review_minutes(s, ev.review_costs)))
         n = len(per_case)
         summary = ev.summaries[model]
         minutes = sum(x[4] for x in per_case) / n
-        api = sum(x[2] for x in per_case) / n
+        costs = [x[2] for x in per_case if x[2] is not None]
+        api = sum(costs) / len(costs) if costs else None  # unknown stays unknown, as for single runs
         times = sorted(x[3] for x in per_case if x[3] is not None)
         rows.append({
             "system": model,
@@ -154,6 +157,7 @@ def merged_runs_table(ev: Evaluation) -> list[dict]:
             "time_p90_merged": percentile(times, 0.9) if times else None,
             "review_minutes_merged": minutes,
             "expected_usd_per_plan_single": summary.ops["expected_total_usd"],
-            "expected_usd_per_plan_merged": api + minutes * ev.review_costs.labor_usd_per_hour / 60,
+            "expected_usd_per_plan_merged": (None if api is None
+                                             else api + minutes * ev.review_costs.labor_usd_per_hour / 60),
         })
     return rows

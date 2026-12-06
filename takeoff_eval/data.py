@@ -1,7 +1,7 @@
 """Reference and prediction loading with explicit validation issues.
 
-Nothing is dropped silently: unreadable files, unknown cases, duplicate or missing runs, unusable rows
-and coerced values are all recorded as `Issue`s and written to the results.
+Nothing is dropped silently: unreadable files, unknown cases, duplicate, missing or unexpected runs,
+unusable rows and coerced values are all recorded as `Issue`s and written to the results.
 """
 from __future__ import annotations
 
@@ -205,7 +205,7 @@ def _load_file(path: Path, cases: Mapping[str, Case], expected_runs: Sequence[in
             report("error", f"takeoff_preds[{k}] is not an object; ignored", model)
             continue
         case_name, run_id = entry.get("valid_file_name"), entry.get("run_id")
-        if case_name not in cases:
+        if not isinstance(case_name, str) or case_name not in cases:  # a list or object here must not stop the run
             report("error", f"takeoff_preds[{k}] refers to unknown case {case_name!r}; ignored", model)
             continue
         if isinstance(run_id, str) and run_id.strip().isdigit():
@@ -217,6 +217,9 @@ def _load_file(path: Path, cases: Mapping[str, Case], expected_runs: Sequence[in
         if (case_name, run_id) in out.runs:
             report("error", f"duplicate entry for {case_name} run {run_id}; kept the first", model, case_name, run_id)
             continue
+        if run_id not in expected_runs:
+            report("warning", f"run {run_id} is not one of the expected runs ({', '.join(map(str, expected_runs))}); "
+                              "scored as an extra run", model, case_name, run_id)
 
         def warn(message, _c=case_name, _r=run_id):
             report("warning", message, model, _c, _r)

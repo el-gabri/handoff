@@ -82,6 +82,19 @@ class DataTest(unittest.TestCase):
         self.assertIn("duplicate", messages)
         self.assertIn("example_77", messages)
 
+    def test_non_string_case_name_is_reported_and_the_rest_of_the_file_is_kept(self):
+        models, issues = self.load({"m.json": {"model_id": "m", "takeoff_preds": [
+            entry(run_id=1), dict(entry(run_id=1), valid_file_name=["example_01"]), entry(run_id=2)]}})
+        self.assertEqual(sorted(models["m"].runs), [("example_01", 1), ("example_01", 2)])
+        self.assertEqual([r.status for r in models["m"].runs.values()], ["ok", "ok"])
+        self.assertEqual([i.severity for i in issues], ["error"])
+
+    def test_run_outside_the_expected_runs_is_scored_and_reported(self):
+        models, issues = self.load({"m.json": {"model_id": "m", "takeoff_preds": [
+            entry(run_id=1), entry(run_id=2), entry(run_id=3)]}})
+        self.assertEqual(len(models["m"].runs[("example_01", 3)].rows), 1)  # the output exists, so it is scored
+        self.assertEqual([(i.severity, i.case, i.run_id) for i in issues], [("warning", "example_01", 3)])
+
     def test_unparseable_rows_field_makes_the_run_invalid(self):
         models, issues = self.load({"m.json": {"model_id": "m", "takeoff_preds": [
             entry(run_id=1, rows="not a list"), entry(run_id=2)]}})
