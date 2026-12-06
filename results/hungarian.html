@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hungarian Assignment Explorer — Window Takeoff Evaluation</title>
+<style>
+:root {
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --border: #d0d7de;
+  --border-soft: #eaeef2;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --ok: #1f6feb;
+  --ok-bg: #ddf4ff;
+  --bad: #8250df;
+  --bad-bg: #fbefff;
+  --fp: #cf222e;
+  --fp-bg: #ffebe9;
+  --fn: #bc4c00;
+  --fn-bg: #fff1e5;
+  --ref: #1a7f37;
+  --ref-bg: #dafbe1;
+  --dum-bg: #fff8c5;
+}
+* { box-sizing: border-box; }
+body {
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  margin: 0;
+  color: var(--fg);
+  background: var(--bg);
+}
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+header h1 {
+  font-size: 15px;
+  margin: 0 4px 0 0;
+  white-space: nowrap;
+}
+.ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+}
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+select, button {
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--card);
+  color: var(--fg);
+}
+button {
+  cursor: pointer;
+  background: #f3f4f6;
+}
+button:hover:not(:disabled) { background: #e5e7eb; }
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary {
+  background: var(--ok);
+  color: #fff;
+  border-color: var(--ok);
+}
+button.primary:hover:not(:disabled) { opacity: 0.92; }
+input[type="range"] { width: 74px; accent-color: var(--ok); vertical-align: middle; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+a.nav-link {
+  margin-left: auto;
+  color: var(--ok);
+  text-decoration: none;
+  font-size: 12px;
+  white-space: nowrap;
+}
+a.nav-link:hover { text-decoration: underline; }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(360px, 45%) minmax(460px, 55%);
+  gap: 12px;
+  padding: 12px;
+  height: calc(100vh - 54px);
+}
+@media (max-width: 960px) {
+  main { grid-template-columns: 1fr; height: auto; }
+}
+.pane-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.plan-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+#planSvg {
+  flex: 1;
+  min-height: 360px;
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: grab;
+  user-select: none;
+}
+#planSvg:active { cursor: grabbing; }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+.pane-right {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 2px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.card-title {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 6px;
+}
+.kpi {
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 5px;
+  padding: 5px 8px;
+}
+.kpi .k-lbl { font-size: 11px; color: var(--muted); }
+.kpi .k-val { font-size: 14px; font-weight: 700; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 112px;
+  overflow-y: auto;
+  padding: 2px 0;
+}
+.chip {
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.chip:hover { background: var(--bg); }
+.chip.active {
+  background: var(--ok);
+  color: #fff;
+  border-color: var(--ok);
+  font-weight: 600;
+}
+.badge {
+  font-size: 10.5px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.badge-greedy { background: var(--fp-bg); color: var(--fp); }
+.badge-shared { background: var(--ref-bg); color: var(--ref); }
+.badge-field  { background: var(--bad-bg); color: var(--bad); }
+.badge-unm    { background: var(--fn-bg); color: var(--fn); }
+.chip.active .badge { background: rgba(255,255,255,0.22); color: #fff; }
+
+.step-box {
+  background: var(--bg);
+  border-left: 3px solid var(--ok);
+  padding: 7px 10px;
+  border-radius: 0 4px 4px 0;
+  margin: 6px 0 8px;
+  font-size: 12.5px;
+}
+.matrix-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+table.mat {
+  border-collapse: collapse;
+  font-size: 11.5px;
+  width: 100%;
+}
+table.mat th, table.mat td {
+  border: 1px solid var(--border-soft);
+  padding: 4px 6px;
+  text-align: center;
+  vertical-align: middle;
+}
+table.mat th {
+  background: var(--bg);
+  font-weight: 600;
+  white-space: nowrap;
+}
+table.mat td.row-hdr {
+  background: var(--bg);
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+table.mat .dum-hdr { color: var(--muted); font-weight: 500; }
+table.mat .pot { display: block; font-size: 10.5px; color: var(--muted); font-weight: 400; }
+table.mat td.c-out { color: #9ca3af; background: #fafafa; }
+table.mat td.c-cut { color: var(--fp); background: #fff8f8; text-decoration: line-through; }
+table.mat td.c-inf { color: #c0c6cc; background: #fafafa; }
+table.mat td.c-sel-ok { background: var(--ok-bg); color: #0550ae; font-weight: 700; outline: 2px solid var(--ok); outline-offset: -2px; }
+table.mat td.c-sel-bad { background: var(--bad-bg); color: #5a32a3; font-weight: 700; outline: 2px solid var(--bad); outline-offset: -2px; }
+table.mat td.c-sel-dum { background: var(--dum-bg); color: #7d4e00; font-weight: 700; outline: 2px solid #d4a72c; outline-offset: -2px; }
+table.mat td.c-sel-zero { background: #eaeef2; color: var(--muted); font-weight: 600; }
+table.mat td.c-flip { box-shadow: inset 0 0 0 2px var(--fp); }
+.sub { display: block; font-size: 10px; color: var(--muted); font-weight: 400; }
+
+table.pairs {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+table.pairs th, table.pairs td {
+  border-bottom: 1px solid var(--border-soft);
+  padding: 4px 6px;
+  text-align: left;
+}
+table.pairs th { color: var(--muted); font-weight: 600; background: var(--bg); }
+.pill-ok { color: var(--ref); font-weight: 600; }
+.pill-bad { color: var(--bad); font-weight: 600; }
+.pill-fp { color: var(--fp); font-weight: 600; }
+.pill-fn { color: var(--fn); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hungarian Assignment Explorer</h1>
+  <div class="ctrl-group">
+    <label>System <select id="selModel"></select></label>
+    <label>Plan <select id="selCase"></select></label>
+    <label>Run <select id="selRun"><option value="1">1</option><option value="2">2</option></select></label>
+  </div>
+  <div class="divider"></div>
+  <div class="ctrl-group">
+    <label>Notable examples
+      <select id="selPreset">
+        <option value="">— Jump to a presentation example —</option>
+        <option value="5|example_09|2|2634|568">★ Greedy ≠ Hungarian (2×2 augmenting flip): Sys 5 · ex_09 · r2</option>
+        <option value="5|example_04|2|1219|1755">★ Greedy loses 2 strict matches (2×2): Sys 5 · ex_04 · r2</option>
+        <option value="4|example_01|1|1181|216">★ Shared anchor ×3 (Mark A assembly): Sys 4 · ex_01 · r1</option>
+        <option value="4|example_08|2|1535|2338">★ Shared anchor W5 + TW1 transoms: Sys 4 · ex_08 · r2</option>
+        <option value="7|example_05|1|1920|1890">★ Assembly width 569 in on shared anchor: Sys 7 · ex_05 · r1</option>
+        <option value="5|example_03|1|630|1211">★ 6P×5R composite window (try attr_penalty=0.5, unm=1.0): Sys 5 · ex_03 · r1</option>
+        <option value="5|example_02|1|1970|870">★ Dummy cutoff cost ≥ 1.0 inside R (spatial rescue): Sys 5 · ex_02 · r1</option>
+      </select>
+    </label>
+  </div>
+  <div class="divider"></div>
+  <div class="ctrl-group">
+    <label title="Spatial gate as % of floor-plan diagonal">Gate R
+      <input type="range" id="rngGate" min="0.25" max="5.0" step="0.25" value="2.0">
+      <span id="lblGate" class="mono">2.00%</span>
+    </label>
+    <label title="Cost added per disagreeing field (mark, width, room)">attr_penalty
+      <input type="range" id="rngPen" min="0.0" max="1.0" step="0.05" value="0.10">
+      <span id="lblPen" class="mono">0.10</span>
+    </label>
+    <label title="Cost paid for each unmatched row or column (pair rejected at >= 2x)">unmatched
+      <input type="range" id="rngUnm" min="0.10" max="1.50" step="0.05" value="0.50">
+      <span id="lblUnm" class="mono">0.50</span>
+    </label>
+    <button id="btnResetParams" title="Restore evaluator defaults (R=2%, attr=0.1, unmatched=0.5)">Reset defaults</button>
+  </div>
+  <a id="viewerLink" class="nav-link" href="viewer.html">Open in viewer.html →</a>
+</header>
+
+<main>
+  <section class="pane-left">
+    <div class="plan-toolbar">
+      <span>Click any window on the plan to inspect its connected component. Scroll to zoom, drag to pan.</span>
+      <div class="ctrl-group">
+        <button id="btnZoomCluster">Zoom to cluster</button>
+        <button id="btnZoomFull">Full plan</button>
+      </div>
+    </div>
+    <svg id="planSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="legend">
+      <span><i class="swatch" style="border:2px solid var(--ref)"></i>Ref anchor (R)</span>
+      <span><i class="swatch" style="background:var(--ok)"></i>Strict match</span>
+      <span><i class="swatch" style="background:var(--bad)"></i>Matched, field error</span>
+      <span><i class="swatch" style="background:var(--fp)"></i>Unmatched pred (FP)</span>
+      <span><i class="swatch" style="border:2px dashed var(--fn)"></i>Missed ref (FN)</span>
+      <span><i class="swatch" style="border-top:2px dashed var(--fp);border-radius:0;height:0;width:12px"></i>Greedy mismatch</span>
+    </div>
+  </section>
+
+  <section class="pane-right">
+    <!-- Run KPIs -->
+    <div class="card">
+      <div class="card-title">
+        <span id="runTitle">Run Summary</span>
+        <span id="runMeta" class="mono" style="font-weight:400;font-size:12px;color:var(--muted)"></span>
+      </div>
+      <div id="kpiStrip" class="kpi-strip mono"></div>
+    </div>
+
+    <!-- Connected Components -->
+    <div class="card">
+      <div class="card-title">
+        <span>Connected Components (<code class="mono">_components</code> in <code class="mono">assignment.py</code>)</span>
+        <span id="compSummary" style="font-weight:400;font-size:12px;color:var(--muted)"></span>
+      </div>
+      <div id="chipList" class="chips"></div>
+    </div>
+
+    <!-- Step-by-step Hungarian Matrix -->
+    <div class="card">
+      <div class="card-title">
+        <span id="clusterTitle">Hungarian Matrix</span>
+        <div class="ctrl-group">
+          <label style="margin-right:4px"><input type="checkbox" id="chkReduced"> Reduced costs (<span class="mono">c − u − v</span>)</label>
+          <button id="btnFirst" title="Step 0: Raw candidate costs">⏮</button>
+          <button id="btnPrev">◀</button>
+          <span id="lblStep" class="mono" style="min-width:74px;text-align:center">Step 0/0</span>
+          <button id="btnNext">▶</button>
+          <button id="btnLast" class="primary" title="Jump to final optimal assignment">Final ⏭</button>
+        </div>
+      </div>
+      <div id="stepBox" class="step-box"></div>
+      <div id="matrixWrap" class="matrix-scroll"></div>
+    </div>
+
+    <!-- Cluster Pairings & Greedy Comparison -->
+    <div class="card">
+      <div class="card-title">
+        <span>Cluster Outcome &amp; Greedy Comparison</span>
+        <span id="greedyCompare" class="mono" style="font-size:12px;font-weight:500"></span>
+      </div>
+      <div id="pairsWrap" class="matrix-scroll"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = {"models":["4","2","7","5"],"cases":{"example_01":{"plan":"../inputs/example_01/floor_plan.png","w":4179,"h":3446,"rows":[["window","A",1180.82,215.5,40.0,"tv room",false],["window","B",1675.0,452.0,24.0,"bathroom 3",false],["window","B",3974.0,587.2,24.0,"primary bathroom",false],["window","B",3974.0,723.49,24.0,"primary bathroom",false],["window","B",3974.0,654.59,24.0,"primary bathroom",false],["window","B",3974.0,979.99,24.0,"primary bathroom",false],["window","B",3822.31,1602.0,24.0,"bathroom 2",false],["window","L",3974.0,1501.73,60.0,"bathroom 2",false],["window","K",746.77,769.5,36.0,"art studio",false],["window","K",651.37,769.5,36.0,"art studio",false],["window","K",555.45,769.5,36.0,"art studio",false],["window","D",2973.0,2187.25,36.0,"office",false],["window","D",2520.0,2176.47,36.0,"office",false],["window","E",2423.7,2110.0,36.0,"entry",false],["window","E",2166.3,2110.0,36.0,"entry",false],["window","D",2071.0,2176.47,36.0,"mudroom",false],["window","I",1331.0,2666.18,96.0,"garage",false],["window","G",1618.0,1218.31,252.0,"sport court",false],["window","J",776.69,2275.0,36.0,"garage",false],["window","J",438.91,2275.0,36.0,"garage",false],["window","I",222.5,2666.18,48.0,"garage",false],["window","F",891.0,1914.83,36.0,"sport court",false],["window","F",891.0,1680.66,36.0,"sport court",false],["window","F",891.0,1444.79,36.0,"sport court",false],["window","F",891.0,1208.22,36.0,"sport court",false],["window","F",891.0,970.92,36.0,"sport court",false],["window","C",2746.81,2278.5,96.0,"office",false],["window","C",1845.12,2278.5,96.0,"mudroom",false],["window","A",1180.82,215.5,40.0,"tv room",false],["window","A",1180.82,215.5,40.0,"tv room",false],["window","I",222.5,2666.18,48.0,"garage",false]]},"example_02":{"plan":"../inputs/example_02/floor_plan.png","w":4443,"h":3505,"rows":[["window","W05",4324.0,2137.0,24.0,"adu bath",false],["window","W06",3548.0,620.0,36.0,"adu bedroom+ living",false],["window","W10",3441.0,746.0,48.0,"adu bedroom+ living",false],["window","W12",3767.0,2445.0,60.0,"office",false],["window","W14",378.0,1053.0,72.0,"living",false],["window",null,2203.0,1053.0,72.0,"bedroom 1",false],["window",null,3015.0,1053.0,72.0,"bedroom 2",false],["window",null,93.0,2346.0,38.0,"living",false],["window",null,195.0,2447.0,38.0,"living",false],["window",null,994.0,2447.0,48.0,"kitchen",false],["window",null,2058.0,2560.0,36.0,"bath",false],["window",null,2379.0,2560.0,36.0,"bath",false],["window",null,2921.0,2614.0,72.0,"primary bedroom",false]]},"example_03":{"plan":"../inputs/example_03/floor_plan.png","w":3659,"h":1863,"rows":[["window",null,607.0,522.5,24.0,"bath",false],["window",null,1194.0,522.5,36.0,"kitchen",false],["window",null,1405.6,522.5,28.0,"living room",false],["window",null,1493.0,522.5,28.0,"living room",false],["window",null,1580.4,522.5,28.0,"living room",false],["window",null,3071.6,541.0,28.0,"garage",false],["window",null,3159.0,541.0,28.0,"garage",false],["window",null,3246.4,541.0,28.0,"garage",false],["window",null,452.5,944.6,28.0,"bedroom",false],["window",null,452.5,1032.0,28.0,"bedroom",false],["window",null,452.5,1119.4,28.0,"bedroom",false],["window",null,1071.2,1045.0,30.0,"dining",false],["window",null,1164.8,1045.0,30.0,"dining",false],["window",null,630.1,1211.05,48.0,"bedroom",false],["window",null,779.9,1211.05,48.0,"bedroom",false],["window",null,592.6,1233.0,36.0,"bedroom",false],["window",null,705.0,1233.0,36.0,"bedroom",false],["window",null,817.4,1233.0,36.0,"bedroom",false]]},"example_04":{"plan":"../inputs/example_04/floor_plan.png","w":3482,"h":3039,"rows":[["window","N112",983.0,1645.0,61.375,"living",false],["window","N113",983.0,630.9,51.25,"kitchen",false],["window","N114",983.0,603.1,51.25,"kitchen",false],["window","N108",2294.1,2120.5,75.75,"office",false],["window","N105",2677.0,2120.5,38.5,"primary bath",false],["window","N107",2321.9,2120.5,38.5,"office",false],["window","N106",2677.0,2120.5,38.5,"primary bath",false],["window","N109",1992.0,1621.0,71.25,"stairs",false],["window","N116",2116.0,910.0,36.0,"primary bedroom",false],["window","N103",2750.0,785.0,36.0,"primary bedroom",false],["window","N104",2750.0,785.0,36.0,"primary bedroom",false],["window","N101",2684.0,661.5,36.0,"primary bedroom",false],["window","N102",2684.0,661.5,36.0,"primary bedroom",false],["window","N115",1105.0,443.2,68.5,"kitchen",false],["window","N110",1221.9,1761.5,68.5,"living",false],["window","N111",1194.1,1761.5,68.5,"living",false]]},"example_05":{"plan":"../inputs/example_05/floor_plan.png","w":4783,"h":4236,"rows":[["window","13",1240.0,2350.0,32.0,"family room",false],["window","12",1339.0,2381.0,133.0,"family room",false],["window","11",1444.0,2350.0,32.0,"kitchen",false],["window","10",1775.0,2420.0,138.0,"dining room",false],["window","1",1920.0,1890.0,69.0,"gallery",false],["window","2",2088.0,1784.0,12.0,"foyer",false],["window","9",2211.0,2517.0,187.75,"living room",false],["window","2",2335.0,1784.0,12.0,"foyer",false],["window","4",2504.0,1890.0,66.0,"gallery",false],["window","8",2634.0,2390.0,103.5,"living room",false],["window","7",2873.0,2158.0,201.0,"sitting area",false],["window","6",3030.0,2045.0,136.0,"sitting area",false],["window","5",3790.0,1602.0,null,"master bath",false],["window","14",1149.0,1780.0,36.0,"butler's pantry",false],["window","9",2211.0,2517.0,193.5,"living room",false],["window","9",2211.0,2517.0,187.75,"living room",false],["window","3",2504.0,1890.0,174.5,"gallery",false],["window","3",2211.5,1850.5,220.0,"foyer",false],["window","3",1920.0,1890.0,174.5,"gallery",false],["window","8",2634.0,2390.0,103.5,"living room",false]]},"example_06":{"plan":"../inputs/example_06/floor_plan.png","w":5275,"h":3460,"rows":[["window","1",2539.0,2157.0,48.0,"kitchen",false],["window","2",2491.0,2245.0,24.0,"kitchen",false],["window","3",975.0,2246.0,36.0,"den",false],["window","4",798.0,1454.0,72.0,"family room",false],["window","5",853.0,1332.0,27.0,"family room",false],["window","6",1716.0,1282.0,24.0,"dining room",false],["window","7",1716.0,882.0,24.0,"dining room",false],["window","8",1789.0,833.0,36.0,"dining room",false],["window","9",1958.5,833.0,72.0,"dining room",false],["window","1",2701.5,1824.0,30.0,"entry",false],["window",null,2492.0,676.0,42.0,"living room",false],["window",null,2672.0,676.0,60.0,"living room",false],["window",null,2852.0,676.0,42.0,"living room",false],["window",null,2325.0,751.0,35.0,"living room",false],["window",null,3010.0,751.0,36.0,"living room",false],["window",null,3245.0,833.0,30.0,"bedroom 1",false],["window",null,3358.0,833.0,42.0,"bedroom 1",false],["window",null,3471.0,833.0,30.0,"bedroom 1",false],["window",null,3540.0,891.0,24.0,"bedroom 1",false],["window",null,3871.0,1105.0,48.0,"3-car garage",false],["window",null,4452.0,1105.0,48.0,"3-car garage",false],["window",null,585.0,1693.0,36.0,"den",false],["window",null,709.0,1693.0,36.0,"den",false],["window",null,505.0,1762.0,34.0,"den",false],["window",null,838.0,2246.0,36.0,"den",false],["window",null,3238.0,2039.0,24.0,"powder room",false],["window",null,3475.0,2039.0,24.0,"mud room",false],["window",null,1858.8,2280.0,30.0,"kitchen",false],["window",null,1952.9,2280.0,30.0,"kitchen",false],["window",null,2047.1,2280.0,30.0,"kitchen",false],["window",null,2141.2,2280.0,30.0,"kitchen",false],["window",null,3010.0,751.0,36.0,"living room",false],["window",null,2325.0,751.0,35.0,"living room",false],["window",null,2852.0,676.0,43.0,"living room",false],["window",null,2492.0,676.0,38.0,"living room",false]]},"example_07":{"plan":"../inputs/example_07/floor_plan.png","w":3600,"h":3476,"rows":[["window","100A",769.5,272.0,24.0,"family",false],["window","100B",1125.0,272.0,24.0,"family",false],["window","101",1587.0,272.0,20.0,"pwr.",false],["window","102",1766.5,272.0,24.0,"pantry",false],["window","103",2374.5,577.9,36.0,"butler",false],["window","103",2374.5,606.7,36.0,"butler",false],["window","104A",2074.5,1273.4,59.25,"kitchen/living",false],["window","104B",2074.5,1481.3,59.25,"kitchen/living",false],["window","104C",2074.5,1689.0,59.25,"kitchen/living",false],["window","105",1242.5,2150.0,73.25,"entry",false],["window","108A",551.6,2274.0,30.0,"primary bedroom",false],["window","108B",989.3,2274.0,30.0,"primary bedroom",false],["window","110A",445.5,2800.3,28.0,"primary bath",false],["window","110B",846.2,3053.0,18.0,"primary bath",false],["window","110C",566.8,3053.0,30.0,"primary bath",false],["window","112",1445.8,3053.0,30.0,"bath",false],["window","113A",1649.4,3053.0,28.0,"bedroom",false],["window","113B",2000.1,3053.0,28.0,"bedroom",false],["window","114",2255.3,2275.0,48.0,"hallway",false],["window","117",3265.5,2590.6,40.0,"garage",false],["window","117",3265.5,2619.4,40.0,"garage",false],["window","105",1965.5,2084.4,30.0,"entry",false]]},"example_08":{"plan":"../inputs/example_08/floor_plan.png","w":4561,"h":3387,"rows":[["window","W1",290.2,1239.7,40.0,"bridge",false],["window","W1",408.1,1357.6,40.0,"bridge",false],["window","W1",525.9,1475.4,40.0,"bridge",false],["window","W1",643.8,1593.4,40.0,"bridge",false],["window","W2",395.9,1120.6,45.0,"bridge",false],["window","W2",513.8,1238.4,45.0,"bridge",false],["window","W2",631.7,1356.2,45.0,"bridge",false],["window","W3",808.3,1412.0,61.0,"great room",false],["window","W3",2223.6,1412.0,61.0,"great room",false],["window","W5",845.9,2338.5,83.5,"great room",false],["window","W5",1498.1,2338.5,83.5,"great room",false],["window","W5",1534.6,2338.5,83.5,"great room",false],["window","W5",1571.0,2338.5,83.5,"great room",false],["window","W5",1607.5,2338.5,83.5,"great room",false],["window","W5",2207.8,2338.5,83.5,"great room",false],["window","W8",2458.4,1412.0,72.0,"stairway 2",false],["window","W9",2730.6,995.0,82.0,"stairway 2",false],["window","W10",3730.1,1837.5,36.0,"tv room",false],["window","W11",3789.5,1732.6,24.5,"tv room",false],["window","W12",3789.5,1166.1,60.0,"tv room",false],["window","W27",2726.8,1838.0,60.0,"bath 3",false],["window","W4",709.0,2192.63,59.0,"great room",false],["window","W4",709.0,2220.0,59.0,"great room",false],["window","W4",2306.63,2220.0,59.0,"great room",false],["window","W4",2334.0,2220.0,59.0,"great room",false],["window","TW1",845.9,2338.5,83.5,"great room",false],["window","TW1",1498.1,2338.5,83.5,"great room",false],["window","TW1",1534.6,2338.5,83.5,"great room",false],["window","TW1",1571.0,2338.5,83.5,"great room",false],["window","TW1",1607.5,2338.5,83.5,"great room",false],["window","TW1",2207.8,2338.5,83.5,"great room",false],["window","TW1",2223.6,1412.0,83.5,"great room",false],["window","TW1",1257.2,1412.0,83.5,"great room",false],["window","TW1",1257.2,1412.0,83.5,"great room",false],["window","TW1",1778.3,1412.0,83.5,"great room",false],["window","TW1",1778.3,1412.0,83.5,"great room",false],["window","TW1",808.3,1412.0,83.5,"great room",false],["window","TW2",709.0,2192.63,77.0,"great room",false],["window","TW2",709.0,2192.63,77.0,"great room",false],["window","TW2",2306.63,2220.0,77.0,"great room",false],["window","TW2",2334.0,1990.0,77.0,"great room",false]]},"example_09":{"plan":"../inputs/example_09/floor_plan.png","w":4039,"h":3452,"rows":[["window",null,1233.1,309.5,35.0,"office",false],["window",null,1595.1,309.5,35.0,"laundry",false],["window",null,998.5,450.7,27.0,"office",false],["window",null,998.5,535.4,27.0,"office",false],["window",null,998.5,797.6,27.0,"office",false],["window",null,998.5,882.4,27.0,"office",false],["window",null,1369.0,1400.2,27.0,"mudroom",false],["window",null,1369.0,1484.9,27.0,"mudroom",false],["window",null,1369.0,1689.9,27.0,"guest bedroom",false],["window",null,1369.0,1774.6,27.0,"guest bedroom",false],["window",null,1147.0,2172.3,27.0,"music room / adu bedroom",false],["window",null,1231.8,2172.3,27.0,"music room / adu bedroom",false],["window",null,928.5,2306.1,27.0,"music room / adu bedroom",false],["window",null,928.5,2390.9,27.0,"music room / adu bedroom",false],["window",null,928.5,2698.6,27.0,"music room / adu bedroom",false],["window",null,928.5,2783.3,27.0,"music room / adu bedroom",false],["window",null,928.5,2868.1,27.0,"music room / adu bedroom",false],["window",null,984.1,2912.7,27.0,"music room / adu bedroom",false],["window",null,1068.8,2912.7,27.0,"music room / adu bedroom",false],["window",null,1153.6,2912.7,27.0,"music room / adu bedroom",false],["window",null,2177.6,2912.7,27.0,"hangout / adu bedroom",false],["window",null,2262.4,2912.7,27.0,"hangout / adu bedroom",false],["window",null,2364.9,2912.7,27.0,"hangout / adu bedroom",false],["window",null,2449.6,2912.7,27.0,"hangout / adu bedroom",false],["window",null,2890.5,1808.7,27.0,"craft room",false],["window",null,2890.5,1893.4,27.0,"craft room",false],["window",null,2890.5,1978.2,27.0,"craft room",false],["window",null,2053.7,589.0,16.0,"kitchen",false],["window",null,2252.0,589.0,16.0,"kitchen",false],["window",null,2493.0,589.0,28.0,"kitchen",false],["window",null,2580.8,589.0,28.0,"kitchen",false],["window",null,2668.7,589.0,28.0,"kitchen",false],["window",null,1539.5,1042.2,18.0,"living room",false],["window",null,1539.5,1211.8,18.0,"living room",false]]},"example_10":{"plan":"../inputs/example_10/floor_plan.png","w":1274,"h":2181,"rows":[["window",null,343.0,515.0,24.0,"ada bath",false],["window",null,504.0,515.0,24.0,"ada bath",false],["window",null,752.0,515.0,30.0,"hall",false],["window",null,153.0,2007.0,48.0,"retail",false],["window",null,260.0,1939.0,48.0,"retail",false],["window",null,479.0,2007.0,25.0,"retail",false],["window",null,546.0,1974.0,30.0,"retail",false],["window",null,575.0,1906.0,22.0,"retail",false],["window",null,721.0,1906.0,22.0,"retail",false],["window",null,756.0,1974.0,30.0,"retail",false],["window",null,820.0,2007.0,25.0,"retail",false]]}},"runs":{"2|example_01|1":{"status":"ok","time":24.8,"cost":0.0165,"invalid":0,"rows":[["window","A",1172.67,216.6,40.0,"tv room",false],["window","E",2422.01,2110.55,36.0,"entry",false],["window",null,1528.5,587.0,34.0,"bathroom 3 shower compartment",false],["window","D",2972.68,2167.42,36.0,"office",false],["window","J",794.51,2286.71,36.0,"garage",false],["window","C",2722.67,2261.52,96.0,"office",false],["window","I",243.16,2665.64,48.0,"garage",false],["window","F",914.32,1930.27,36.0,"sport court",false],["window","L",3966.33,1489.55,60.0,"bathroom 2",false],["window","G",1595.51,1227.53,252.0,"sport court",false],["window","B",1689.42,450.28,24.0,"bathroom 3",false],["window","K",749.44,755.9,36.0,"art studio",false]]},"2|example_01|2":{"status":"ok","time":23.1,"cost":0.0152,"invalid":0,"rows":[["window","K",668.78,752.16,36.0,"art studio",false],["window","F",906.2,1924.36,36.0,"sport court",false],["window","B",3991.16,708.38,24.0,"primary bathroom",false],["window","A",1202.7,233.78,40.0,"tv room",false],["window","F",896.05,951.21,36.0,"sport court",false],["window","J",771.43,2259.77,36.0,"garage",false],["window","B",3950.26,637.8,24.0,"primary bathroom",false],["window","C",1848.19,2284.88,96.0,"mudroom",false],["window","D",2088.76,2169.16,36.0,"mudroom",false],["window","J",450.61,2275.62,36.0,"garage",false],["window","B",3989.35,963.39,24.0,"primary bathroom",false],["window","I",200.31,2648.47,48.0,"garage",false],["window","K",552.53,778.12,36.0,"art studio",false],["window","L",3993.15,1494.3,60.0,"bathroom 2",false],["window","I",1351.74,2684.05,96.0,"garage",false],["window","K",746.08,750.84,36.0,"art studio",false],["window","I",209.79,2674.3,48.0,"garage",false],["window","A",1178.76,233.07,40.0,"tv room",false],["window","G",1602.41,1235.23,252.0,"sport court",false],["window","F",881.04,1445.1,36.0,"sport court",false],["window","C",2770.29,2281.42,96.0,"office",false],["window","111D",3838.0,362.5,36.0,"primary bathroom",false],["window","F",908.22,1221.31,36.0,"sport court",false],["window","D",2974.88,2188.2,36.0,"office",false],["window","B",1686.31,466.26,24.0,"bathroom 3",false],["window","B",3991.52,580.39,24.0,"primary bathroom",false],["window","B",3836.16,1618.97,24.0,"bathroom 2",false]]},"2|example_02|1":{"status":"ok","time":20.6,"cost":0.0116,"invalid":0,"rows":[["window","W06",3564.14,632.8,36.0,"adu bedroom+ living",false],["window","W05",4349.12,2139.4,24.0,"adu bath",false],["window",null,2911.82,2631.14,72.0,"primary bedroom",false],["window",null,2083.79,2568.47,36.0,"bath",false],["window",null,1020.25,2426.5,48.0,"kitchen",false],["window",null,97.02,2363.26,38.0,"living",false],["window","W12",3787.96,2451.29,60.0,"office",false],["window",null,2409.0,1649.0,30.0,"bedroom 1",false],["window","W10",3460.38,751.79,48.0,"adu bedroom+ living",false]]},"2|example_02|2":{"status":"ok","time":17.1,"cost":0.0116,"invalid":0,"rows":[["window",null,3006.86,1048.96,72.0,"bedroom 2",false],["window","W14",368.82,1061.72,72.0,"living",false],["window",null,2050.86,2575.81,36.0,"bath",false],["window","W10",3446.73,739.32,48.0,"adu bedroom+ living",false],["window",null,2365.54,2541.29,36.0,"bath",false],["window",null,214.61,2462.45,38.0,"living",false],["window",null,87.25,2341.02,38.0,"living",false],["window",null,2214.18,1034.7,72.0,"bedroom 1",false],["window","W06",3538.79,625.86,36.0,"adu bedroom+ living",false],["window","W05",4297.5,2122.33,24.0,"adu bath",false],["door",null,4230.0,1530.0,null,"adu closet",false]]},"2|example_03|1":{"status":"ok","time":21.5,"cost":0.0131,"invalid":0,"rows":[["window",null,624.47,528.42,24.0,"bath",false],["window",null,1075.81,1054.1,30.0,"dining",false],["window",null,1165.94,1053.03,30.0,"dining",false],["window",null,3077.91,551.16,28.0,"garage",false],["window",null,3253.08,537.73,28.0,"garage",false],["window",null,832.18,1230.84,36.0,"bedroom",false],["window",null,760.0,661.5,34.0,"bath",false],["window",null,442.18,939.45,28.0,"bedroom",false],["window",null,1509.53,513.04,28.0,"living room",false],["window",null,471.11,1119.78,28.0,"bedroom",false],["window",null,1175.42,518.98,36.0,"kitchen",false],["window",null,465.45,1035.22,28.0,"bedroom",false],["window",null,3157.1,537.15,28.0,"garage",false],["window",null,605.75,1233.94,36.0,"bedroom",false],["window",null,713.48,1232.73,36.0,"bedroom",false],["window",null,1592.52,527.06,28.0,"living room",false]]},"2|example_03|2":{"status":"ok","time":19.4,"cost":0.0129,"invalid":0,"rows":[["window",null,3057.98,542.55,28.0,"garage",false],["window",null,1485.36,523.56,28.0,"living room",false],["window",null,446.97,1118.05,28.0,"bedroom",false],["window",null,465.67,1023.86,28.0,"bedroom",false],["window",null,609.54,1229.44,36.0,"bedroom",false],["window",null,624.55,512.71,24.0,"bath",false],["window",null,1170.47,1043.2,30.0,"dining",false],["window",null,3147.58,537.37,28.0,"garage",false],["window",null,818.04,1236.95,36.0,"bedroom",false],["window",null,675.0,685.0,24.0,"bath",false],["window",null,1062.28,1048.45,30.0,"dining",false],["window",null,1205.61,530.53,36.0,"kitchen",false],["window",null,3268.35,537.62,28.0,"garage",false],["window",null,458.01,943.67,28.0,"bedroom",false],["window",null,1387.95,526.75,28.0,"living room",false],["window",null,712.02,1243.36,36.0,"bedroom",false]]},"2|example_04|1":{"status":"ok","time":23.8,"cost":0.0129,"invalid":0,"rows":[["window","N107",2323.29,2119.02,38.5,"office",false],["window","N104",2734.82,781.57,36.0,"primary bedroom",false],["window","N116",2100.5,916.42,36.0,"primary bedroom",false],["window","NS4",1992.0,941.0,40.0,"entry",false],["window","N109",1988.68,1608.69,71.25,"stairs",false],["window","N114",977.43,599.62,51.25,"kitchen",false],["window","N111",1189.0,1760.44,68.5,"living",false],["window","N102",2668.54,650.17,36.0,"primary bedroom",false],["window","N112",998.99,1649.41,61.375,"living",false],["window","N115",1111.55,443.61,68.5,"kitchen",false],["window","N101",2671.08,651.27,36.0,"primary bedroom",false],["window","N108",2288.07,2117.01,75.75,"office",false],["window","N106",2692.57,2134.42,38.5,"primary bath",false],["window","N103",2740.27,793.07,36.0,"primary bedroom",false],["window","N110",1236.09,1774.96,68.5,"living",false]]},"2|example_04|2":{"status":"ok","time":18.2,"cost":0.0126,"invalid":0,"rows":[["window","N102",2683.54,658.94,36.0,"primary bedroom",false],["window","N110",1208.74,1757.21,68.5,"living",false],["window","N106",2664.95,2111.01,38.5,"primary bath",false],["window","N113",974.18,615.76,51.25,"kitchen",false],["window","N114",998.69,594.17,51.25,"kitchen",false],["window","N104",2748.77,777.29,36.0,"primary bedroom",false],["window","N105",2674.76,2109.17,38.5,"primary bath",false],["window","N111",1177.81,1766.17,68.5,"living",false],["window","N115",1116.32,454.87,68.5,"kitchen",false],["window","N103",2743.6,774.85,36.0,"primary bedroom",false],["window","N116",2100.25,897.53,36.0,"primary bedroom",false],["window","N112",988.77,1642.66,61.375,"living",false],["window","NS1",2545.0,1735.0,22.0,"primary bath",false],["window","N108",2286.97,2119.46,75.75,"office",false],["window","N107",2315.48,2123.04,38.5,"office",false],["window","N101",2682.5,648.05,36.0,"primary bedroom",false]]},"2|example_05|1":{"status":"ok","time":25.1,"cost":0.016,"invalid":0,"rows":[["window","10",867.0,2128.0,255.0,"family room",false],["window","5",3782.35,1593.36,null,"master bath",false],["window","10",1765.64,2409.94,138.0,"dining room",false],["window","13",1245.39,2368.8,32.0,"family room",false],["window","6",3049.54,2027.97,136.0,"sitting area",false],["window","12",1333.47,2380.59,133.0,"family room",false],["window","2",2073.9,1777.1,12.0,"foyer",false],["window","1",1927.61,1901.14,69.0,"gallery",false],["window","11",1465.71,2349.92,32.0,"kitchen",false],["window","9",2216.83,2535.35,187.75,"living room",false],["window","7",2879.55,2147.99,201.0,"sitting area",false],["window","8",2643.34,2406.86,103.5,"living room",false],["window","14",1166.54,1799.5,36.0,"butler's pantry",false],["window","4",2518.12,1875.14,66.0,"gallery",false]]},"2|example_05|2":{"status":"ok","time":27.8,"cost":0.0158,"invalid":0,"rows":[["window","8",2636.77,2401.24,103.5,"living room",false],["window","9",2228.42,2512.98,187.75,"living room",false],["window","11",1420.6,2331.44,32.0,"kitchen",false],["window","2",2064.66,1788.78,12.0,"foyer",false],["window","6",3045.8,2041.65,136.0,"sitting area",false],["window","10",1765.18,2406.53,138.0,"dining room",false],["window","12",1099.0,1719.0,36.0,"garage",false],["window","4",2492.2,1898.99,66.0,"gallery",false],["window","1",1926.3,1871.29,69.0,"gallery",false],["window","12",1338.31,2394.02,133.0,"family room",false],["window","5",3808.63,1606.86,null,"master bath",false],["window","7",2885.43,2167.68,201.0,"sitting area",false],["window","14",1137.81,1761.97,36.0,"butler's pantry",false],["window","13",1225.35,2370.01,32.0,"family room",false],["window","2",2356.84,1802.76,12.0,"foyer",false]]},"2|example_06|1":{"status":"ok","time":28.6,"cost":0.0171,"invalid":0,"rows":[["window",null,860.91,2258.96,36.0,"den",false],["window",null,3243.45,2029.83,24.0,"powder room",false],["window",null,3339.85,834.13,42.0,"bedroom 1",false],["window","4",784.69,1454.7,72.0,"family room",false],["window",null,3190.0,1105.0,72.0,"cl.",false],["window","6",1736.68,1274.82,24.0,"dining room",false],["window",null,1952.48,2290.52,30.0,"kitchen",false],["window","7",1704.57,877.87,24.0,"dining room",false],["window",null,2068.07,2279.66,30.0,"kitchen",false],["window","1",2527.81,2145.47,48.0,"kitchen",false],["window","9",1977.77,847.3,72.0,"dining room",false],["window",null,3243.48,817.23,30.0,"bedroom 1",false],["window",null,2469.48,684.44,42.0,"living room",false],["window","8",1766.56,841.19,36.0,"dining room",false],["window","3",996.8,2248.86,36.0,"den",false],["window","5",833.64,1330.66,27.0,"family room",false],["window","2",2493.65,2257.16,24.0,"kitchen",false],["window",null,3888.29,1101.14,48.0,"3-car garage",false],["window",null,576.24,1678.91,36.0,"den",false],["window",null,1855.76,2280.49,30.0,"kitchen",false],["window",null,4454.2,1121.12,48.0,"3-car garage",false]]},"2|example_06|2":{"status":"ok","time":29.3,"cost":0.0167,"invalid":0,"rows":[["window","2",1190.0,1332.0,162.0,"family room",false],["window","4",793.56,1459.7,72.0,"family room",false],["window",null,2854.07,665.04,42.0,"living room",false],["window",null,683.89,1692.86,36.0,"den",false],["window",null,483.99,1745.43,34.0,"den",false],["window","1",2528.31,2150.1,48.0,"kitchen",false],["window",null,3224.85,819.46,30.0,"bedroom 1",false],["window","6",1696.21,1279.94,24.0,"dining room",false],["window",null,859.19,2248.61,36.0,"den",false],["window","8",1764.5,831.64,36.0,"dining room",false],["window","5",828.8,1320.2,27.0,"family room",false],["window","1",2697.15,1840.26,30.0,"entry",false],["window",null,2985.72,734.66,36.0,"living room",false],["window",null,1846.77,2292.71,30.0,"kitchen",false],["window","2",2466.66,2233.22,24.0,"kitchen",false],["window",null,598.67,1681.25,36.0,"den",false],["window",null,4449.07,1103.09,48.0,"3-car garage",false],["window","7",1724.06,895.74,24.0,"dining room",false],["window",null,2679.27,667.69,60.0,"living room",false],["window","3",973.82,2249.33,36.0,"den",false],["window",null,2023.06,2297.08,30.0,"kitchen",false],["window",null,3357.18,846.33,42.0,"bedroom 1",false],["window","9",1953.45,824.35,72.0,"dining room",false]]},"2|example_07|1":{"status":"ok","time":24.1,"cost":0.0145,"invalid":0,"rows":[["window","114",2367.0,2361.0,36.0,"hallway",false],["window","117",3265.18,2589.55,40.0,"garage",false],["window","104B",2066.24,1473.02,59.25,"kitchen/living",false],["window","112",1460.72,3053.53,30.0,"bath",false],["window","104C",2068.2,1676.04,59.25,"kitchen/living",false],["window","110A",432.47,2816.49,28.0,"primary bath",false],["window","113A",1659.83,3040.17,28.0,"bedroom",false],["window","100A",753.56,263.24,24.0,"family",false],["window","108A",549.16,2278.89,30.0,"primary bedroom",false],["window","102",1753.47,272.39,24.0,"pantry",false],["window","101",1569.52,261.28,20.0,"pwr.",false],["window","110C",575.31,3069.22,30.0,"primary bath",false],["window","100B",1139.62,270.39,24.0,"family",false],["window","110B",833.46,3070.32,18.0,"primary bath",false],["window","113B",2005.51,3065.4,28.0,"bedroom",false],["window","103",2380.2,590.29,36.0,"butler",false],["window","114",2266.54,2265.74,48.0,"hallway",false],["window","108B",981.05,2267.86,30.0,"primary bedroom",false],["window","105",1245.82,2150.21,73.25,"entry",false]]},"2|example_07|2":{"status":"ok","time":23.8,"cost":0.0139,"invalid":0,"rows":[["window","114",2273.07,2270.35,48.0,"hallway",false],["window","105",1236.68,2143.44,73.25,"entry",false],["window","112",1427.9,3047.4,30.0,"bath",false],["window","117",3272.75,2629.65,40.0,"garage",false],["window","104A",1336.5,337.0,37.4375,"kitchen/living",false],["window","103",2356.9,616.25,36.0,"butler",false],["window","104B",2078.3,1495.21,59.25,"kitchen/living",false],["window","100B",1132.02,275.68,24.0,"family",false],["window","113B",1999.21,3059.11,28.0,"bedroom",false],["window","117",3274.83,2595.3,40.0,"garage",false],["window","104C",2081.55,1697.75,59.25,"kitchen/living",false],["window","102",1754.87,264.23,24.0,"pantry",false],["window","108A",560.45,2256.86,30.0,"primary bedroom",false],["window","105",1961.83,2092.71,30.0,"entry",false],["window","100A",774.64,262.61,24.0,"family",false],["window","108B",978.16,2270.45,30.0,"primary bedroom",false],["window","110A",435.21,2799.48,28.0,"primary bath",false],["window","110B",863.92,3051.31,18.0,"primary bath",false],["window","103",2374.17,585.5,36.0,"butler",false]]},"2|example_08|1":{"status":"ok","time":40.1,"cost":0.0213,"invalid":0,"rows":[["window","W2",385.79,1105.08,45.0,"bridge",false],["window","W11",3770.81,1724.16,24.5,"tv room",false],["window","W27",2705.74,1839.57,60.0,"bath 3",false],["window","W10",3728.94,1852.86,36.0,"tv room",false],["window","W12",3800.89,1149.3,60.0,"tv room",false],["window","D6",2870.0,1517.0,60.0,"tv room",false],["window","W3",789.78,1405.54,61.0,"great room",false],["window","W9",2711.51,994.8,82.0,"stairway 2",false],["window","W1",302.28,1254.65,40.0,"bridge",false],["window","W5",1480.9,2332.22,83.5,"great room",false],["window","W4",695.16,2194.41,59.0,"great room",false],["window","W8",2481.14,1412.9,72.0,"stairway 2",false]]},"2|example_08|2":{"status":"ok","time":33.7,"cost":0.021,"invalid":0,"rows":[["window","W4",2333.19,2215.45,59.0,"great room",false],["window","W5",1515.01,2345.61,83.5,"great room",false],["window","W3",792.6,1408.98,61.0,"great room",false],["window","W2",495.23,1227.95,45.0,"bridge",false],["window","W2",390.96,1105.12,45.0,"bridge",false],["window","W3",2203.47,1412.04,61.0,"great room",false],["window","W5",1524.62,2353.08,83.5,"great room",false],["window","W5",1551.78,2339.46,83.5,"great room",false],["window","W1",407.0,1354.77,40.0,"bridge",false],["window","D6",2870.0,1517.0,60.0,"tv room",false],["window","W5",839.09,2328.1,83.5,"great room",false],["window","W5",2195.96,2349.97,83.5,"great room",false],["window","W11",3803.82,1732.87,24.5,"tv room",false],["window","W12",3795.84,1149.22,60.0,"tv room",false],["window","W1",516.1,1486.51,40.0,"bridge",false],["window","W27",2734.72,1822.25,60.0,"bath 3",false],["window","W9",2747.36,1010.06,82.0,"stairway 2",false],["window","W5",1620.55,2349.22,83.5,"great room",false],["window","W4",2303.88,2222.81,59.0,"great room",false],["window","W8",2475.08,1396.33,72.0,"stairway 2",false],["window","W1",307.17,1256.12,40.0,"bridge",false],["window","W1",632.53,1577.93,40.0,"bridge",false],["window","W2",612.97,1359.82,45.0,"bridge",false],["window","W4",731.58,2208.5,59.0,"great room",false]]},"2|example_09|1":{"status":"ok","time":31.8,"cost":0.0168,"invalid":0,"rows":[["window",null,1157.18,2897.41,27.0,"music room / adu bedroom",false],["window",null,2873.27,1888.61,27.0,"craft room",false],["window",null,2874.85,1977.02,27.0,"craft room",false],["window",null,2583.72,599.56,28.0,"kitchen",false],["window",null,1245.94,309.72,35.0,"office",false],["window",null,1147.39,2167.39,27.0,"music room / adu bedroom",false],["window",null,1540.9,1210.53,18.0,"living room",false],["window",null,1015.63,442.57,27.0,"office",false],["window",null,2455.89,2929.48,27.0,"hangout / adu bedroom",false],["window",null,2054.92,592.92,16.0,"kitchen",false],["window",null,924.57,2873.53,27.0,"music room / adu bedroom",false],["window",null,1357.5,1770.15,27.0,"guest bedroom",false],["window",null,2484.22,596.85,28.0,"kitchen",false],["window",null,980.97,891.88,27.0,"office",false],["window",null,1362.29,1475.4,27.0,"mudroom",false],["window",null,2193.37,2904.48,27.0,"hangout / adu bedroom",false],["window",null,1008.59,520.0,27.0,"office",false],["window",null,1578.75,305.42,35.0,"laundry",false],["window",null,2255.29,605.0,16.0,"kitchen",false],["window",null,1540.67,1036.35,18.0,"living room",false],["window",null,1088.87,2913.86,27.0,"music room / adu bedroom",false],["window",null,1379.26,1411.75,27.0,"mudroom",false],["window",null,2667.78,587.49,28.0,"kitchen",false],["window",null,976.58,2902.35,27.0,"music room / adu bedroom",false],["window",null,1234.33,2171.37,27.0,"music room / adu bedroom",false],["window",null,948.53,2306.98,27.0,"music room / adu bedroom",false],["window",null,2357.13,2925.08,27.0,"hangout / adu bedroom",false],["window",null,2879.33,1806.42,27.0,"craft room",false],["window",null,1760.0,2213.5,30.0,"bath",false],["window",null,1382.76,1699.88,27.0,"guest bedroom",false],["window",null,942.6,2375.46,27.0,"music room / adu bedroom",false]]},"2|example_09|2":{"status":"ok","time":26.6,"cost":0.0174,"invalid":0,"rows":[["window",null,2898.5,1976.34,27.0,"craft room",false],["window",null,2488.69,601.54,28.0,"kitchen",false],["window",null,2179.04,2926.88,27.0,"hangout / adu bedroom",false],["window",null,1249.7,2175.11,27.0,"music room / adu bedroom",false],["window",null,2376.04,2924.05,27.0,"hangout / adu bedroom",false],["window",null,964.66,2908.89,27.0,"music room / adu bedroom",false],["window",null,2280.09,2903.05,27.0,"hangout / adu bedroom",false],["window",null,2875.92,1797.17,27.0,"craft room",false],["window",null,1010.14,793.99,27.0,"office",false],["window",null,920.4,2322.97,27.0,"music room / adu bedroom",false],["window",null,1016.62,550.93,27.0,"office",false],["window",null,1829.5,1362.5,26.0,"closet",false],["window",null,1213.59,296.41,35.0,"office",false],["window",null,996.32,899.27,27.0,"office",false],["window",null,917.63,2405.3,27.0,"music room / adu bedroom",false],["window",null,2038.65,587.68,16.0,"kitchen",false],["window",null,942.95,2788.85,27.0,"music room / adu bedroom",false],["window",null,926.48,2692.19,27.0,"music room / adu bedroom",false],["window",null,1369.59,1781.06,27.0,"guest bedroom",false],["window",null,1142.79,2183.42,27.0,"music room / adu bedroom",false],["window",null,1015.86,455.71,27.0,"office",false],["window",null,1075.03,2905.05,27.0,"music room / adu bedroom",false],["window",null,1367.84,1472.38,27.0,"mudroom",false],["window",null,1134.74,2920.15,27.0,"music room / adu bedroom",false],["window",null,2240.3,598.79,16.0,"kitchen",false],["window",null,1581.06,293.6,35.0,"laundry",false],["window",null,940.6,2877.27,27.0,"music room / adu bedroom",false],["window",null,2682.77,589.17,28.0,"kitchen",false],["window",null,1349.06,1688.19,27.0,"guest bedroom",false],["window",null,2894.01,1894.78,27.0,"craft room",false]]},"2|example_10|1":{"status":"ok","time":19.3,"cost":0.0116,"invalid":0,"rows":[["window",null,474.65,1998.95,25.0,"retail",false],["window",null,649.0,1862.0,36.0,"retail",false],["window",null,817.0,2013.76,25.0,"retail",false],["window",null,542.09,1977.32,30.0,"retail",false],["window",null,572.87,1910.82,22.0,"retail",false],["window",null,146.91,2013.44,48.0,"retail",false],["window",null,507.59,514.36,24.0,"ada bath",false],["window",null,264.1,1936.14,48.0,"retail",false],["window",null,349.31,516.25,24.0,"ada bath",false]]},"2|example_10|2":{"status":"ok","time":20.6,"cost":0.0117,"invalid":0,"rows":[["window",null,263.66,1948.65,48.0,"retail",false],["window",null,346.49,516.55,24.0,"ada bath",false],["window",null,500.63,524.25,24.0,"ada bath",false],["window",null,825.43,2005.03,25.0,"retail",false],["window",null,749.77,510.49,30.0,"hall",false],["window",null,149.37,2008.89,48.0,"retail",false],["window",null,151.0,539.5,30.0,"hall",false],["window",null,718.21,1915.63,22.0,"retail",false],["window",null,579.86,1914.44,22.0,"retail",false]]},"4|example_01|1":{"status":"ok","time":156.1,"cost":0.3118,"invalid":0,"rows":[["window","B",3969.75,721.31,24.0,"primary bathroom",false],["window","A",1182.63,211.76,40.0,"tv room",false],["window","F",895.45,1447.22,36.0,"sport court",false],["window","K",744.86,773.55,36.0,"art studio",false],["window","J",775.15,2275.61,36.0,"garage",false],["window","A",1182.16,218.35,40.0,"tv room",false],["window","F",893.52,1209.16,36.0,"sport court",false],["window","C",1846.75,2279.16,96.0,"mudroom",false],["window","L",3970.11,1498.35,60.0,"bathroom 2",false],["window","D",2519.91,2179.7,36.0,"office",false],["window","I",1334.74,2665.51,96.0,"garage",false],["window","J",443.2,2274.62,36.0,"garage",false],["window","D",2073.19,2175.71,36.0,"mudroom",false],["window","I",224.67,2666.58,48.0,"garage",false],["window","F",888.92,1678.56,36.0,"sport court",false],["window","K",653.34,766.81,36.0,"art studio",false],["window","B",3978.52,589.09,24.0,"primary bathroom",false],["window","I",222.39,2666.96,48.0,"garage",false],["window","B",3976.46,977.83,24.0,"primary bathroom",false],["window","E",2420.47,2109.72,36.0,"entry",false],["window","G",1613.65,1219.82,252.0,"sport court",false],["window","D",2968.88,2186.44,36.0,"office",false],["window","F",894.51,1915.43,36.0,"sport court",false],["window","B",1671.52,451.41,24.0,"bathroom 3",false],["window","F",889.31,974.98,36.0,"sport court",false],["window","E",2161.34,2108.11,36.0,"entry",false],["window","B",3824.1,1601.74,24.0,"bathroom 2",false],["window","K",550.92,773.39,36.0,"art studio",false],["window","C",2749.66,2277.94,96.0,"office",false],["window","B",3972.16,656.62,24.0,"primary bathroom",false],["window","A",1178.33,213.3,40.0,"tv room",false]]},"4|example_01|2":{"status":"ok","time":191.2,"cost":0.3352,"invalid":0,"rows":[["window","I",1330.79,2667.14,96.0,"garage",false],["window","C",1843.84,2281.19,96.0,"mudroom",false],["window","B",1674.88,453.67,24.0,"bathroom 3",false],["window","B",3972.17,653.5,24.0,"primary bathroom",false],["window","E",2163.84,2113.03,36.0,"entry",false],["window","J",441.32,2273.46,36.0,"garage",false],["window","K",652.34,770.56,36.0,"art studio",false],["window","F",891.11,974.82,36.0,"sport court",false],["window","F",888.17,1678.04,36.0,"sport court",false],["window","C",2751.23,2275.27,96.0,"office",false],["window","A",1176.41,212.68,40.0,"tv room",false],["window","F",895.49,1211.92,36.0,"sport court",false],["window","F",889.36,1446.58,36.0,"sport court",false],["window","B",3972.72,583.34,24.0,"primary bathroom",false],["window","E",2425.83,2113.61,36.0,"entry",false],["window","G",1617.22,1221.25,252.0,"sport court",false],["window","B",3822.52,1602.54,24.0,"bathroom 2",false],["window","J",777.4,2272.02,36.0,"garage",false],["window","D",2521.41,2176.35,36.0,"office",false],["window","I",219.39,2663.81,48.0,"garage",false],["window","K",558.45,768.92,36.0,"art studio",false],["window","A",1176.49,218.04,40.0,"tv room",false],["window","A",1177.6,218.63,40.0,"tv room",false],["window","F",887.47,1915.52,36.0,"sport court",false],["window","B",3971.27,725.61,24.0,"primary bathroom",false],["window","D",2967.99,2186.36,36.0,"office",false],["window","B",3976.49,977.07,24.0,"primary bathroom",false],["window","I",224.67,2663.09,48.0,"garage",false],["window","D",2067.98,2173.09,36.0,"mudroom",false],["window","K",742.05,768.48,36.0,"art studio",false],["window","L",3976.15,1501.81,60.0,"bathroom 2",false]]},"4|example_02|1":{"status":"ok","time":116.8,"cost":0.2468,"invalid":0,"rows":[["window","W06",3548.17,622.99,36.0,"adu bedroom+ living",false],["window",null,3019.05,1056.66,72.0,"bedroom 2",false],["window",null,2056.59,2556.02,36.0,"bath",false],["window","W10",3442.81,745.66,48.0,"adu bedroom+ living",false],["window","W14",374.72,1052.39,72.0,"living",false],["window",null,2200.15,1056.33,72.0,"bedroom 1",false],["window","W12",3771.96,2444.34,60.0,"office",false],["window",null,2925.03,2615.28,72.0,"primary bedroom",false],["window",null,2384.07,2557.56,36.0,"bath",false],["window","W05",4324.29,2139.71,24.0,"adu bath",false],["window",null,995.14,2446.96,48.0,"kitchen",false],["window",null,197.97,2450.25,38.0,"living",false],["window",null,90.23,2346.56,38.0,"living",false]]},"4|example_02|2":{"status":"ok","time":112.5,"cost":0.2387,"invalid":0,"rows":[["window","W14",375.35,1049.98,72.0,"living",false],["window",null,2919.54,2618.13,72.0,"primary bedroom",false],["window",null,2384.1,2556.38,36.0,"bath",false],["window","W06",3542.96,617.84,36.0,"adu bedroom+ living",false],["window","W10",3445.03,749.18,48.0,"adu bedroom+ living",false],["window",null,93.32,2349.65,38.0,"living",false],["window",null,3014.05,1049.58,72.0,"bedroom 2",false],["window",null,2202.4,1052.42,72.0,"bedroom 1",false],["window",null,994.66,2450.28,48.0,"kitchen",false],["window",null,195.45,2447.49,38.0,"living",false],["window","W12",3769.48,2448.45,60.0,"office",false],["window","W05",4322.8,2140.83,24.0,"adu bath",false],["window",null,2055.09,2560.15,36.0,"bath",false]]},"4|example_03|1":{"status":"ok","time":155.9,"cost":0.252,"invalid":0,"rows":[["window",null,3073.42,542.21,28.0,"garage",false],["window",null,1405.21,523.21,28.0,"living room",false],["window",null,604.4,521.06,24.0,"bath",false],["window",null,451.72,944.25,28.0,"bedroom",false],["window",null,820.26,1234.54,36.0,"bedroom",false],["window",null,1584.11,523.45,28.0,"living room",false],["window",null,1071.15,1045.29,30.0,"dining",false],["window",null,593.99,1231.74,36.0,"bedroom",false],["window",null,1493.13,523.6,28.0,"living room",false],["window",null,783.28,1209.24,48.0,"bedroom",false],["window",null,455.6,1031.74,28.0,"bedroom",false],["window",null,3161.37,539.47,28.0,"garage",false],["window",null,3245.46,542.85,28.0,"garage",false],["window",null,1167.61,1046.22,30.0,"dining",false],["window",null,1198.08,523.71,36.0,"kitchen",false],["window",null,705.09,1234.2,36.0,"bedroom",false],["window",null,632.13,1212.99,48.0,"bedroom",false]]},"4|example_03|2":{"status":"ok","time":141.1,"cost":0.2481,"invalid":0,"rows":[["window",null,452.59,946.79,28.0,"bedroom",false],["window",null,1402.71,524.59,28.0,"living room",false],["window",null,455.55,1119.73,28.0,"bedroom",false],["window",null,709.39,1233.0,36.0,"bedroom",false],["window",null,604.76,521.35,24.0,"bath",false],["window",null,3072.5,539.73,28.0,"garage",false],["window",null,1197.19,520.8,36.0,"kitchen",false],["window",null,633.71,1210.45,48.0,"bedroom",false],["window",null,1493.98,520.95,28.0,"living room",false],["window",null,818.5,1234.65,36.0,"bedroom",false],["window",null,1067.78,1046.9,30.0,"dining",false],["window",null,3242.63,541.48,28.0,"garage",false],["window",null,449.84,1031.93,28.0,"bedroom",false],["window",null,1168.3,1046.67,30.0,"dining",false],["window",null,3159.85,542.98,28.0,"garage",false],["window",null,776.11,1209.76,48.0,"bedroom",false],["window",null,595.11,1231.74,36.0,"bedroom",false],["window",null,1580.83,524.58,28.0,"living room",false]]},"4|example_04|1":{"status":"ok","time":121.1,"cost":0.2544,"invalid":0,"rows":[["window","N110",1224.32,1760.64,68.5,"living",false],["window","N106",2678.89,2123.48,38.5,"primary bath",false],["window","N116",2119.46,912.6,36.0,"primary bedroom",false],["window","N112",981.15,1647.84,61.375,"living",false],["window","N111",1192.85,1763.73,68.5,"living",false],["window","N108",2291.5,2121.56,75.75,"office",false],["window","N107",2324.9,2122.62,38.5,"office",false],["window","N101",2683.05,660.74,36.0,"primary bedroom",false],["window","N114",982.9,601.77,51.25,"kitchen",false],["window","N113",984.7,631.77,51.25,"kitchen",false],["window","N103",2753.11,783.08,36.0,"primary bedroom",false],["window","N109",1992.19,1620.4,71.25,"stairs",false],["window","N105",2679.77,2119.01,38.5,"primary bath",false],["window","N115",1105.05,441.81,68.5,"kitchen",false],["window","N104",2752.75,783.83,36.0,"primary bedroom",false],["window","N102",2684.28,658.76,36.0,"primary bedroom",false]]},"4|example_04|2":{"status":"ok","time":119.3,"cost":0.2434,"invalid":0,"rows":[["window","N112",984.56,1644.83,61.375,"living",false],["window","N107",2322.2,2123.24,38.5,"office",false],["window","N109",1995.42,1623.88,71.25,"stairs",false],["window","N111",1194.98,1763.05,68.5,"living",false],["window","N115",1104.93,444.79,68.5,"kitchen",false],["window","N102",2686.71,661.02,36.0,"primary bedroom",false],["window","N106",2674.82,2119.33,38.5,"primary bath",false],["window","N113",982.36,632.73,51.25,"kitchen",false],["window","N110",1219.26,1760.87,68.5,"living",false],["window","N103",2751.13,784.34,36.0,"primary bedroom",false],["window","N114",985.72,605.69,51.25,"kitchen",false],["window","N104",2751.63,787.22,36.0,"primary bedroom",false],["window","N101",2686.39,664.11,36.0,"primary bedroom",false],["window","N105",2680.43,2119.04,38.5,"primary bath",false],["window","N116",2113.55,907.27,36.0,"primary bedroom",false],["window","N108",2295.22,2118.11,75.75,"office",false]]},"4|example_05|1":{"status":"ok","time":164.8,"cost":0.3259,"invalid":0,"rows":[["window","9",2206.44,2519.67,193.5,"living room",false],["window","2",2092.63,1784.62,12.0,"foyer",false],["window","9",2213.79,2516.17,187.75,"living room",false],["window","12",1336.53,2377.79,133.0,"family room",false],["window","8",2637.43,2392.74,103.5,"living room",false],["window","8",2633.41,2387.64,103.5,"living room",false],["window","10",1770.96,2421.6,138.0,"dining room",false],["window","7",2870.18,2158.83,201.0,"sitting area",false],["window","13",1241.56,2348.88,32.0,"family room",false],["window","2",2330.75,1782.86,12.0,"foyer",false],["window","11",1442.1,2350.73,32.0,"kitchen",false],["window","3",2208.72,1853.71,220.0,"foyer",false],["window","5",3785.91,1601.98,null,"master bath",false],["window","14",1145.79,1776.05,36.0,"butler's pantry",false],["window","9",2213.09,2513.35,187.75,"living room",false],["window","6",3031.12,2041.8,136.0,"sitting area",false],["window","1",1919.11,1891.4,69.0,"gallery",false],["window","3",1915.94,1890.51,174.5,"gallery",false],["window","3",2505.25,1886.01,174.5,"gallery",false],["window","4",2503.21,1886.46,66.0,"gallery",false]]},"4|example_05|2":{"status":"ok","time":139.9,"cost":0.3096,"invalid":0,"rows":[["window","9",2209.48,2519.83,187.75,"living room",false],["window","10",1776.77,2424.1,138.0,"dining room",false],["window","8",2638.59,2388.56,103.5,"living room",false],["window","4",2505.02,1887.17,66.0,"gallery",false],["window","14",1148.49,1780.49,36.0,"butler's pantry",false],["window","12",1337.27,2383.47,133.0,"family room",false],["window","3",2502.6,1893.17,174.5,"gallery",false],["window","3",1922.7,1886.05,174.5,"gallery",false],["window","9",2207.34,2518.09,193.5,"living room",false],["window","8",2629.5,2389.94,103.5,"living room",false],["window","5",3791.49,1602.83,null,"master bath",false],["window","3",2208.48,1851.55,220.0,"foyer",false],["window","13",1235.25,2351.77,32.0,"family room",false],["window","6",3030.29,2045.41,136.0,"sitting area",false],["window","9",2207.91,2513.19,187.75,"living room",false],["window","2",2090.35,1781.09,12.0,"foyer",false],["window","2",2335.28,1783.9,12.0,"foyer",false],["window","7",2873.4,2161.95,201.0,"sitting area",false],["window","11",1447.67,2351.78,32.0,"kitchen",false]]},"4|example_06|1":{"status":"ok","time":165.5,"cost":0.3533,"invalid":0,"rows":[["window","1",2703.44,1821.57,30.0,"entry",false],["window",null,3468.12,834.12,30.0,"bedroom 1",false],["window",null,3008.92,754.4,36.0,"living room",false],["window",null,2673.12,675.45,60.0,"living room",false],["window",null,3235.83,2035.66,24.0,"powder room",false],["window",null,3249.59,833.17,30.0,"bedroom 1",false],["window",null,3477.42,2037.68,24.0,"mud room",false],["window",null,2849.49,673.88,42.0,"living room",false],["window",null,840.15,2247.18,36.0,"den",false],["window",null,3354.48,830.99,42.0,"bedroom 1",false],["window","3",973.33,2247.13,36.0,"den",false],["window",null,2319.86,750.8,35.0,"living room",false],["window",null,588.53,1695.37,36.0,"den",false],["window","8",1784.5,835.74,36.0,"dining room",false],["window","9",1960.59,832.79,72.0,"dining room",false],["window",null,3542.48,888.2,24.0,"bedroom 1",false],["window",null,3875.38,1101.69,48.0,"3-car garage",false],["window","7",1712.17,879.56,24.0,"dining room",false],["window",null,2493.93,676.34,38.0,"living room",false],["window",null,502.3,1759.77,34.0,"den",false],["window",null,2324.91,752.82,35.0,"living room",false],["window",null,4451.35,1103.02,48.0,"3-car garage",false],["window","1",2543.88,2154.21,48.0,"kitchen",false],["window","4",798.84,1454.89,72.0,"family room",false],["window","6",1717.24,1282.41,24.0,"dining room",false],["window",null,1953.25,2280.6,30.0,"kitchen",false],["window",null,1854.17,2277.39,30.0,"kitchen",false],["window",null,2140.41,2277.01,30.0,"kitchen",false],["window",null,712.09,1694.76,36.0,"den",false],["window","2",2492.41,2247.55,24.0,"kitchen",false],["window",null,3013.51,748.88,36.0,"living room",false],["window",null,2047.95,2282.11,30.0,"kitchen",false],["window","5",850.68,1332.3,27.0,"family room",false],["window",null,2851.05,674.6,43.0,"living room",false],["window",null,2488.4,673.82,42.0,"living room",false]]},"4|example_06|2":{"status":"ok","time":168.4,"cost":0.3287,"invalid":0,"rows":[["window","7",1720.74,879.98,24.0,"dining room",false],["window",null,3008.07,752.5,36.0,"living room",false],["window",null,842.47,2248.51,36.0,"den",false],["window","4",793.7,1450.63,72.0,"family room",false],["window",null,2322.34,753.05,35.0,"living room",false],["window",null,2320.13,751.02,35.0,"living room",false],["window",null,3472.51,2040.24,24.0,"mud room",false],["window",null,1957.9,2280.55,30.0,"kitchen",false],["window",null,3538.16,892.94,24.0,"bedroom 1",false],["window","3",978.62,2243.05,36.0,"den",false],["window","1",2702.39,1823.95,30.0,"entry",false],["window",null,2496.72,677.72,38.0,"living room",false],["window","8",1787.17,831.75,36.0,"dining room",false],["window",null,2856.31,675.92,43.0,"living room",false],["window","2",2494.83,2242.42,24.0,"kitchen",false],["window",null,3868.39,1106.85,48.0,"3-car garage",false],["window",null,501.56,1762.98,34.0,"den",false],["window","9",1955.93,833.96,72.0,"dining room",false],["window","1",2537.26,2159.43,48.0,"kitchen",false],["window",null,3362.54,836.44,42.0,"bedroom 1",false],["window",null,589.45,1690.49,36.0,"den",false],["window",null,3474.92,832.55,30.0,"bedroom 1",false],["window","5",853.89,1331.78,27.0,"family room",false],["window",null,703.84,1692.06,36.0,"den",false],["window",null,3015.19,751.55,36.0,"living room",false],["window",null,4449.9,1103.3,48.0,"3-car garage",false],["window","6",1715.45,1280.23,24.0,"dining room",false],["window",null,2673.37,677.65,60.0,"living room",false],["window",null,2043.87,2276.9,30.0,"kitchen",false],["window",null,3240.56,834.68,30.0,"bedroom 1",false],["window",null,3240.08,2041.69,24.0,"powder room",false],["window",null,1857.67,2277.71,30.0,"kitchen",false],["window",null,2145.4,2280.75,30.0,"kitchen",false],["window",null,2856.28,675.89,42.0,"living room",false]]},"4|example_07|1":{"status":"ok","time":136.6,"cost":0.2729,"invalid":0,"rows":[["window","114",2256.28,2274.25,48.0,"hallway",false],["window","110B",843.03,3050.32,18.0,"primary bath",false],["window","100B",1124.08,274.2,24.0,"family",false],["window","100A",769.55,271.45,24.0,"family",false],["window","110C",565.24,3049.58,30.0,"primary bath",false],["window","104C",2072.34,1689.63,59.25,"kitchen/living",false],["window","112",1449.25,3052.4,30.0,"bath",false],["window","104A",2074.48,1270.71,59.25,"kitchen/living",false],["window","103",2376.58,604.65,36.0,"butler",false],["window","101",1588.92,270.46,20.0,"pwr.",false],["window","113A",1647.81,3051.33,28.0,"bedroom",false],["window","102",1763.66,269.06,24.0,"pantry",false],["window","117",3263.81,2620.49,40.0,"garage",false],["window","117",3264.97,2588.37,40.0,"garage",false],["window","113B",1997.02,3051.37,28.0,"bedroom",false],["window","110A",446.39,2800.87,28.0,"primary bath",false],["window","108A",549.84,2276.29,30.0,"primary bedroom",false],["window","104B",2072.02,1482.7,59.25,"kitchen/living",false],["window","103",2376.93,580.41,36.0,"butler",false],["window","105",1242.93,2153.24,73.25,"entry",false],["window","108B",990.35,2274.85,30.0,"primary bedroom",false],["window","105",1962.45,2086.96,30.0,"entry",false]]},"4|example_07|2":{"status":"ok","time":153.1,"cost":0.2745,"invalid":0,"rows":[["window","113B",2002.67,3052.48,28.0,"bedroom",false],["window","102",1766.89,269.88,24.0,"pantry",false],["window","114",2255.06,2274.32,48.0,"hallway",false],["window","105",1245.92,2148.33,73.25,"entry",false],["window","110A",442.88,2799.05,28.0,"primary bath",false],["window","110B",848.05,3050.06,18.0,"primary bath",false],["window","100B",1127.38,269.1,24.0,"family",false],["window","103",2376.17,606.37,36.0,"butler",false],["window","108B",985.84,2276.31,30.0,"primary bedroom",false],["window","117",3266.36,2619.64,40.0,"garage",false],["window","117",3263.24,2591.18,40.0,"garage",false],["window","104B",2072.09,1482.13,59.25,"kitchen/living",false],["window","104A",2072.92,1275.12,59.25,"kitchen/living",false],["window","112",1444.09,3051.43,30.0,"bath",false],["window","100A",770.54,274.0,24.0,"family",false],["window","113A",1647.07,3050.08,28.0,"bedroom",false],["window","103",2376.37,577.64,36.0,"butler",false],["window","110C",564.14,3054.13,30.0,"primary bath",false],["window","108A",548.23,2270.81,30.0,"primary bedroom",false],["window","104C",2077.59,1691.24,59.25,"kitchen/living",false]]},"4|example_08|1":{"status":"ok","time":204.3,"cost":0.4013,"invalid":0,"rows":[["window","TW1",1259.97,1410.08,83.5,"great room",false],["window","W1",290.67,1237.15,40.0,"bridge",false],["window","TW1",1497.02,2335.29,83.5,"great room",false],["window","W5",847.67,2341.59,83.5,"great room",false],["window","W2",630.38,1356.87,45.0,"bridge",false],["window","W5",1494.31,2339.73,83.5,"great room",false],["window","W8",2455.27,1412.6,72.0,"stairway 2",false],["window","W12",3793.7,1165.3,60.0,"tv room",false],["window","W1",523.05,1476.8,40.0,"bridge",false],["window","W11",3792.47,1733.11,24.5,"tv room",false],["window","W5",1606.67,2338.67,83.5,"great room",false],["window","TW2",704.81,2194.2,77.0,"great room",false],["window","W1",405.88,1359.11,40.0,"bridge",false],["window","W5",2211.27,2340.93,83.5,"great room",false],["window","W4",709.67,2216.62,59.0,"great room",false],["window","W10",3730.5,1838.43,36.0,"tv room",false],["window","TW1",1604.0,2341.61,83.5,"great room",false],["window","W3",2226.99,1408.95,61.0,"great room",false],["window","W5",1574.06,2341.84,83.5,"great room",false],["window","TW1",1569.19,2335.2,83.5,"great room",false],["window","TW1",1778.55,1413.88,83.5,"great room",false],["window","TW1",2219.35,1410.83,83.5,"great room",false],["window","W3",810.63,1413.63,61.0,"great room",false],["window","W1",643.52,1590.83,40.0,"bridge",false],["window","TW1",1258.11,1410.24,83.5,"great room",false],["window","W5",1538.74,2338.84,83.5,"great room",false],["window","TW1",1778.62,1414.83,83.5,"great room",false],["window","TW1",848.77,2339.63,83.5,"great room",false],["window","W4",708.62,2189.72,59.0,"great room",false],["window","W2",395.74,1121.55,45.0,"bridge",false],["window","TW2",710.57,2191.82,77.0,"great room",false],["window","W4",2337.93,2223.03,59.0,"great room",false],["window","TW1",1534.63,2339.37,83.5,"great room",false],["window","W9",2730.02,992.27,82.0,"stairway 2",false],["window","TW2",2334.74,1993.2,77.0,"great room",false],["window","W4",2307.39,2218.6,59.0,"great room",false],["window","W2",509.61,1241.6,45.0,"bridge",false],["window","W27",2722.26,1836.77,60.0,"bath 3",false]]},"4|example_08|2":{"status":"ok","time":228.9,"cost":0.4138,"invalid":0,"rows":[["window","TW2",2306.96,2221.01,77.0,"great room",false],["window","W2",628.95,1356.22,45.0,"bridge",false],["window","W4",2332.19,2218.97,59.0,"great room",false],["window","W1",404.75,1358.91,40.0,"bridge",false],["window","W9",2734.36,991.88,82.0,"stairway 2",false],["window","TW1",1254.43,1415.32,83.5,"great room",false],["window","TW1",1781.31,1409.75,83.5,"great room",false],["window","TW1",846.05,2336.38,83.5,"great room",false],["window","TW1",1254.18,1409.91,83.5,"great room",false],["window","W1",524.86,1478.61,40.0,"bridge",false],["window","W2",516.42,1236.23,45.0,"bridge",false],["window","W4",708.65,2220.91,59.0,"great room",false],["window","W5",842.11,2341.16,83.5,"great room",false],["window","W3",809.23,1410.23,61.0,"great room",false],["window","W4",2303.11,2216.93,59.0,"great room",false],["window","W12",3793.3,1166.31,60.0,"tv room",false],["window","W5",1611.14,2339.52,83.5,"great room",false],["window","W5",1536.55,2335.37,83.5,"great room",false],["window","W5",1499.51,2341.68,83.5,"great room",false],["window","W5",2211.21,2337.4,83.5,"great room",false],["window","TW2",712.0,2190.59,77.0,"great room",false],["window","W2",398.55,1123.12,45.0,"bridge",false],["window","W5",1574.93,2340.6,83.5,"great room",false],["window","W10",3725.95,1834.57,36.0,"tv room",false],["window","W3",2222.09,1413.28,61.0,"great room",false],["window","TW1",1572.9,2340.01,83.5,"great room",false],["window","W1",287.04,1238.51,40.0,"bridge",false],["window","TW1",805.57,1410.89,83.5,"great room",false],["window","W11",3789.68,1734.13,24.5,"tv room",false],["window","TW2",712.15,2193.02,77.0,"great room",false],["window","W27",2729.26,1838.84,60.0,"bath 3",false],["window","W1",640.01,1595.21,40.0,"bridge",false],["window","W8",2455.92,1409.24,72.0,"stairway 2",false],["window","W4",708.07,2190.03,59.0,"great room",false]]},"4|example_09|1":{"status":"ok","time":163.3,"cost":0.3408,"invalid":0,"rows":[["window",null,1000.94,532.07,27.0,"office",false],["window",null,1598.38,309.85,35.0,"laundry",false],["window",null,2892.44,1808.91,27.0,"craft room",false],["window",null,928.99,2392.89,27.0,"music room / adu bedroom",false],["window",null,1368.59,1776.75,27.0,"guest bedroom",false],["window",null,1153.56,2912.61,27.0,"music room / adu bedroom",false],["window",null,995.73,882.61,27.0,"office",false],["window",null,2893.37,1975.35,27.0,"craft room",false],["window",null,2052.25,586.77,16.0,"kitchen",false],["window",null,1369.52,1689.81,27.0,"guest bedroom",false],["window",null,926.88,2785.31,27.0,"music room / adu bedroom",false],["window",null,2251.17,589.58,16.0,"kitchen",false],["window",null,998.42,452.58,27.0,"office",false],["window",null,2577.66,587.31,28.0,"kitchen",false],["window",null,1367.99,1399.48,27.0,"mudroom",false],["window",null,1228.17,2169.57,27.0,"music room / adu bedroom",false],["window",null,1365.27,1482.54,27.0,"mudroom",false],["window",null,2489.35,587.37,28.0,"kitchen",false],["window",null,1000.98,795.5,27.0,"office",false],["window",null,927.26,2697.73,27.0,"music room / adu bedroom",false],["window",null,1541.42,1209.7,18.0,"living room",false],["window",null,2175.13,2909.79,27.0,"hangout / adu bedroom",false],["window",null,1536.5,1042.09,18.0,"living room",false],["window",null,929.06,2868.34,27.0,"music room / adu bedroom",false],["window",null,985.91,2914.59,27.0,"music room / adu bedroom",false],["window",null,1143.32,2173.42,27.0,"music room / adu bedroom",false],["window",null,2262.7,2911.63,27.0,"hangout / adu bedroom",false],["window",null,2365.31,2911.14,27.0,"hangout / adu bedroom",false],["window",null,2891.76,1891.1,27.0,"craft room",false],["window",null,2448.74,2910.48,27.0,"hangout / adu bedroom",false],["window",null,930.78,2305.85,27.0,"music room / adu bedroom",false],["window",null,1235.92,311.07,35.0,"office",false],["window",null,2671.16,592.38,28.0,"kitchen",false],["window",null,1068.44,2913.47,27.0,"music room / adu bedroom",false]]},"4|example_09|2":{"status":"ok","time":151.8,"cost":0.3237,"invalid":0,"rows":[["window",null,1148.82,2173.58,27.0,"music room / adu bedroom",false],["window",null,2055.97,588.52,16.0,"kitchen",false],["window",null,2582.39,591.09,28.0,"kitchen",false],["window",null,1068.03,2912.3,27.0,"music room / adu bedroom",false],["window",null,998.59,448.8,27.0,"office",false],["window",null,1000.28,797.31,27.0,"office",false],["window",null,2249.76,591.84,16.0,"kitchen",false],["window",null,1150.14,2913.11,27.0,"music room / adu bedroom",false],["window",null,929.93,2303.65,27.0,"music room / adu bedroom",false],["window",null,2670.43,587.33,28.0,"kitchen",false],["window",null,2265.8,2913.9,27.0,"hangout / adu bedroom",false],["window",null,1538.81,1210.64,18.0,"living room",false],["window",null,1370.87,1774.43,27.0,"guest bedroom",false],["window",null,928.52,2868.8,27.0,"music room / adu bedroom",false],["window",null,2891.35,1808.4,27.0,"craft room",false],["window",null,2446.99,2913.18,27.0,"hangout / adu bedroom",false],["window",null,2888.55,1894.26,27.0,"craft room",false],["window",null,930.05,2700.01,27.0,"music room / adu bedroom",false],["window",null,995.39,881.96,27.0,"office",false],["window",null,932.2,2389.94,27.0,"music room / adu bedroom",false],["window",null,999.32,532.96,27.0,"office",false],["window",null,1228.44,2173.7,27.0,"music room / adu bedroom",false],["window",null,2365.08,2909.99,27.0,"hangout / adu bedroom",false],["window",null,986.05,2915.81,27.0,"music room / adu bedroom",false],["window",null,2891.6,1977.52,27.0,"craft room",false],["window",null,927.83,2782.63,27.0,"music room / adu bedroom",false],["window",null,1535.6,1042.57,18.0,"living room",false],["window",null,2491.79,592.34,28.0,"kitchen",false],["window",null,1371.52,1481.83,27.0,"mudroom",false],["window",null,2179.93,2910.72,27.0,"hangout / adu bedroom",false],["window",null,1372.44,1398.57,27.0,"mudroom",false],["window",null,1236.15,306.78,35.0,"office",false],["window",null,1367.53,1686.53,27.0,"guest bedroom",false]]},"4|example_10|1":{"status":"ok","time":110.3,"cost":0.2331,"invalid":0,"rows":[["window",null,751.35,517.17,30.0,"hall",false],["window",null,260.91,1939.85,48.0,"retail",false],["window",null,153.72,2005.45,48.0,"retail",false],["window",null,344.27,516.19,24.0,"ada bath",false],["window",null,478.39,2006.43,25.0,"retail",false],["window",null,755.13,1973.54,30.0,"retail",false],["window",null,819.46,2008.79,25.0,"retail",false],["window",null,505.16,516.96,24.0,"ada bath",false]]},"4|example_10|2":{"status":"ok","time":119.8,"cost":0.227,"invalid":0,"rows":[["window",null,504.32,516.2,24.0,"ada bath",false],["window",null,260.67,1938.81,48.0,"retail",false],["window",null,819.57,2006.78,25.0,"retail",false],["window",null,754.83,1974.59,30.0,"retail",false],["window",null,546.44,1972.63,30.0,"retail",false],["window",null,478.97,2005.76,25.0,"retail",false],["window",null,751.77,515.19,30.0,"hall",false],["window",null,152.75,2005.98,48.0,"retail",false],["window",null,342.12,514.76,24.0,"ada bath",false]]},"5|example_01|1":{"status":"ok","time":49.5,"cost":0.0557,"invalid":0,"rows":[["window","K",752.43,768.86,36.0,"art studio",false],["window","J",743.2,2311.27,36.0,"garage",false],["window","F",933.6,924.7,36.0,"bedroom",false],["window","I",1141.63,165.1,40.0,"tv room",false],["window","I",178.65,2682.36,48.0,"garage",false],["window","E",2495.95,2049.49,36.0,"entry",false],["window","A",1223.61,269.07,40.0,"tv room",false],["window","B",3975.26,941.01,24.0,"primary bathroom",false],["window","D",2500.09,2119.21,36.0,"office",false],["window","J",406.28,2341.88,36.0,"garage",false],["window","D",2932.34,2207.3,36.0,"office",false],["door","100A",1114.0,3055.0,96.0,"garage",false],["window","K",541.05,705.87,36.0,"art studio",false],["window","C",2789.25,2343.84,96.0,"office",false],["window","K",667.33,745.37,48.0,"art studio",false],["window","F",849.45,1935.62,36.0,"sport court",false],["window","105B",2726.5,1715.0,32.0,"pantry",false],["window","G",1673.93,1149.52,252.0,"sport court",false],["window","C",1770.63,2314.4,96.0,"mudroom",false],["window","E",2090.76,2081.45,36.0,"entry",false],["window","B",1610.67,452.92,24.0,"bathroom 3",false],["window","I",206.93,2690.42,54.0,"garage",false],["window","F",810.4,1642.54,36.0,"sport court",false],["window","B",3894.81,660.72,24.0,"primary bathroom",false],["window","B",3967.01,639.05,24.0,"primary bathroom",false],["window","I",1298.08,2679.67,96.0,"garage",false],["window","E",2090.76,2081.45,36.0,"entry",false],["window","B",3741.06,1589.49,24.0,"bathroom 2",false],["window","B",3914.92,731.52,24.0,"primary bathroom",false],["window","A",1230.0,207.1,40.0,"garage",false],["window","F",897.39,1148.54,36.0,"sport court",false],["window","L",3913.34,1530.81,54.0,"bathroom 2",false],["window","F",832.91,1476.0,36.0,"sport court",false],["window","I",206.93,2690.42,54.0,"garage",false]]},"5|example_01|2":{"status":"ok","time":56.2,"cost":0.0548,"invalid":0,"rows":[["window","J",431.84,2257.98,36.0,"living room",false],["window","B",4004.05,680.53,24.0,"bedroom",false],["window","C",2827.55,2294.92,96.0,"office",false],["window","E",2221.52,2119.08,36.0,"entry",false],["window","C",1784.96,2281.87,96.0,"mudroom",false],["window","E",2494.78,2041.78,36.0,"entry",false],["window","F",972.81,1252.4,36.0,"sport court",false],["window","A",1182.48,220.77,46.0,"tv room",false],["window","B",1160.06,223.0,40.0,"tv room",false],["window","D",2482.88,2156.84,36.0,"office",false],["window","F",903.47,973.34,36.0,"sport court",false],["window","G",1612.54,1233.74,252.0,"sport court",false],["window","B",1753.41,441.74,24.0,"kitchen",false],["window","F",848.82,1702.68,36.0,"sport court",false],["window","F",878.59,1461.84,36.0,"garage",false],["window","F",955.48,1960.42,36.0,"sport court",false],["window","K",635.65,763.24,36.0,"art studio",false],["window","110B",3436.0,384.0,185.0,"primary bedroom",false],["window","K",784.14,764.08,36.0,"art studio",false],["window","D",2933.39,2253.77,36.0,"office",false],["window","I",143.6,2666.64,48.0,"garage",false],["window","B",3968.53,969.15,36.0,"primary bathroom",false],["window","K",475.96,724.53,36.0,"art studio",false],["window","B",3953.84,568.41,24.0,"kitchen",false],["window","A",1259.85,202.66,34.0,"tv room",false],["window","I",1349.13,2657.21,96.0,"garage",false],["window","D",2096.59,2203.38,36.0,"mudroom",false],["window","J",798.78,2249.27,36.0,"garage",false],["window","B",3898.54,1587.76,30.0,"bathroom 2",false],["window","L",3996.63,1524.65,60.0,"bathroom 2",false],["window","I",190.16,2680.01,54.0,"garage",false],["window","B",1160.06,223.0,40.0,"tv room",false],["window","118A",646.0,215.5,168.0,"art studio",false],["window","B",3952.39,586.83,24.0,"primary bathroom",false],["window","A",1259.85,202.66,34.0,"tv room",false]]},"5|example_02|1":{"status":"ok","time":42.3,"cost":0.0412,"invalid":0,"rows":[["window",null,155.71,2324.96,38.0,"living",false],["door","D03",3396.5,1802.0,null,"hall",false],["window",null,2400.69,2579.48,36.0,"bath",false],["window",null,2962.07,1056.2,72.0,"kitchen",false],["window","W12",237.27,2395.1,38.0,"living",false],["window",null,2129.78,2526.88,36.0,"bath",false],["window","W06",3625.95,596.7,36.0,"adu bedroom+ living",false],["window",null,2912.39,2587.72,72.0,"primary bedroom",false],["window","W14",426.15,1111.55,72.0,"kitchen",false],["window","W12",3693.64,2389.13,60.0,"office",false],["window",null,2168.58,1092.97,72.0,"bedroom 1",false],["door",null,2530.0,2380.0,26.0,"bath",false],["window","W10",3456.85,697.25,48.0,"adu bedroom+ living",false],["window",null,1079.74,2384.47,60.0,"kitchen",false]]},"5|example_02|2":{"status":"ok","time":41.7,"cost":0.0417,"invalid":0,"rows":[["window","W06",3582.58,661.99,36.0,"living room",false],["window",null,1056.97,2506.84,48.0,"kitchen",false],["window",null,2419.63,2575.36,36.0,"bath",false],["window","W12",2116.98,2583.88,36.0,"bath",false],["window","D07",4090.0,1873.5,null,"adu bath",false],["window","D05",3307.0,2180.0,30.0,"primary closet",false],["window","W05",2930.75,1046.89,72.0,"bedroom 2",false],["window","W10",3441.04,700.65,48.0,"garage",false],["window","W12",3770.28,2429.93,60.0,"office",false],["window",null,2273.12,1115.98,66.0,"bedroom 1",false],["window",null,2970.3,2645.54,78.0,"primary bedroom",false],["window","W14",304.29,1044.28,72.0,"living",false],["window",null,273.32,2487.62,38.0,"living",false],["window",null,132.08,2410.39,38.0,"living",false],["window","W12",4241.11,2183.21,24.0,"adu bath",false]]},"5|example_03|1":{"status":"ok","time":39.6,"cost":0.0437,"invalid":0,"rows":[["window",null,3021.58,566.94,28.0,"garage",false],["window",null,2557.0,620.0,24.0,"garage",false],["window","W01",613.22,548.88,24.0,"bath",false],["window",null,406.29,1095.79,28.0,"bedroom",false],["window",null,1611.75,514.49,28.0,"living room",false],["window",null,1394.84,515.87,22.0,"living room",false],["window",null,840.92,1260.09,36.0,"bedroom",false],["window",null,840.92,1260.09,36.0,"bedroom",false],["window",null,1611.75,514.49,28.0,"living room",false],["window",null,412.02,923.22,28.0,"garage",false],["window",null,3121.0,520.47,28.0,"bedroom",false],["window",null,1394.84,515.87,22.0,"living room",false],["window",null,651.83,1197.16,36.0,"bedroom",false],["window",null,1187.96,1047.08,30.0,"dining",false],["window",null,1187.96,1047.08,30.0,"dining",false],["window",null,1031.66,1015.02,30.0,"living room",false],["window",null,647.22,1240.14,36.0,"bedroom",false],["window",null,574.02,1203.2,48.0,"bedroom",false],["window",null,1091.0,975.0,24.0,"dining",false],["window","W01",3285.41,516.9,28.0,"garage",false],["window",null,1514.39,503.88,28.0,"living room",false],["window",null,751.42,1176.55,48.0,"bedroom",false],["window",null,1225.18,537.61,36.0,"kitchen",false],["window",null,1514.39,503.88,28.0,"living room",false],["window",null,3021.58,566.94,28.0,"garage",false]]},"5|example_03|2":{"status":"ok","time":38.7,"cost":0.0419,"invalid":0,"rows":[["window",null,1610.02,533.42,28.0,"living room",false],["window",null,1206.28,518.67,36.0,"kitchen",false],["window",null,840.31,1207.75,48.0,"bedroom",false],["window","W01",1493.57,539.22,28.0,"living room",false],["window","W01",3159.76,537.86,28.0,"garage",false],["window","W01",1493.57,539.22,28.0,"living room",false],["window",null,1418.78,488.73,28.0,"living room",false],["window",null,534.8,1261.97,36.0,"bedroom",false],["window",null,595.71,543.7,24.0,"bath",false],["window","W01",3159.76,537.86,28.0,"garage",false],["window",null,491.22,1064.1,28.0,"bedroom",false],["window",null,471.51,979.43,28.0,"bedroom",false],["window",null,840.31,1207.75,48.0,"bedroom",false],["window","W01",816.26,1264.62,36.0,"bedroom",false],["window",null,471.51,979.43,28.0,"bedroom",false],["window",null,433.35,1094.91,28.0,"bedroom",false],["window","W01",816.26,1264.62,36.0,"bedroom",false],["window",null,1091.0,975.0,24.0,"dining",false],["window",null,3038.95,570.75,28.0,"garage",false],["window",null,491.22,1064.1,28.0,"bedroom",false],["window",null,433.35,1094.91,28.0,"bedroom",false],["window",null,728.87,1226.97,36.0,"bedroom",false],["window",null,834.5,785.5,18.0,"cl",false],["window",null,607.51,1189.36,48.0,"bedroom",false],["window",null,534.8,1261.97,36.0,"bedroom",false],["window",null,1610.02,533.42,28.0,"living room",false],["window",null,1092.59,1033.35,30.0,"dining",false],["window",null,1173.99,1045.52,30.0,"dining",false],["window",null,3183.38,577.29,28.0,"garage",false]]},"5|example_04|1":{"status":"ok","time":41.9,"cost":0.0426,"invalid":0,"rows":[["window","N101",2046.5,755.0,36.0,"entry",false],["window","N111",1168.75,1770.68,68.5,"living",false],["window","N114",989.87,581.02,51.25,"hall",false],["window","N102",2677.09,648.16,36.0,"primary bedroom",false],["window","N107",2292.8,2126.79,38.5,"office",false],["window","N115",1140.0,457.51,68.5,"kitchen",false],["window","N109",2354.0,1616.0,57.25,"closet / av",false],["window","N108",2312.05,2101.86,87.75,"office",false],["window","N112",944.13,1625.35,73.375,"living",false],["window","N101",2712.6,684.07,36.0,"bedroom",false],["window","N105",2671.13,2155.0,38.5,"primary bath",false],["window","N111",2701.73,808.66,36.0,"primary bedroom",false],["window","N103",2770.97,747.8,36.0,"primary bedroom",false],["window","N105",1208.81,1791.01,68.5,"living",false],["window","N109",2008.09,1641.97,71.25,"stairs",false],["window","N116",2150.46,868.62,36.0,"primary bedroom",false],["window","N115",955.28,671.85,51.25,"kitchen",false],["window","N106",2711.21,2149.43,38.5,"primary bath",false]]},"5|example_04|2":{"status":"ok","time":36.7,"cost":0.0438,"invalid":0,"rows":[["window","N110",1242.21,1722.11,68.5,"living",false],["window","N102",2680.31,666.45,36.0,"primary bedroom",false],["window","N113",974.71,656.98,45.25,"kitchen",false],["window","N102",2116.5,1820.0,121.5,"office",false],["window","N115",1031.37,594.9,51.25,"kitchen",false],["window","N109",1961.88,1581.94,71.25,"stairs",false],["window","N115",1091.84,444.65,68.5,"kitchen",false],["window","N101",2720.44,673.47,48.0,"primary bedroom",false],["window","N110",2086.65,943.91,36.0,"primary bedroom",false],["window","N112",984.01,1671.87,61.375,"garage",false],["window","N106",2697.05,2091.75,38.5,"hall",false],["window","N103",2769.45,746.87,36.0,"primary bedroom",false],["window","NS4",1992.0,941.0,40.0,"entry",false],["window","N107",2278.36,2079.9,38.5,"office",false],["window","N104",2775.53,802.44,42.0,"primary bedroom",false],["window","N105",2640.77,2123.25,38.5,"primary bath",false],["window","N112",2268.39,2096.56,75.75,"office",false],["window","N111",1219.29,1754.97,68.5,"living",false]]},"5|example_05|1":{"status":"ok","time":59.5,"cost":0.0531,"invalid":0,"rows":[["window","2",2400.65,1784.35,24.0,"foyer",false],["window","11",1468.7,2405.8,32.0,"kitchen",false],["door",null,1698.0,2267.0,56.0,"kitchen",false],["window","6",2463.13,1846.06,174.5,"gallery",false],["window","9",2164.21,2480.34,187.75,"living room",false],["window","9",2164.21,2480.34,187.75,"living room",false],["window","3",1105.82,1806.67,36.0,"butler's pantry",false],["window","12",1402.48,2399.04,133.0,"kitchen",false],["window","9",2208.69,2514.55,187.75,"living room",false],["window","2",2066.18,1805.52,12.0,"foyer",false],["window","7",2934.41,2157.41,201.0,"sitting area",false],["window","1",1985.65,1935.48,69.0,"gallery",false],["window","3",2204.94,1791.47,220.0,"foyer",false],["window","13",1264.75,2369.28,32.0,"family room",false],["window","3",1920.8,1888.82,174.5,"kitchen",false],["window","10",1786.05,2464.65,138.0,"dining room",false],["window","4",2438.99,1891.49,66.0,"gallery",false],["window","6",2980.89,2004.2,136.0,"sitting area",false],["window","8",2633.2,2333.44,103.5,"living room",false],["window","3",1920.8,1888.82,174.5,"kitchen",false],["window","9",2176.45,2561.03,187.5,"living room",false],["window","5",3785.69,1598.73,null,"garage",false],["window","9",2176.45,2561.03,187.5,"living room",false],["window",null,3729.5,1395.0,84.0,null,false],["window","8",2664.05,2422.15,103.5,"living room",false]]},"5|example_05|2":{"status":"ok","time":58.5,"cost":0.053,"invalid":0,"rows":[["window","3",2237.9,1814.94,220.0,"kitchen",false],["window","3",1867.64,1864.93,174.5,"gallery",false],["window","2",2075.67,1824.1,12.0,"foyer",false],["window","14",1139.71,1836.89,36.0,"butler's pantry",false],["window","4",2522.19,1940.98,66.0,"gallery",false],["window","9",2156.39,2479.58,187.75,"living room",false],["window","8",2694.05,2368.16,103.5,"living room",false],["window","3",2237.9,1814.94,220.0,"kitchen",false],["window","8",2695.68,2394.09,103.5,"living room",false],["window","12",1401.25,2399.43,133.0,"family room",false],["window","9",2223.26,2546.62,187.75,"living room",false],["window","9",1295.14,2328.89,32.0,"family room",false],["window","6",2985.41,2062.97,148.0,"sitting area",false],["window","5",3797.28,1611.01,null,"master bath",false],["window","1",1866.53,1845.26,69.0,"gallery",false],["window",null,3762.5,1601.5,32.0,"master bath",false],["window","3",2476.35,1865.35,174.5,"gallery",false],["window","7",2830.12,2123.32,201.0,"living room",false],["window","9",2223.26,2546.62,187.75,"living room",false],["window","10",1444.32,2351.71,32.0,"kitchen",false],["window","9",2246.93,2495.35,193.5,"living room",false],["window","2",2343.36,1781.92,12.0,"foyer",false],["window","10",1804.51,2465.45,138.0,"dining room",false],["window","9",2246.93,2495.35,193.5,"living room",false],["window","6",2211.0,2517.0,561.75,"living room",false]]},"5|example_06|1":{"status":"ok","time":52.5,"cost":0.0576,"invalid":0,"rows":[["window","3",2476.83,713.86,38.0,"living room",false],["window",null,2843.03,685.47,43.0,"living room",false],["window",null,565.12,1783.19,34.0,"den",false],["window",null,2305.3,767.54,35.0,"living room",false],["window","4",781.85,1469.98,72.0,"family room",false],["window","5",918.28,1286.88,27.0,"hall",false],["window",null,3605.75,859.46,24.0,"living room",false],["window","8",1790.94,836.77,36.0,"dining room",false],["window",null,3830.87,1072.69,54.0,"3-car garage",false],["door",null,3241.0,1745.0,32.0,"powder room",false],["window",null,2663.98,681.17,60.0,"living room",false],["window",null,3056.29,742.85,36.0,"garage",false],["window",null,3312.92,823.35,42.0,"bedroom 1",false],["window",null,600.08,1666.74,36.0,"den",false],["window","9",1926.02,795.45,72.0,"dining room",false],["window","3",924.15,2202.64,36.0,"den",false],["window",null,3459.96,2056.26,24.0,"mud room",false],["window","7",1700.66,883.99,24.0,"dining room",false],["window",null,4387.67,1061.95,48.0,"3-car garage",false],["window","1",2729.81,1788.03,30.0,"entry",false],["window",null,3844.0,1923.0,96.0,"3-car garage",false],["window",null,733.95,1703.46,42.0,"den",false],["window",null,2014.67,2305.58,30.0,"kitchen",false],["window","6",1773.61,1301.09,24.0,"dining room",false],["window",null,2301.13,722.85,29.0,"living room",false],["window",null,2469.08,719.46,42.0,"living room",false],["window","4",1998.85,2237.42,30.0,"kitchen",false],["window","4",2794.93,687.67,42.0,"living room",false],["window",null,1864.61,2314.63,30.0,"kitchen",false],["window","1",2475.59,2201.39,48.0,"kitchen",false],["window","2",2479.55,2286.04,24.0,"kitchen",false],["window",null,3037.12,770.65,36.0,"living room",false],["window",null,3272.7,2007.9,24.0,"powder room",false],["window",null,832.22,2252.72,36.0,"den",false],["window",null,3478.57,878.52,30.0,"bedroom 1",false],["window",null,3251.09,843.09,42.0,"bedroom 1",false],["window",null,2162.06,2307.23,30.0,"kitchen",false]]},"5|example_06|2":{"status":"ok","time":64.5,"cost":0.0551,"invalid":0,"rows":[["window",null,1867.57,2292.91,30.0,"kitchen",false],["window","6",1758.0,1324.51,30.0,"dining room",false],["window","1",2733.38,1812.43,24.0,"entry",false],["window","9",1938.37,820.36,72.0,"hall",false],["window",null,2890.14,693.92,43.0,"living room",false],["window","2",2463.65,2250.16,18.0,"kitchen",false],["window",null,3351.67,844.51,42.0,"bedroom 1",false],["window",null,683.4,1724.91,36.0,"den",false],["window","1",2550.39,2112.84,48.0,"living room",false],["window",null,504.9,1793.48,34.0,"den",false],["window",null,3543.04,2003.25,24.0,"mud room",false],["window",null,2114.57,2239.95,30.0,"kitchen",false],["window",null,2526.56,708.5,42.0,"living room",false],["window",null,2696.27,661.0,60.0,"living room",false],["window",null,2890.14,693.92,43.0,"living room",false],["window","2",621.76,1733.88,36.0,"den",false],["window",null,900.45,2228.95,36.0,"den",false],["window",null,3231.0,1446.0,32.0,"cl.",false],["window","4",863.05,1493.19,84.0,"family room",false],["window","i2",3374.5,1387.5,32.0,"bath 1",false],["window",null,3071.59,720.72,30.0,"living room",false],["window","9",2836.59,704.97,42.0,"living room",false],["window",null,2282.34,765.57,35.0,"living room",false],["window",null,2300.2,779.82,35.0,"living room",false],["window",null,2105.57,2283.08,30.0,"living room",false],["window",null,2282.34,765.57,35.0,"living room",false],["window","1",3071.75,781.27,36.0,"living room",false],["window","7",3863.58,1148.08,48.0,"3-car garage",false],["window",null,3306.71,2070.06,24.0,"hall",false],["window","5",910.56,1329.22,27.0,"family room",false],["window",null,3475.96,866.78,24.0,"bedroom 1",false],["window","7",1658.91,860.74,18.0,"dining room",false],["window",null,2557.58,690.51,38.0,"living room",false],["window",null,1913.16,2251.79,30.0,"garage",false],["window","3",921.23,2228.45,36.0,"den",false],["window",null,4459.98,1102.03,48.0,"3-car garage",false],["window","8",1751.3,790.61,42.0,"dining room",false],["window",null,3297.66,870.01,42.0,"bedroom 1",false],["window",null,2557.58,690.51,38.0,"living room",false],["window",null,3492.3,866.14,30.0,"bedroom 1",false]]},"5|example_07|1":{"status":"ok","time":46.2,"cost":0.0467,"invalid":0,"rows":[["window","110B",856.51,3029.05,18.0,"primary bath",false],["window","100A",1694.33,3039.27,28.0,"bedroom",false],["window","103",2399.2,653.24,36.0,"garage",false],["window","117",3255.58,2609.37,40.0,"garage",false],["window","100B",1114.98,302.68,24.0,"family",false],["window","100A",2056.3,1272.14,59.25,"kitchen/living",false],["window","104B",2025.06,1523.64,59.25,"kitchen/living",false],["window","100A",732.26,245.79,24.0,"family",false],["window","103",2370.3,620.65,36.0,"butler",false],["window","114",2210.7,2272.37,48.0,"living room",false],["window","108B",990.33,2240.28,30.0,"primary bedroom",false],["window","103",426.82,2799.96,28.0,"primary bath",false],["window","112",1493.22,3063.05,30.0,"kitchen",false],["window","110C",531.47,3075.48,30.0,"primary bath",false],["window","105",1286.86,2107.33,73.25,"entry",false],["window","117",3257.83,2636.91,46.0,"garage",false],["window","105",534.36,2304.18,30.0,"primary bedroom",false],["window","103B",2070.0,779.0,34.0,"butler",false],["window","102",1812.76,292.12,24.0,"pantry",false],["window","103",2119.34,1726.48,59.25,"kitchen/living",false],["window","113B",2024.51,3015.97,28.0,"living room",false],["window","114",2367.0,2361.0,36.0,"hallway",false],["window","112",1609.45,241.67,20.0,"pwr.",false],["window","105",2011.17,2132.61,36.0,"entry",false]]},"5|example_07|2":{"status":"ok","time":53.0,"cost":0.0462,"invalid":0,"rows":[["window","117",815.71,236.67,24.0,"family",false],["window","110B",857.89,3059.81,24.0,"primary bath",false],["window","117",3244.84,2599.86,40.0,"garage",false],["window","104C",2061.25,1683.09,59.25,"kitchen/living",false],["window","108B",1005.46,2256.03,30.0,"primary bedroom",false],["window","100B",1128.35,270.93,24.0,"family",false],["window","112",1405.93,3063.87,30.0,"bath",false],["window","103",2419.74,529.64,36.0,"butler",false],["window","101",2277.43,2311.49,48.0,"hallway",false],["window","105",1933.93,2119.94,30.0,"entry",false],["window","113A",1683.24,3084.1,28.0,"bedroom",false],["window","117",3228.66,2627.06,40.0,"garage",false],["window","104A",2046.38,1296.62,59.25,"kitchen/living",false],["window","110A",448.02,2817.3,28.0,"primary bath",false],["window","102",1778.99,293.46,24.0,"pantry",false],["window","116",2256.0,2828.5,36.0,"utility",false],["window","105",1213.91,2140.13,73.25,"garage",false],["window","101",1621.84,302.44,20.0,"pwr.",false],["window","108A",545.64,2243.4,30.0,"primary bedroom",false],["door","104C",1242.5,1480.0,276.0,"kitchen/living",false],["window","110C",542.01,3055.72,30.0,"primary bath",false]]},"5|example_08|1":{"status":"ok","time":65.9,"cost":0.0731,"invalid":0,"rows":[["window","W1",430.45,1324.33,40.0,"bridge",false],["window","TW1",2236.82,1427.71,83.5,"great room",false],["window","W1",1285.36,1390.1,83.5,"great room",false],["window","W1",538.26,1490.47,40.0,"bridge",false],["window","TW1",1204.46,1441.55,83.5,"great room",false],["window","TW1",856.61,1382.02,95.5,"great room",false],["window","TW2",2254.4,2190.53,77.0,"great room",false],["window","W5",1590.7,2311.4,95.5,"great room",false],["window","W4",2348.2,2178.92,59.0,"bedroom",false],["window","TW1",1529.12,2382.25,83.5,"great room",false],["window","W4",2301.93,2188.93,59.0,"great room",false],["window","W2",571.2,1242.5,51.0,"bridge",false],["window","W1",230.07,1236.31,40.0,"bridge",false],["window","W5",901.12,2327.31,83.5,"living room",false],["window","W10",3703.25,1861.92,36.0,"tv room",false],["window","TW1",1509.25,2299.41,89.5,"great room",false],["window","TW1",1552.29,2360.85,83.5,"great room",false],["window","W4",718.93,2232.22,59.0,"great room",false],["window","W8",2460.24,1407.36,72.0,"stairway 2",false],["window","TW1",1603.06,2296.02,83.5,"great room",false],["window","W9",2728.32,954.34,82.0,"stairway 2",false],["window","W3",2174.92,1451.39,61.0,"great room",false],["window","TW1",2168.44,2380.77,83.5,"great room",false],["window","SD1",1257.2,1412.0,168.0,"great room",false],["window","W4",649.07,2235.82,59.0,"great room",false],["window","W5",1523.54,2315.15,83.5,"garage",false],["window","TW2",2316.95,2016.82,77.0,"great room",false],["window","W5",1536.79,2330.79,83.5,"great room",false],["window","W27",2681.71,1857.42,60.0,"bath 3",false],["window","W12",3811.52,1125.76,60.0,"tv room",false],["window","W3",797.16,1448.63,61.0,"kitchen",false],["window","W1",614.31,1635.93,40.0,"bridge",false],["window","TW1",1552.29,2360.85,83.5,"great room",false],["window","TW1",2168.44,2380.77,83.5,"great room",false],["window","W2",381.51,1123.05,57.0,"bridge",false],["window","TW2",653.29,2237.04,77.0,"living room",false],["window","SD1",1778.3,1412.0,168.0,"great room",false],["window","TW2",645.83,2176.18,77.0,"great room",false],["window","TW1",1775.04,1417.94,83.5,"great room",false],["window","W11",3787.16,1714.51,24.5,"tv room",false],["window","TW1",885.88,2293.32,83.5,"great room",false],["window","TW1",2236.82,1427.71,83.5,"great room",false],["window","W2",665.93,1311.83,45.0,"bridge",false],["window","W1",1285.36,1390.1,83.5,"great room",false],["window","TW2",653.29,2237.04,77.0,"living room",false],["window","TW2",2254.4,2190.53,77.0,"great room",false],["window","W5",2191.23,2381.51,83.5,"great room",false],["window","W5",1524.34,2384.59,83.5,"great room",false]]},"5|example_08|2":{"status":"ok","time":71.0,"cost":0.0697,"invalid":0,"rows":[["window","W4",2320.98,2256.85,59.0,"great room",false],["window","W9",2728.85,998.24,88.0,"stairway 2",false],["window","TW2",765.58,2153.78,77.0,"hall",false],["window","TW2",2358.75,2174.73,89.0,"great room",false],["window","W4",2362.6,2258.44,59.0,"great room",false],["window","TW1",1295.35,1432.1,83.5,"great room",false],["window","W4",693.96,2221.34,59.0,"kitchen",false],["window","SD2",3061.1,995.0,108.0,"tv room",false],["window","W12",3811.42,1205.13,60.0,"tv room",false],["window","TW1",2258.81,1387.31,83.5,"great room",false],["window","TW1",2260.7,2305.41,83.5,"great room",false],["window","W1",256.39,1204.66,40.0,"bridge",false],["window","W5",1765.38,1408.22,83.5,"great room",false],["window","TW2",653.06,1597.18,40.0,"bridge",false],["window","TW1",1812.43,1452.14,83.5,"great room",false],["window","TW2",2392.91,2034.09,77.0,"great room",false],["window","TW1",1484.48,2383.38,83.5,"living room",false],["window","TW1",1569.94,2320.75,83.5,"great room",false],["window","W2",1571.72,2328.28,83.5,"great room",false],["window","W3",781.57,1378.65,73.0,"great room",false],["window","W27",2714.5,1875.13,60.0,"bath 3",false],["window","W2",620.62,1386.55,45.0,"bridge",false],["window","W8",2503.83,1416.53,72.0,"stairway 2",false],["window","W5",1512.76,2316.21,83.5,"living room",false],["window","TW1",1292.45,1433.5,83.5,"great room",false],["window","W10",3707.68,1875.11,42.0,"tv room",false],["window","D6",2870.0,1517.0,60.0,"tv room",false],["window","TW1",813.42,1422.34,83.5,"great room",false],["window","W11",3757.11,1767.0,18.5,"tv room",false],["window","TW1",1471.63,2353.0,95.5,"great room",false],["window","W5",2182.02,2304.48,83.5,"great room",false],["window","W5",813.07,2377.5,89.5,"great room",false],["window","W2",431.06,1081.23,45.0,"bridge",false],["window","TW1",813.06,2371.17,83.5,"great room",false],["window","TW2",735.68,2232.64,77.0,"great room",false],["window","W2",535.24,1229.29,45.0,"bridge",false],["window","W1",408.56,1360.54,40.0,"bridge",false],["window","W4",754.27,2205.03,59.0,"great room",false],["window","W5",1551.79,2291.29,83.5,"great room",false],["window","TW2",765.58,2153.78,77.0,"hall",false],["window","TW1",1484.48,2383.38,83.5,"living room",false],["window","W1",487.47,1514.48,40.0,"bridge",false],["window","W3",2202.32,1410.92,73.0,"great room",false],["window","TW1",1551.43,2313.01,83.5,"great room",false]]},"5|example_09|1":{"status":"ok","time":49.2,"cost":0.0547,"invalid":0,"rows":[["window",null,881.34,2349.55,27.0,"bedroom",false],["window",null,1281.92,274.6,35.0,"garage",false],["window",null,2796.0,2546.0,168.0,"hangout / adu bedroom",false],["window","W1",1027.15,414.72,27.0,"office",false],["window",null,1377.31,1438.39,27.0,"garage",false],["window",null,2036.28,585.47,16.0,"kitchen",false],["window",null,1327.44,1388.88,27.0,"mudroom",false],["window",null,1176.58,2135.74,27.0,"music room / adu bedroom",false],["window",null,1633.33,286.66,35.0,"laundry",false],["window",null,1017.66,2896.04,27.0,"music room / adu bedroom",false],["window",null,2909.52,1771.53,27.0,"craft room",false],["window",null,912.04,2345.19,27.0,"hall",false],["window",null,954.3,841.83,27.0,"office",false],["window",null,2648.11,622.67,28.0,"bedroom",false],["window",null,1487.85,1021.39,18.0,"living room",false],["window",null,2496.95,2933.96,39.0,"hangout / adu bedroom",false],["window",null,2247.63,2882.15,27.0,"hall",false],["window",null,1420.63,1779.2,27.0,"guest bedroom",false],["window",null,964.19,2956.89,27.0,"bedroom",false],["window",null,2797.0,1294.0,168.0,"living room",false],["window",null,911.53,2685.17,27.0,"music room / adu bedroom",false],["window","W1",2401.99,2897.72,27.0,"hangout / adu bedroom",false],["window",null,2907.14,1898.88,33.0,"craft room",false],["window",null,944.42,2776.8,27.0,"bedroom",false],["window","W1",1324.18,1647.55,27.0,"guest bedroom",false],["window",null,2491.29,560.18,28.0,"kitchen",false],["window","W1",1041.36,541.53,27.0,"office",false],["window",null,2941.62,1973.52,27.0,"bedroom",false],["window",null,2267.68,555.43,16.0,"kitchen",false],["window",null,926.18,2910.9,27.0,"music room / adu bedroom",false],["window",null,1127.42,2879.68,27.0,"music room / adu bedroom",false],["window",null,2207.69,2929.09,27.0,"hangout / adu bedroom",false],["window",null,1035.81,833.79,21.0,"office",false],["window",null,1097.74,2217.26,27.0,"music room / adu bedroom",false],["window",null,1595.4,1185.12,18.0,"living room",false]]},"5|example_09|2":{"status":"ok","time":56.3,"cost":0.0541,"invalid":0,"rows":[["window",null,1180.91,2153.72,27.0,"music room / adu bedroom",false],["window",null,952.18,2332.78,27.0,"music room / adu bedroom",false],["window",null,2312.03,2957.3,27.0,"hangout / adu bedroom",false],["window",null,1009.03,552.71,27.0,"office",false],["window",null,884.23,2380.51,27.0,"kitchen",false],["window",null,1052.4,2902.29,33.0,"music room / adu bedroom",false],["window",null,906.21,2708.29,33.0,"music room / adu bedroom",false],["window",null,2472.07,564.25,40.0,"kitchen",false],["window","W1",1417.48,1373.7,27.0,"mudroom",false],["window",null,964.51,769.97,39.0,"office",false],["window",null,1119.06,2136.26,27.0,"music room / adu bedroom",false],["window",null,947.27,918.21,27.0,"bedroom",false],["window",null,2274.38,2935.2,27.0,"hangout / adu bedroom",false],["window",null,2885.18,1957.96,27.0,"craft room",false],["window",null,1273.76,281.59,35.0,"office",false],["window","W1",1032.47,2916.35,27.0,"music room / adu bedroom",false],["window",null,1829.5,1362.5,26.0,"closet",false],["window",null,2284.36,557.09,16.0,"hall",false],["window",null,1344.97,1447.4,27.0,"mudroom",false],["window",null,949.1,2911.77,27.0,"music room / adu bedroom",false],["window",null,1098.12,2888.9,27.0,"music room / adu bedroom",false],["window",null,1398.16,1762.65,27.0,"guest bedroom",false],["window",null,1506.44,1002.5,18.0,"living room",false],["window",null,2900.99,1896.82,27.0,"craft room",false],["window",null,1051.79,438.17,27.0,"office",false],["window",null,2935.14,1834.73,27.0,"craft room",false],["window",null,939.48,2798.06,27.0,"music room / adu bedroom",false],["window",null,1621.51,337.78,29.0,"laundry",false],["window","W1",2453.33,2930.1,27.0,"hangout / adu bedroom",false],["window",null,1548.49,1199.65,18.0,"bedroom",false],["window",null,2023.35,625.55,16.0,"kitchen",false],["window",null,2797.0,807.0,84.0,"dining",false],["window","W1",2685.99,615.49,28.0,"kitchen",false],["window",null,1360.45,1649.94,27.0,"guest bedroom",false],["window",null,2634.04,568.47,28.0,"kitchen",false],["window","W1",2191.62,2917.17,27.0,"hangout / adu bedroom",false]]},"5|example_10|1":{"status":"ok","time":34.2,"cost":0.0371,"invalid":0,"rows":[["window","W1",518.48,510.25,24.0,"ada bath",false],["window",null,340.39,517.24,18.0,"ada bath",false],["window","W1",710.3,1883.83,22.0,"retail",false],["window",null,739.8,489.24,36.0,"hall",false],["window",null,803.12,2011.94,25.0,"retail",false],["window",null,273.26,1943.88,48.0,"bedroom",false],["window",null,758.2,1994.05,30.0,"retail",false],["window",null,137.26,2008.7,48.0,"retail",false],["window","W1",534.73,1946.61,30.0,"retail",false],["window",null,495.66,2010.97,37.0,"retail",false],["door",null,256.5,859.5,36.0,"ada bath",false],["window",null,831.5,1062.5,30.0,"storage",false]]},"5|example_10|2":{"status":"ok","time":37.5,"cost":0.0367,"invalid":0,"rows":[["window",null,157.0,2008.82,48.0,"retail",false],["window","W1",247.61,1959.19,48.0,"retail",false],["window",null,583.89,1930.93,22.0,"living room",false],["window",null,547.44,1966.6,30.0,"bedroom",false],["window",null,349.59,543.47,30.0,"ada bath",false],["window",null,709.71,1886.58,22.0,"retail",false],["window",null,256.5,859.5,36.0,"ada bath",false],["window",null,756.7,1956.94,24.0,"retail",false],["window",null,345.0,96.5,32.0,"storage",false],["window",null,822.98,2003.04,31.0,"retail",false],["window",null,494.0,2020.87,19.0,"retail",false],["window",null,748.66,514.56,30.0,"living room",false],["window",null,511.25,526.37,24.0,"living room",false]]},"7|example_01|1":{"status":"ok","time":71.3,"cost":0.0861,"invalid":0,"rows":[["window","B",3971.71,584.06,24.0,"primary bathroom",false],["window","C",2752.39,2286.67,96.0,"office",false],["window","C",1856.28,2269.82,96.0,"mudroom",false],["window","B",1685.62,454.06,24.0,"bathroom 3",false],["window","D",2531.13,2178.9,36.0,"office",false],["window","E",2169.48,2102.42,36.0,"entry",false],["window","F",885.25,1206.72,36.0,"sport court",false],["window","A",1172.93,216.66,120.0,"tv room",false],["window","J",764.48,2276.05,36.0,"garage",false],["window","D",2976.36,2177.55,36.0,"office",false],["window","K",734.41,772.15,36.0,"art studio",false],["window","L",3968.11,1503.04,79.0,"bathroom 2",false],["window","B",3827.8,1602.17,24.0,"bathroom 2",false],["window","I",216.92,2664.3,48.0,"garage",false],["window","K",640.25,763.23,36.0,"art studio",false],["window","A",1169.71,218.66,40.0,"tv room",false],["window","E",2412.5,2120.1,72.0,"entry",false],["window","J",428.35,2274.94,36.0,"garage",false],["window","F",881.79,964.33,36.0,"sport court",false],["window","A",1187.06,222.51,40.0,"tv room",false],["window","B",3961.82,729.37,24.0,"primary bathroom",false],["window","K",554.62,767.91,36.0,"art studio",false],["window","B",3963.39,651.82,24.0,"primary bathroom",false],["window","F",881.78,1919.93,36.0,"sport court",false],["window","F",898.32,1435.02,36.0,"sport court",false],["window","I",1332.74,2668.51,96.0,"garage",false],["window","G",1617.83,1217.02,252.0,"sport court",false],["window","I",215.26,2664.95,48.0,"garage",false],["window","D",2069.14,2179.98,36.0,"mudroom",false]]},"7|example_01|2":{"status":"ok","time":70.4,"cost":0.0881,"invalid":0,"rows":[["window","K",649.25,771.07,36.0,"art studio",false],["window","D",2079.63,2181.87,36.0,"mudroom",false],["window","I",228.71,2676.45,96.0,"garage",false],["window","A",1180.89,224.53,40.0,"tv room",false],["window","F",883.6,973.0,36.0,"sport court",false],["window","J",446.84,2279.05,36.0,"garage",false],["window","I",224.18,2662.84,96.0,"garage",false],["window","J",766.32,2264.73,36.0,"garage",false],["window","G",1607.3,1226.2,252.0,"sport court",false],["window","B",1686.66,446.49,24.0,"bathroom 3",false],["window","L",3965.82,1493.83,79.0,"bathroom 2",false],["window","A",1174.76,214.46,40.0,"tv room",false],["window","B",3967.97,984.4,24.0,"primary bathroom",false],["window","A",1191.78,217.5,120.0,"tv room",false],["window","F",888.47,1904.95,36.0,"sport court",false],["window","E",2418.4,2109.2,36.0,"entry",false],["window","B",3982.47,580.23,24.0,"primary bathroom",false],["window","B",3973.79,724.69,24.0,"primary bathroom",false],["window","D",2969.76,2184.66,36.0,"office",false],["window","E",2173.3,2115.97,72.0,"entry",false],["window","F",889.5,1678.46,36.0,"sport court",false],["window","C",2736.08,2279.32,96.0,"office",false],["window","F",880.82,1208.8,36.0,"sport court",false],["window","B",3810.22,1596.38,24.0,"bathroom 2",false],["window","C",1833.23,2285.41,96.0,"mudroom",false],["window","K",567.38,778.75,36.0,"art studio",false],["window","K",743.35,779.42,36.0,"art studio",false],["window","D",2525.45,2173.26,36.0,"office",false],["window","B",3978.19,659.11,24.0,"primary bathroom",false]]},"7|example_02|1":{"status":"ok","time":62.2,"cost":0.0651,"invalid":0,"rows":[["window",null,3024.65,1053.94,72.0,"bedroom 2",false],["window",null,83.43,2354.8,38.0,"living",false],["window",null,2062.66,2564.59,36.0,"bath",false],["window","W05",4322.63,2142.11,24.0,"adu bath",false],["window","W12",3776.8,2439.08,60.0,"office",false],["window","W10",3431.81,736.07,48.0,"adu bedroom+ living",false],["window",null,2385.51,2554.9,36.0,"bath",false],["window",null,995.25,2441.01,48.0,"kitchen",false],["window",null,2204.81,1047.2,72.0,"bedroom 1",false],["window","W06",3557.26,619.17,36.0,"adu bedroom+ living",false],["window","W14",381.69,1048.25,72.0,"living",false],["window",null,2929.93,2614.54,72.0,"primary bedroom",false]]},"7|example_02|2":{"status":"ok","time":58.0,"cost":0.0654,"invalid":0,"rows":[["window","W10",3428.99,740.19,48.0,"adu bedroom+ living",false],["window",null,2919.16,2607.3,72.0,"primary bedroom",false],["window",null,3024.25,1060.51,72.0,"bedroom 2",false],["window",null,2065.83,2556.22,36.0,"bath",false],["window","W12",3768.9,2445.56,60.0,"office",false],["window",null,2213.86,1053.45,72.0,"bedroom 1",false],["window","W14",383.48,1053.84,72.0,"living",false],["window",null,2389.34,2564.34,36.0,"bath",false],["window",null,102.69,2348.03,38.0,"living",false],["window","W05",4328.28,2142.31,24.0,"adu bath",false],["window",null,984.54,2454.92,48.0,"kitchen",false],["window","W06",3540.74,618.79,36.0,"adu bedroom+ living",false],["window",null,194.88,2453.72,38.0,"living",false]]},"7|example_03|1":{"status":"ok","time":64.9,"cost":0.0738,"invalid":0,"rows":[["window",null,1174.12,1044.23,30.0,"dining",false],["window",null,771.18,1209.56,48.0,"bedroom",false],["window",null,589.08,1236.8,36.0,"bedroom",false],["window",null,457.36,1028.08,84.0,"bedroom",false],["window",null,694.47,1236.23,36.0,"bedroom",false],["window",null,609.38,521.88,24.0,"bath",false],["window",null,820.34,1232.6,108.0,"bedroom",false],["window",null,1188.03,520.72,36.0,"kitchen",false],["window",null,1405.25,517.03,28.0,"living room",false],["window",null,442.22,1117.25,28.0,"bedroom",false],["window",null,1583.73,517.82,28.0,"living room",false],["window",null,3061.03,536.95,28.0,"garage",false],["window",null,454.88,949.18,84.0,"bedroom",false],["window",null,1498.73,519.86,28.0,"living room",false],["window",null,1074.96,1046.82,30.0,"dining",false],["window",null,630.19,1206.58,108.0,"bedroom",false]]},"7|example_03|2":{"status":"ok","time":73.7,"cost":0.0741,"invalid":0,"rows":[["window",null,1411.37,525.81,84.0,"living room",false],["window",null,787.49,1216.04,48.0,"bedroom",false],["window",null,595.04,1237.34,108.0,"bedroom",false],["window",null,3251.22,542.95,28.0,"garage",false],["window",null,455.95,1032.77,28.0,"bedroom",false],["window",null,810.98,1231.04,108.0,"bedroom",false],["window",null,711.4,1236.6,108.0,"bedroom",false],["window",null,442.91,946.77,84.0,"bedroom",false],["window",null,625.17,1205.48,48.0,"bedroom",false],["window",null,1075.5,1041.05,60.0,"dining",false],["window",null,461.29,1121.37,84.0,"bedroom",false],["window",null,3167.03,544.27,84.0,"garage",false],["window",null,1193.89,526.82,36.0,"kitchen",false],["window",null,3077.55,544.94,28.0,"garage",false],["window",null,1170.24,1039.83,60.0,"dining",false],["window",null,1575.54,519.65,84.0,"living room",false],["window",null,1503.35,518.92,28.0,"living room",false]]},"7|example_04|1":{"status":"ok","time":62.9,"cost":0.0674,"invalid":0,"rows":[["window","N102",2677.51,666.49,36.0,"primary bedroom",false],["window","N113",976.74,627.26,51.0,"kitchen",false],["window","N116",2110.86,907.95,36.0,"primary bedroom",false],["window","N114",977.07,603.3,102.0,"kitchen",false],["window","N115",1107.38,448.31,68.0,"kitchen",false],["window","N110",1218.01,1763.3,68.0,"living",false],["window","N112",986.31,1643.85,61.375,"living",false],["window","N104",2754.05,783.74,36.0,"primary bedroom",false],["window","N105",2683.1,2115.01,38.5,"primary bath",false],["window","N101",2690.43,667.22,36.0,"primary bedroom",false],["window","N103",2749.46,786.02,36.0,"primary bedroom",false],["window","N107",2328.45,2114.76,114.0,"office",false],["window","N108",2296.54,2117.41,114.25,"office",false],["window","N106",2679.99,2115.69,38.0,"primary bath",false],["window","N109",1985.8,1618.14,71.0,"stairs",false],["window","N111",1189.72,1763.33,68.0,"living",false]]},"7|example_04|2":{"status":"ok","time":60.5,"cost":0.0679,"invalid":0,"rows":[["window","N114",985.5,599.16,102.5,"kitchen",false],["window","N106",2683.65,2118.32,38.0,"primary bath",false],["window","N109",1986.49,1623.98,71.25,"stairs",false],["window","N116",2120.27,912.23,36.0,"primary bedroom",false],["window","N107",2326.32,2123.78,38.5,"office",false],["window","N104",2752.65,781.08,36.0,"primary bedroom",false],["window","N102",2681.38,655.74,36.0,"primary bedroom",false],["window","N103",2745.81,780.05,36.0,"primary bedroom",false],["window","N113",980.47,635.63,51.0,"kitchen",false],["window","N108",2293.09,2116.93,114.25,"office",false],["window","N112",977.03,1641.96,61.375,"living",false],["window","N105",2680.94,2125.84,38.0,"primary bath",false],["window","N111",1189.4,1763.42,137.0,"living",false],["window","N115",1111.43,449.11,68.0,"kitchen",false]]},"7|example_05|1":{"status":"ok","time":85.4,"cost":0.0829,"invalid":0,"rows":[["window","2",2087.49,1778.01,159.0,"foyer",false],["window","10",1784.09,2421.88,138.0,"dining room",false],["window","9",2203.36,2521.42,188.0,"living room",false],["window","5",3793.96,1599.86,null,"master bath",false],["window","14",1144.85,1783.34,36.0,"butler's pantry",false],["window","8",2632.42,2391.34,207.0,"living room",false],["window","11",1437.42,2349.51,32.0,"kitchen",false],["window","8",2628.02,2387.6,104.0,"living room",false],["window","2",2340.35,1791.05,12.0,"foyer",false],["window","7",2865.04,2151.42,201.0,"sitting area",false],["window","13",1241.81,2345.14,32.0,"family room",false],["window","3",2506.83,1891.53,174.0,"gallery",false],["window","1",1916.45,1887.99,69.0,"gallery",false],["window","9",2208.53,2520.77,194.0,"living room",false],["window","3",2209.92,1858.23,569.0,"foyer",false],["window","6",3024.77,2037.23,136.0,"sitting area",false],["window","9",2204.59,2517.5,188.0,"living room",false],["window","3",1918.51,1885.1,569.0,"gallery",false],["window","12",1338.73,2385.68,133.0,"family room",false],["window","4",2513.4,1885.01,66.0,"gallery",false]]},"7|example_05|2":{"status":"ok","time":68.2,"cost":0.0821,"invalid":0,"rows":[["window","13",1231.2,2352.58,32.0,"family room",false],["window","11",1441.45,2349.39,32.0,"kitchen",false],["window","2",2091.11,1779.87,12.0,"foyer",false],["window","10",1782.41,2417.53,138.0,"dining room",false],["window","12",1348.1,2389.28,133.0,"family room",false],["window","8",2636.06,2394.01,207.0,"living room",false],["window","3",2216.25,1842.6,220.0,"foyer",false],["window","3",1916.31,1888.31,174.0,"gallery",false],["window","9",2213.75,2519.4,194.0,"living room",false],["window","6",3035.41,2052.54,136.0,"sitting area",false],["window","2",2330.67,1792.45,12.0,"foyer",false],["window","5",3795.42,1600.06,null,"master bath",false],["window","14",1155.82,1772.03,36.0,"butler's pantry",false],["window","7",2870.65,2156.71,201.0,"sitting area",false],["window","8",2633.05,2396.04,103.5,"living room",false],["window","9",2202.96,2520.58,569.0,"living room",false],["window","4",2506.95,1890.67,66.0,"gallery",false],["window","3",2510.88,1885.17,174.5,"gallery",false],["window","1",1917.03,1888.85,159.0,"gallery",false],["window","9",2216.86,2517.73,569.0,"living room",false]]},"7|example_06|1":{"status":"ok","time":90.3,"cost":0.0903,"invalid":0,"rows":[["window",null,2853.08,676.5,43.0,"living room",false],["window",null,2323.66,747.21,35.0,"living room",false],["window",null,3367.12,835.73,42.0,"bedroom 1",false],["window",null,3547.61,891.05,24.0,"bedroom 1",false],["window","9",1961.8,837.44,108.0,"dining room",false],["window","4",793.32,1455.45,72.0,"family room",false],["window",null,713.6,1689.83,36.0,"den",false],["window",null,498.33,1758.01,34.0,"den",false],["window",null,3234.41,2043.54,24.0,"powder room",false],["window","8",1795.98,837.51,36.0,"dining room",false],["window","5",858.08,1331.94,27.0,"family room",false],["window",null,1961.39,2277.37,120.0,"kitchen",false],["window",null,4444.67,1110.98,48.0,"3-car garage",false],["window","3",985.37,2244.24,36.0,"den",false],["window",null,3235.1,833.84,30.0,"bedroom 1",false],["window",null,2330.13,749.4,35.0,"living room",false],["window","1",2694.82,1817.41,30.0,"entry",false],["window",null,1859.56,2273.87,120.0,"kitchen",false],["window",null,834.02,2243.96,36.0,"den",false],["window",null,3861.97,1101.97,48.0,"3-car garage",false],["window","7",1724.96,876.28,24.0,"dining room",false],["window",null,2663.44,670.59,60.0,"living room",false],["window",null,2143.3,2283.18,30.0,"kitchen",false],["window",null,2858.25,671.65,43.0,"living room",false],["window",null,3007.78,747.97,36.0,"living room",false],["window",null,3472.12,836.77,102.0,"bedroom 1",false],["window",null,582.75,1699.81,36.0,"den",false],["window","6",1710.8,1281.06,24.0,"dining room",false],["window",null,2040.43,2285.29,30.0,"kitchen",false],["window",null,2502.24,670.92,42.0,"living room",false],["window",null,3475.12,2042.67,24.0,"mud room",false],["window","2",2483.91,2250.53,24.0,"kitchen",false],["window",null,3019.53,746.3,36.0,"living room",false]]},"7|example_06|2":{"status":"ok","time":73.8,"cost":0.0914,"invalid":0,"rows":[["window","6",1720.25,1287.14,24.0,"dining room",false],["window","2",2499.46,2244.33,24.0,"kitchen",false],["window","7",1716.88,888.0,24.0,"dining room",false],["window",null,2492.98,681.46,42.0,"living room",false],["window",null,836.6,2249.12,36.0,"den",false],["window",null,2679.05,675.66,60.0,"living room",false],["window","5",850.06,1336.04,27.0,"family room",false],["window",null,1856.93,2285.72,120.0,"kitchen",false],["window",null,3867.09,1103.59,48.0,"3-car garage",false],["window",null,3538.87,893.95,24.0,"bedroom 1",false],["window","1",2547.51,2150.63,48.0,"kitchen",false],["window",null,3481.13,2040.1,24.0,"mud room",false],["window",null,4456.61,1104.96,48.0,"3-car garage",false],["window",null,3243.17,2038.26,24.0,"powder room",false],["window",null,2133.51,2276.19,30.0,"kitchen",false],["window",null,1952.77,2273.78,120.0,"kitchen",false],["window",null,2843.1,674.14,43.0,"living room",false],["window","4",787.59,1456.42,72.0,"family room",false],["window",null,3019.83,748.18,36.0,"living room",false],["window",null,3242.07,829.23,30.0,"bedroom 1",false],["window","3",967.51,2242.5,36.0,"den",false],["window",null,2851.08,673.38,43.0,"living room",false],["window",null,2319.46,757.58,35.0,"living room",false],["window",null,494.52,1765.14,34.0,"den",false],["window",null,3357.48,835.02,42.0,"bedroom 1",false],["window",null,591.39,1689.84,36.0,"den",false],["window",null,716.98,1695.06,36.0,"den",false],["window","1",2706.49,1817.88,30.0,"entry",false],["window",null,2326.22,752.59,35.0,"living room",false],["window",null,2483.38,675.83,42.0,"living room",false],["window","8",1798.56,834.41,108.0,"dining room",false],["window",null,2052.1,2280.57,120.0,"kitchen",false],["window","9",1967.78,836.23,108.0,"dining room",false]]},"7|example_07|1":{"status":"ok","time":60.3,"cost":0.08,"invalid":0,"rows":[["window","110C",567.6,3051.74,30.0,"primary bath",false],["window","100B",1127.54,270.66,24.0,"family",false],["window","108A",557.0,2276.29,30.0,"primary bedroom",false],["window","113B",2005.05,3053.61,28.0,"bedroom",false],["window","103",2368.7,612.37,72.0,"butler",false],["window","102",1760.01,274.52,24.0,"pantry",false],["window","108B",991.61,2273.82,30.0,"primary bedroom",false],["window","110B",846.5,3055.36,18.0,"primary bath",false],["window","117",3262.49,2621.27,80.0,"garage",false],["window","112",1451.79,3047.15,30.0,"bath",false],["window","104A",2075.25,1274.29,59.0,"kitchen/living",false],["window","110A",451.3,2799.67,28.0,"primary bath",false],["window","104C",2068.24,1684.45,59.0,"kitchen/living",false],["window","113A",1643.09,3049.73,28.0,"bedroom",false],["window","117",3266.72,2585.01,80.0,"garage",false],["window","103",2374.59,574.99,72.0,"butler",false],["window","104B",2075.98,1480.57,59.0,"kitchen/living",false],["window","101",1591.21,269.36,20.0,"pwr.",false],["window","114",2259.87,2279.21,48.0,"hallway",false]]},"7|example_07|2":{"status":"ok","time":77.2,"cost":0.0808,"invalid":0,"rows":[["window","108B",988.83,2277.15,30.0,"primary bedroom",false],["window","100A",770.46,275.13,24.0,"family",false],["window","110A",450.28,2801.73,28.0,"primary bath",false],["window","104C",2080.52,1695.23,59.0,"kitchen/living",false],["window","113A",1643.65,3047.23,28.0,"bedroom",false],["window","108A",545.95,2272.27,30.0,"primary bedroom",false],["window","101",1582.18,267.64,20.0,"pwr.",false],["window","104A",2078.12,1267.71,59.0,"kitchen/living",false],["window","102",1772.45,273.83,24.0,"pantry",false],["window","103",2381.67,575.66,36.0,"butler",false],["window","110B",843.1,3055.35,18.0,"primary bath",false],["window","113B",1996.34,3057.95,28.0,"bedroom",false],["window","117",3269.49,2596.43,40.0,"garage",false],["window","117",3260.87,2615.04,40.0,"garage",false],["window","103",2380.71,607.82,72.0,"butler",false],["window","114",2262.22,2275.25,48.0,"hallway",false],["window","105",1239.14,2151.76,73.0,"entry",false],["window","112",1444.98,3046.81,30.0,"bath",false],["window","100B",1123.42,272.85,24.0,"family",false],["window","110C",559.61,3051.94,30.0,"primary bath",false],["window","105",1962.67,2089.8,30.0,"entry",false],["window","104B",2076.28,1478.32,59.0,"kitchen/living",false]]},"7|example_08|1":{"status":"ok","time":111.8,"cost":0.1175,"invalid":0,"rows":[["window","W4",2340.41,2218.32,59.0,"great room",false],["window","TW2",2300.3,2224.24,154.0,"great room",false],["window","W5",1608.88,2335.24,334.0,"great room",false],["window","TW1",1774.85,1405.81,334.0,"great room",false],["window","TW1",812.98,1406.03,83.5,"great room",false],["window","W4",712.21,2219.75,59.0,"great room",false],["window","W5",2199.32,2333.74,83.5,"great room",false],["window","W5",1564.7,2331.76,334.0,"great room",false],["window","W5",1533.52,2342.1,334.0,"great room",false],["window","TW2",2342.87,1992.47,77.0,"great room",false],["window","W9",2731.18,990.79,82.0,"stairway 2",false],["window","TW1",1251.26,1406.63,334.0,"great room",false],["window","W4",702.23,2187.7,59.0,"great room",false],["window","TW1",854.73,2335.06,83.5,"great room",false],["window","W8",2455.33,1414.01,72.0,"stairway 2",false],["window","W3",802.95,1410.57,61.0,"great room",false],["window","W5",849.82,2338.01,84.0,"great room",false],["window","TW1",1542.15,2339.65,83.5,"great room",false],["window","W12",3784.73,1159.98,60.0,"tv room",false],["window","W1",634.81,1593.63,40.0,"bridge",false],["window","W2",404.55,1126.93,45.0,"bridge",false],["window","TW1",2230.9,1418.74,84.0,"great room",false],["window","W27",2729.09,1835.3,60.0,"bath 3",false],["window","TW2",700.76,2189.82,77.0,"great room",false],["window","W2",638.77,1362.09,45.0,"bridge",false],["window","W1",291.38,1246.42,40.0,"bridge",false],["window","W1",409.79,1361.92,40.0,"bridge",false],["window","TW1",1265.82,1416.14,334.0,"great room",false],["window","TW1",1606.89,2339.02,84.0,"great room",false],["window","TW1",1784.04,1412.16,334.0,"great room",false],["window","W1",531.86,1474.35,40.0,"bridge",false],["window","TW1",2201.03,2339.41,83.5,"great room",false],["window","W5",1504.0,2341.28,84.0,"great room",false],["window","W10",3722.9,1832.81,36.0,"tv room",false],["window","TW2",702.39,2190.97,77.0,"great room",false],["window","W11",3797.53,1733.06,24.0,"tv room",false],["window","TW1",1495.74,2339.2,334.0,"great room",false],["window","TW1",1578.09,2334.32,334.0,"great room",false]]},"7|example_08|2":{"status":"ok","time":92.5,"cost":0.1106,"invalid":0,"rows":[["window","W5",2198.96,2342.64,83.5,"great room",false],["window","W2",623.14,1362.44,45.0,"bridge",false],["window","TW1",2220.21,1418.49,84.0,"great room",false],["window","TW1",1541.62,2338.4,83.5,"great room",false],["window","W4",717.39,2220.61,59.0,"great room",false],["window","TW2",716.08,2188.42,77.0,"great room",false],["window","TW1",1610.68,2335.31,334.0,"great room",false],["window","TW2",2329.92,1989.53,77.0,"great room",false],["window","TW1",815.21,1417.55,84.0,"great room",false],["window","W4",2328.83,2222.15,59.0,"great room",false],["window","W1",414.81,1362.48,40.0,"bridge",false],["window","W1",527.55,1473.26,40.0,"bridge",false],["window","TW1",2202.23,2345.09,83.5,"great room",false],["window","TW1",1776.14,1406.72,84.0,"great room",false],["window","TW1",1493.2,2339.27,334.0,"great room",false],["window","W1",638.64,1590.64,40.0,"bridge",false],["window","W5",1612.25,2339.37,84.0,"great room",false],["window","W8",2461.08,1416.8,72.0,"stairway 2",false],["window","W5",1497.67,2343.71,84.0,"great room",false],["window","W4",711.99,2188.11,59.0,"great room",false],["window","W4",2310.71,2223.68,59.0,"great room",false],["window","W1",291.02,1239.76,40.0,"bridge",false],["window","W5",1574.2,2342.18,84.0,"great room",false],["window","W10",3722.14,1835.51,36.0,"tv room",false],["window","W11",3792.74,1735.38,24.0,"tv room",false],["window","W3",804.41,1408.9,61.0,"great room",false],["window","W9",2725.99,989.06,82.0,"stairway 2",false],["window","TW2",2298.91,2220.26,154.0,"great room",false],["window","W5",1537.46,2335.64,334.0,"great room",false],["window","TW1",1773.36,1405.79,334.0,"great room",false],["window","TW1",1566.69,2339.62,334.0,"great room",false],["window","W27",2725.65,1841.64,60.0,"bath 3",false],["window","W12",3787.06,1165.76,60.0,"tv room",false],["window","W2",510.66,1241.15,45.0,"bridge",false],["window","W2",395.75,1124.06,45.0,"bridge",false],["window","TW1",841.95,2342.94,83.5,"great room",false]]},"7|example_09|1":{"status":"ok","time":83.0,"cost":0.0963,"invalid":0,"rows":[["window",null,983.26,2907.86,27.0,"music room / adu bedroom",false],["window",null,1545.3,1207.9,36.0,"living room",false],["window",null,1142.96,2175.39,27.0,"music room / adu bedroom",false],["window",null,1231.9,305.42,35.0,"office",false],["window",null,1374.09,1780.8,27.0,"guest bedroom",false],["window",null,927.22,2301.93,54.0,"music room / adu bedroom",false],["window",null,1375.9,1694.81,27.0,"guest bedroom",false],["window",null,2662.43,588.5,84.0,"kitchen",false],["window",null,1376.2,1400.35,54.0,"mudroom",false],["window",null,931.76,2874.47,81.0,"music room / adu bedroom",false],["window",null,2487.43,594.81,84.0,"kitchen",false],["window",null,932.83,2779.29,27.0,"music room / adu bedroom",false],["window",null,997.84,528.59,27.0,"office",false],["window",null,2176.17,2905.89,54.0,"hangout / adu bedroom",false],["window",null,2267.32,2913.11,27.0,"hangout / adu bedroom",false],["window",null,2452.95,2916.83,27.0,"hangout / adu bedroom",false],["window",null,2366.68,2913.12,54.0,"hangout / adu bedroom",false],["window",null,922.35,2700.36,81.0,"music room / adu bedroom",false],["window",null,1533.51,1039.29,18.0,"living room",false],["window",null,1364.33,1490.02,54.0,"mudroom",false],["window",null,1004.67,885.05,27.0,"office",false],["window",null,2894.7,1894.68,81.0,"craft room",false],["window",null,2245.03,582.19,16.0,"kitchen",false],["window",null,2058.47,588.39,16.0,"kitchen",false],["window",null,1593.34,307.68,35.0,"laundry",false],["window",null,1001.84,795.53,27.0,"office",false],["window",null,1157.73,2907.65,27.0,"music room / adu bedroom",false],["window",null,2891.66,1805.48,81.0,"craft room",false],["window",null,2896.85,1977.11,81.0,"craft room",false],["window",null,1226.88,2171.37,27.0,"music room / adu bedroom",false],["window",null,2573.29,588.1,28.0,"kitchen",false],["window",null,1074.3,2914.16,81.0,"music room / adu bedroom",false],["window",null,995.82,454.63,54.0,"office",false]]},"7|example_09|2":{"status":"ok","time":70.8,"cost":0.0951,"invalid":0,"rows":[["window",null,1001.67,882.44,54.0,"office",false],["window",null,1364.85,1690.13,27.0,"guest bedroom",false],["window",null,1230.48,2173.92,27.0,"music room / adu bedroom",false],["window",null,1594.42,305.24,35.0,"laundry",false],["window",null,1004.84,531.54,27.0,"office",false],["window",null,2177.13,2918.01,27.0,"hangout / adu bedroom",false],["window",null,2445.85,2913.9,27.0,"hangout / adu bedroom",false],["window",null,1069.17,2910.25,27.0,"music room / adu bedroom",false],["window",null,931.38,2395.05,54.0,"music room / adu bedroom",false],["window",null,2364.69,2915.36,27.0,"hangout / adu bedroom",false],["window",null,2061.0,587.54,16.0,"kitchen",false],["window",null,1147.72,2916.49,81.0,"music room / adu bedroom",false],["window",null,929.44,2867.59,27.0,"music room / adu bedroom",false],["window",null,1543.86,1213.05,18.0,"living room",false],["window",null,1239.54,310.92,35.0,"office",false],["window",null,2582.65,587.45,28.0,"kitchen",false],["window",null,927.83,2787.42,27.0,"music room / adu bedroom",false],["window",null,2258.23,587.32,16.0,"kitchen",false],["window",null,997.9,803.83,27.0,"office",false],["window",null,2498.15,590.39,28.0,"kitchen",false],["window",null,979.32,2915.65,27.0,"music room / adu bedroom",false],["window",null,1154.5,2170.3,27.0,"music room / adu bedroom",false],["window",null,1363.47,1770.85,27.0,"guest bedroom",false],["window",null,1368.11,1483.85,54.0,"mudroom",false],["window",null,2896.96,1804.14,81.0,"craft room",false],["window",null,935.08,2705.15,81.0,"music room / adu bedroom",false],["window",null,2884.58,1891.23,81.0,"craft room",false],["window",null,934.27,2303.84,27.0,"music room / adu bedroom",false],["window",null,1377.0,1406.94,54.0,"mudroom",false],["window",null,1532.72,1039.27,18.0,"living room",false],["window",null,1001.52,454.34,54.0,"office",false],["window",null,2263.97,2911.5,27.0,"hangout / adu bedroom",false],["window",null,2891.29,1979.28,27.0,"craft room",false]]},"7|example_10|1":{"status":"ok","time":60.0,"cost":0.0622,"invalid":0,"rows":[["window",null,154.38,2009.32,48.0,"retail",false],["window",null,758.3,1975.32,30.0,"retail",false],["window",null,547.22,1976.71,30.0,"retail",false],["window",null,345.4,515.54,24.0,"ada bath",false],["window",null,575.0,1906.2,22.0,"retail",false],["window",null,752.52,519.29,30.0,"hall",false],["window",null,818.42,2006.25,25.0,"retail",false],["window",null,719.42,1906.45,22.0,"retail",false],["window",null,505.02,513.32,24.0,"ada bath",false],["window",null,259.12,1938.89,48.0,"retail",false],["window",null,476.51,2007.45,25.0,"retail",false]]},"7|example_10|2":{"status":"ok","time":64.5,"cost":0.0612,"invalid":0,"rows":[["window",null,260.73,1943.25,48.0,"retail",false],["window",null,752.66,519.27,30.0,"hall",false],["window",null,481.29,2003.89,25.0,"retail",false],["window",null,754.6,1973.07,30.0,"retail",false],["window",null,543.76,1975.77,30.0,"retail",false],["window",null,821.22,2007.55,25.0,"retail",false],["window",null,504.27,511.51,24.0,"ada bath",false],["window",null,573.8,1901.72,22.0,"retail",false],["window",null,719.06,1905.23,22.0,"retail",false],["window",null,150.82,2009.04,48.0,"retail",false],["window",null,340.72,518.54,24.0,"ada bath",false]]}}};
+const NS = "http://www.w3.org/2000/svg";
+const BIG = 1e9;
+const WIDTH_OK = new Set(["exact", "close"]);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "null").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// --- Exact port of matching.py, assignment.py, scoring.py ------------------------------------
+function normMark(v) {
+  if (v == null) return null;
+  const t = String(v).replace(/[\s\-_.]+/g, "").toUpperCase();
+  return t || null;
+}
+function normRoom(v) {
+  if (v == null) return null;
+  const t = String(v).toLowerCase().replace(/[^0-9a-z]+/g, " ").trim();
+  return t || null;
+}
+function cmpLabel(p, r) {
+  if (r === null) return p === null ? "ok" : "invented";
+  if (p === null) return "omitted";
+  return p === r ? "ok" : "wrong";
+}
+function cmpMark(p, r) { return cmpLabel(normMark(p), normMark(r)); }
+function cmpRoom(p, r) { return cmpLabel(normRoom(p), normRoom(r)); }
+function widthTol(ref, cfg) { return Math.max(cfg.widthAbsTol, cfg.widthRelTol * Math.abs(ref)); }
+
+function cmpWidth(pred, ref, cfg, asmWidths = [], predInvalid = false) {
+  if (ref == null) {
+    if (pred == null && !predInvalid) return "exact";
+    return predInvalid ? "invalid" : "invented";
+  }
+  if (pred == null) return predInvalid ? "invalid" : "omitted";
+  const diff = Math.abs(pred - ref);
+  if (diff <= 0.125) return "exact";
+  if (diff <= widthTol(ref, cfg)) return "close";
+  const cands = [];
+  for (let k = 2; k <= 8; k++) cands.push(k * ref);
+  for (const w of asmWidths) if (w != null && w > ref) cands.push(w);
+  for (const w of cands) if (Math.abs(pred - w) <= widthTol(w, cfg)) return "assembly";
+  return "wrong";
+}
+
+function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+function assemblyWidths(refs, radius) {
+  const sized = refs.filter(o => o.w != null);
+  return refs.map(r => {
+    const nm = normMark(r.mark);
+    const sameMark = nm != null ? sized.filter(o => normMark(o.mark) === nm) : [];
+    const groups = [
+      sameMark.filter(o => dist(o, r) <= 0.5),
+      sameMark,
+      sized.filter(o => dist(o, r) <= radius)
+    ];
+    const totals = [];
+    for (const g of groups) if (g.length >= 2) totals.push(g.reduce((s, o) => s + o.w, 0));
+    return totals;
+  });
+}
+
+function pairCostDetail(pred, ref, radius, cfg) {
+  const d = dist(pred, ref);
+  const mCat = cmpMark(pred.mark, ref.mark);
+  const wCat = cmpWidth(pred.w, ref.w, cfg, [], pred.wInvalid);
+  const rCat = cmpRoom(pred.room, ref.room);
+  const errs = { mark: mCat !== "ok", width: !WIDTH_OK.has(wCat), room: rCat !== "ok" };
+  const nBad = Number(errs.mark) + Number(errs.width) + Number(errs.room);
+  if (d > radius) return { d, nBad, errs, wCat, cost: null, allowed: false };
+  let cost = d / radius + cfg.attrPenalty * nBad;
+  if (cfg.attrPenalty > 0 && wCat === "close") cost += 0.01 * cfg.attrPenalty;
+  if (cfg.attrPenalty > 0 && (errs.mark || errs.width || errs.room)) cost += 1e-4 * cfg.attrPenalty;
+  return { d, nBad, errs, wCat, cost, allowed: cost < 2 * cfg.unmatchedCost };
+}
+
+function cmpTuple(a, b) {
+  for (let k = 0; k < a.length; k++) {
+    if (a[k] < b[k]) return -1;
+    if (a[k] > b[k]) return 1;
+  }
+  return 0;
+}
+function canonicalKey(row) {
+  return [row.x, row.y, row.kind, row.mark ?? "", row.w ?? 0.0, row.wInvalid ? 1 : 0, row.room ?? ""];
+}
+
+// Shortest-augmenting-path Hungarian solver with full per-row step trace
+function solveWithTrace(matrix) {
+  const n = matrix.length;
+  if (n === 0) return { assign: [], trace: [] };
+  const m = matrix[0].length;
+  const u = new Array(n + 1).fill(0);
+  const v = new Array(m + 1).fill(0);
+  const owner = new Array(m + 1).fill(0);
+  const trace = [];
+
+  for (let i = 1; i <= n; i++) {
+    owner[0] = i;
+    let j0 = 0;
+    const minv = new Array(m + 1).fill(Infinity);
+    const used = new Array(m + 1).fill(false);
+    const way = new Array(m + 1).fill(0);
+    const prevOwner = owner.slice();
+    let totalDelta = 0;
+    let hops = 0;
+
+    while (true) {
+      used[j0] = true;
+      const i0 = owner[j0];
+      let delta = Infinity, j1 = 0;
+      for (let j = 1; j <= m; j++) {
+        if (!used[j]) {
+          const cur = matrix[i0 - 1][j - 1] - u[i0] - v[j];
+          if (cur < minv[j]) { minv[j] = cur; way[j] = j0; }
+          if (minv[j] < delta) { delta = minv[j]; j1 = j; }
+        }
+      }
+      for (let j = 0; j <= m; j++) {
+        if (used[j]) { u[owner[j]] += delta; v[j] -= delta; }
+        else { minv[j] -= delta; }
+      }
+      if (delta < 1e5) totalDelta += delta;
+      j0 = j1;
+      hops++;
+      if (owner[j0] === 0) break;
+    }
+
+    const flippedCells = [];
+    while (j0) {
+      const j1 = way[j0];
+      owner[j0] = owner[j1];
+      flippedCells.push([owner[j0] - 1, j0 - 1]);
+      j0 = j1;
+    }
+    flippedCells.reverse();
+
+    const assign = new Array(n).fill(-1);
+    for (let j = 1; j <= m; j++) if (owner[j] > 0) assign[owner[j] - 1] = j - 1;
+    const evicted = prevOwner.some((o, idx) => idx > 0 && o !== 0 && o !== owner[idx]);
+    trace.push({
+      rowInserted: i - 1,
+      u: u.slice(1),
+      v: v.slice(1),
+      assign,
+      hops,
+      totalDelta,
+      evicted,
+      flippedCells
+    });
+  }
+  return { assign: trace[trace.length - 1].assign, trace };
+}
+
+function connectedComponents(n, m, edges) {
+  const parent = Array.from({ length: n + m }, (_, i) => i);
+  const find = a => {
+    while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; }
+    return a;
+  };
+  for (const [i, j] of edges) {
+    const ri = find(i), rj = find(n + j);
+    if (ri !== rj) parent[ri] = rj;
+  }
+  const groups = new Map();
+  for (const [i, j] of edges) {
+    const root = find(i);
+    if (!groups.has(root)) groups.set(root, { rows: [], cols: [] });
+    const g = groups.get(root);
+    if (!g.rows.includes(i)) g.rows.push(i);
+    if (!g.cols.includes(j)) g.cols.push(j);
+  }
+  return Array.from(groups.values());
+}
+
+function greedySorted(subDetails, rLen, cLen, unmCost) {
+  const cands = [];
+  for (let a = 0; a < rLen; a++) {
+    for (let b = 0; b < cLen; b++) {
+      const cell = subDetails[a][b];
+      if (cell.allowed) cands.push([cell.cost, a, b]);
+    }
+  }
+  cands.sort((x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2]);
+  const up = new Set(), uc = new Set(), pairs = [];
+  for (const [cost, a, b] of cands) {
+    if (!up.has(a) && !uc.has(b)) { up.add(a); uc.add(b); pairs.push([a, b]); }
+  }
+  const obj = pairs.reduce((s, [a, b]) => s + subDetails[a][b].cost, 0)
+    + unmCost * ((rLen - pairs.length) + (cLen - pairs.length));
+  return { pairs, obj };
+}
+
+function parseRow(arr, idx) {
+  return { kind: arr[0], mark: arr[1], x: arr[2], y: arr[3], w: arr[4], room: arr[5], wInvalid: arr[6], idx };
+}
+
+function solveRun(model, caseName, runId, cfg) {
+  const cObj = DATA.cases[caseName];
+  const rObj = DATA.runs[`${model}|${caseName}|${runId}`];
+  const diag = Math.hypot(cObj.w, cObj.h);
+  const radius = cfg.gateFrac * diag;
+  const near = 3.0 * radius;
+  const refs = cObj.rows.map(parseRow);
+  const allPreds = rObj ? rObj.rows.map(parseRow) : [];
+  const windows = allPreds.filter(r => r.kind === "window");
+  const others = allPreds.filter(r => r.kind !== "window");
+  const nInvalid = rObj ? rObj.invalid : 0;
+  const asm = assemblyWidths(refs, radius);
+
+  const predOrder = cfg.attrPenalty > 0
+    ? Array.from({ length: windows.length }, (_, i) => i).sort((i, j) => cmpTuple(canonicalKey(windows[i]), canonicalKey(windows[j])))
+    : Array.from({ length: windows.length }, (_, i) => i);
+  const refOrder = cfg.attrPenalty > 0
+    ? Array.from({ length: refs.length }, (_, j) => j).sort((i, j) => cmpTuple(canonicalKey(refs[i]), canonicalKey(refs[j])))
+    : Array.from({ length: refs.length }, (_, j) => j);
+
+  const details = predOrder.map(i => refOrder.map(j => pairCostDetail(windows[i], refs[j], radius, cfg)));
+  const edges = [];
+  for (let a = 0; a < predOrder.length; a++) {
+    for (let b = 0; b < refOrder.length; b++) {
+      if (details[a][b].allowed) edges.push([a, b]);
+    }
+  }
+
+  const rawComps = connectedComponents(predOrder.length, refOrder.length, edges);
+  const usedA = new Set(), usedB = new Set();
+  const clusters = [];
+  const allPairs = [];
+
+  rawComps.forEach(comp => {
+    comp.rows.forEach(a => usedA.add(a));
+    comp.cols.forEach(b => usedB.add(b));
+    const r = comp.rows.length, c = comp.cols.length, size = r + c;
+    const subDetails = comp.rows.map(a => comp.cols.map(b => details[a][b]));
+    const matrix = Array.from({ length: size }, () => new Array(size).fill(BIG));
+    for (let a = 0; a < r; a++) {
+      for (let b = 0; b < c; b++) {
+        if (subDetails[a][b].allowed) matrix[a][b] = subDetails[a][b].cost;
+      }
+      matrix[a][c + a] = cfg.unmatchedCost;
+    }
+    for (let b = 0; b < c; b++) {
+      matrix[r + b][b] = cfg.unmatchedCost;
+      for (let k = 0; k < r; k++) matrix[r + b][c + k] = 0.0;
+    }
+    const { assign, trace } = solveWithTrace(matrix);
+    const localPairs = [];
+    for (let a = 0; a < r; a++) {
+      const b = assign[a];
+      if (b >= 0 && b < c && matrix[a][b] < BIG) {
+        localPairs.push([a, b]);
+        allPairs.push([predOrder[comp.rows[a]], refOrder[comp.cols[b]]]);
+      }
+    }
+    const hObj = localPairs.reduce((s, [a, b]) => s + subDetails[a][b].cost, 0)
+      + cfg.unmatchedCost * ((r - localPairs.length) + (c - localPairs.length));
+    const greedy = greedySorted(subDetails, r, c, cfg.unmatchedCost);
+
+    const predRows = comp.rows.map(a => windows[predOrder[a]]);
+    const refRows = comp.cols.map(b => refs[refOrder[b]]);
+    const anchorCounts = {};
+    refRows.forEach(rf => { const k = `${rf.x},${rf.y}`; anchorCounts[k] = (anchorCounts[k] || 0) + 1; });
+    const hasShared = Object.values(anchorCounts).some(v => v > 1);
+    const greedyDiff = hObj < greedy.obj - 1e-7 || (
+      localPairs.length !== greedy.pairs.length
+    );
+
+    const matchedOutcomes = localPairs.map(([a, b]) => {
+      const wi = predOrder[comp.rows[a]], rj = refOrder[comp.cols[b]];
+      const p = windows[wi], rf = refs[rj];
+      const mCat = cmpMark(p.mark, rf.mark);
+      const wCat = cmpWidth(p.w, rf.w, cfg, asm[rj], p.wInvalid);
+      const rCat = cmpRoom(p.room, rf.room);
+      const strict = mCat === "ok" && WIDTH_OK.has(wCat) && rCat === "ok";
+      return { a, b, p, rf, d: dist(p, rf), mCat, wCat, rCat, strict };
+    });
+    const hasFieldErr = matchedOutcomes.some(m => !m.strict);
+    const hasUnmatched = localPairs.length < r || localPairs.length < c;
+
+    const pts = [...predRows, ...refRows];
+    const cx = pts.reduce((s, q) => s + q.x, 0) / pts.length;
+    const cy = pts.reduce((s, q) => s + q.y, 0) / pts.length;
+
+    clusters.push({
+      kind: "component",
+      predRows, refRows,
+      refGlobalIdxs: comp.cols.map(b => refOrder[b]),
+      subDetails, matrix, assign, trace,
+      localPairs, matchedOutcomes,
+      hObj, greedy, greedyDiff, hasShared, hasFieldErr, hasUnmatched,
+      cx, cy
+    });
+  });
+
+  // Add singleton unmatched predictions & references (which had 0 allowed edges < 2*unmatchedCost)
+  for (let a = 0; a < predOrder.length; a++) {
+    if (usedA.has(a)) continue;
+    const p = windows[predOrder[a]];
+    // Show nearest reference so user can see whether d > R or cost >= 2*unmatchedCost!
+    let bestJ = -1, bestD = Infinity;
+    refs.forEach((rf, j) => { const d = dist(p, rf); if (d < bestD) { bestD = d; bestJ = j; } });
+    const cutoffInsideR = bestJ >= 0 && bestD <= radius;
+    const nearRefs = cutoffInsideR ? [refs[bestJ]] : [];
+    const subDetails = [nearRefs.map(rf => pairCostDetail(p, rf, radius, cfg))];
+    const c = nearRefs.length;
+    const size = 1 + c;
+    const matrix = Array.from({ length: size }, () => new Array(size).fill(BIG));
+    matrix[0][c] = cfg.unmatchedCost;
+    if (c === 1) { matrix[1][0] = cfg.unmatchedCost; matrix[1][1] = 0.0; }
+    const { assign, trace } = solveWithTrace(matrix);
+    clusters.push({
+      kind: cutoffInsideR ? "cutoff_fp" : "isolated_fp",
+      predRows: [p], refRows: nearRefs,
+      refGlobalIdxs: bestJ >= 0 ? [bestJ] : [],
+      subDetails, matrix, assign, trace,
+      localPairs: [], matchedOutcomes: [],
+      hObj: cfg.unmatchedCost * (1 + c), greedy: { pairs: [], obj: cfg.unmatchedCost * (1 + c) },
+      greedyDiff: false, hasShared: false, hasFieldErr: false, hasUnmatched: true,
+      cutoffInsideR,
+      cx: p.x, cy: p.y
+    });
+  }
+  for (let b = 0; b < refOrder.length; b++) {
+    if (usedB.has(b)) continue;
+    const rf = refs[refOrder[b]];
+    // Skip if already shown as the nearest ref of a cutoff_fp at exact same spot? Keep it selectable!
+    const matrix = [[cfg.unmatchedCost]];
+    clusters.push({
+      kind: "isolated_fn",
+      predRows: [], refRows: [rf],
+      refGlobalIdxs: [refOrder[b]],
+      subDetails: [], matrix, assign: [0],
+      trace: [{ rowInserted: 0, u: [cfg.unmatchedCost], v: [0], assign: [0], hops: 1, totalDelta: cfg.unmatchedCost, evicted: false, flippedCells: [[0, 0]] }],
+      localPairs: [], matchedOutcomes: [],
+      hObj: cfg.unmatchedCost, greedy: { pairs: [], obj: cfg.unmatchedCost },
+      greedyDiff: false, hasShared: false, hasFieldErr: false, hasUnmatched: true,
+      cx: rf.x, cy: rf.y
+    });
+  }
+
+  // Sort clusters so the most educational ones appear first
+  const priority = cl => {
+    if (cl.greedyDiff) return 0;
+    if (cl.cutoffInsideR) return 1;
+    if (cl.predRows.length + cl.refRows.length > 2 && (cl.hasFieldErr || cl.hasUnmatched || cl.hasShared)) return 2;
+    if (cl.predRows.length + cl.refRows.length > 2) return 3;
+    if (cl.hasFieldErr) return 4;
+    if (cl.kind !== "component" || cl.hasUnmatched) return 5;
+    return 6;
+  };
+  clusters.sort((x, y) => priority(x) - priority(y) || (y.predRows.length + y.refRows.length) - (x.predRows.length + x.refRows.length));
+
+  // Full run metrics (matching scoring.py)
+  allPairs.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+  const matchedP = new Set(allPairs.map(x => x[0]));
+  const matchedR = new Set(allPairs.map(x => x[1]));
+  let strictTp = 0;
+  const runMatches = allPairs.map(([wi, rj]) => {
+    const p = windows[wi], rf = refs[rj];
+    const mCat = cmpMark(p.mark, rf.mark);
+    const wCat = cmpWidth(p.w, rf.w, cfg, asm[rj], p.wInvalid);
+    const rCat = cmpRoom(p.room, rf.room);
+    const strict = mCat === "ok" && WIDTH_OK.has(wCat) && rCat === "ok";
+    if (strict) strictTp++;
+    return { p, rf, d: dist(p, rf), mCat, wCat, rCat, strict };
+  });
+
+  const freePreds = windows.filter((_, i) => !matchedP.has(i));
+  const freeRefs = refs.filter((_, j) => !matchedR.has(j));
+  const foundRefs = refs.filter((_, j) => matchedR.has(j));
+  const mislocatedPreds = [];
+  for (const p of freePreds) {
+    const dFound = foundRefs.reduce((m, o) => Math.min(m, dist(p, o)), Infinity);
+    let dFree = Infinity, nearFree = null;
+    for (const o of freeRefs) { const d = dist(p, o); if (d < dFree) { dFree = d; nearFree = o; } }
+    if (dFound <= radius && dFound <= dFree) continue;
+    if (nearFree && dFree <= near && (dFree <= radius || (
+      p.mark != null && nearFree.mark != null ? cmpMark(p.mark, nearFree.mark) === "ok"
+      : WIDTH_OK.has(cmpWidth(p.w, nearFree.w, cfg, [], p.wInvalid))
+    ))) {
+      mislocatedPreds.push(p);
+    }
+  }
+  const pendingRefs = freeRefs.filter(rf => {
+    const dSib = foundRefs.reduce((m, o) => Math.min(m, dist(rf, o)), Infinity);
+    const dOth = others.reduce((m, o) => Math.min(m, dist(rf, o)), Infinity);
+    return !(dSib <= 0.5 || dOth <= radius);
+  });
+  // Max-cardinality inside-gate rescue
+  let insideRescues = 0;
+  if (pendingRefs.length && mislocatedPreds.length) {
+    const rL = pendingRefs.length, cL = mislocatedPreds.length, sz = rL + cL, bigUnm = Math.max(rL, cL) + 1;
+    const m2 = Array.from({ length: sz }, () => new Array(sz).fill(BIG));
+    for (let a = 0; a < rL; a++) {
+      for (let b = 0; b < cL; b++) {
+        const d = dist(mislocatedPreds[b], pendingRefs[a]);
+        if (d <= radius) m2[a][b] = d / radius;
+      }
+      m2[a][cL + a] = bigUnm;
+    }
+    for (let b = 0; b < cL; b++) {
+      m2[rL + b][b] = bigUnm;
+      for (let k = 0; k < rL; k++) m2[rL + b][cL + k] = 0;
+    }
+    const { assign: a2 } = solveWithTrace(m2);
+    for (let a = 0; a < rL; a++) if (a2[a] >= 0 && a2[a] < cL && m2[a][a2[a]] < BIG) insideRescues++;
+  }
+
+  const nPred = windows.length + nInvalid, nRef = refs.length;
+  const spatialTp = allPairs.length + insideRescues;
+  const f1 = (nPred + nRef) ? 2 * spatialTp / (nPred + nRef) : 1.0;
+  const strictF1 = (nPred + nRef) ? 2 * strictTp / (nPred + nRef) : 1.0;
+  const precision = nPred ? spatialTp / nPred : (nRef === 0 ? 1.0 : 0.0);
+  const recall = nRef ? spatialTp / nRef : 1.0;
+
+  return {
+    cObj, rObj, diag, radius, refs, windows, others, nPred, nRef, nInvalid,
+    tp: allPairs.length, strictTp, fp: freePreds.length + nInvalid, fn: freeRefs.length,
+    spatialTp, f1, strictF1, precision, recall, runMatches, freePreds, freeRefs, clusters
+  };
+}
+
+// --- UI State & Rendering --------------------------------------------------------------------
+let state = {
+  model: DATA.models[0],
+  caseName: Object.keys(DATA.cases).sort()[0],
+  runId: 1,
+  cfg: { gateFrac: 0.02, attrPenalty: 0.10, unmatchedCost: 0.50, widthAbsTol: 1.0, widthRelTol: 0.02 },
+  clusterIdx: 0,
+  step: 999,
+  showReduced: false,
+  view: null,
+  solved: null
+};
+
+function initSelectors() {
+  DATA.models.forEach(m => $("selModel").add(new Option(`System ${m}`, m)));
+  Object.keys(DATA.cases).sort().forEach(c => {
+    const co = DATA.cases[c];
+    $("selCase").add(new Option(`${c} (${co.rows.length} units)`, c));
+  });
+}
+
+function setView(v) {
+  state.view = v;
+  $("planSvg").setAttribute("viewBox", v.join(" "));
+}
+
+function zoomToCluster(cl, cObj) {
+  if (!cl) { setView([0, 0, cObj.w, cObj.h]); return; }
+  const pts = [...cl.predRows, ...cl.refRows];
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  pts.forEach(p => { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); });
+  const pad = Math.max(state.solved.radius * 2.2, Math.hypot(cObj.w, cObj.h) * 0.055);
+  const w = Math.max(x1 - x0 + 2 * pad, 260);
+  const h = Math.max(y1 - y0 + 2 * pad, 200);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  setView([cx - w / 2, cy - h / 2, w, h]);
+}
+
+function maxStepsFor(cl) {
+  // Step 0: raw pair costs; Step 1: augmented matrix; Steps 2..1+trace.length: Hungarian iterations; last: Final outcome
+  return 2 + cl.trace.length;
+}
+
+function recompute(keepView = false, targetXY = null) {
+  state.solved = solveRun(state.model, state.caseName, state.runId, state.cfg);
+  if (targetXY) {
+    let bestI = 0, bestD = Infinity;
+    state.solved.clusters.forEach((cl, idx) => {
+      const d = Math.hypot(cl.cx - targetXY[0], cl.cy - targetXY[1]);
+      if (d < bestD) { bestD = d; bestI = idx; }
+    });
+    state.clusterIdx = bestI;
+  } else if (state.clusterIdx >= state.solved.clusters.length) {
+    state.clusterIdx = 0;
+  }
+  const cl = state.solved.clusters[state.clusterIdx];
+  state.step = cl ? maxStepsFor(cl) : 0;
+  if (!keepView) zoomToCluster(cl, state.solved.cObj);
+  $("viewerLink").href = `viewer.html#model=${encodeURIComponent(state.model)}&case=${state.caseName}&run=${state.runId}`
+    + (cl ? `&x=${Math.round(cl.cx)}&y=${Math.round(cl.cy)}` : "");
+  renderAll();
+}
+
+function selectCluster(idx, autoZoom = true) {
+  state.clusterIdx = idx;
+  const cl = state.solved.clusters[idx];
+  state.step = cl ? maxStepsFor(cl) : 0;
+  if (autoZoom && cl) zoomToCluster(cl, state.solved.cObj);
+  $("viewerLink").href = `viewer.html#model=${encodeURIComponent(state.model)}&case=${state.caseName}&run=${state.runId}`
+    + (cl ? `&x=${Math.round(cl.cx)}&y=${Math.round(cl.cy)}` : "");
+  renderAll();
+}
+
+function svgEl(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (parent || $("planSvg")).appendChild(e);
+  return e;
+}
+
+function renderPlan() {
+  const S = state.solved, cObj = S.cObj, svg = $("planSvg");
+  svg.innerHTML = "";
+  if (!state.view) setView([0, 0, cObj.w, cObj.h]);
+  svgEl("image", { href: cObj.plan, x: 0, y: 0, width: cObj.w, height: cObj.h });
+
+  const viewScale = state.view ? state.view[2] : cObj.w;
+  const r = Math.max(Math.hypot(cObj.w, cObj.h) * 0.0038, viewScale * 0.011);
+  const sw = r * 0.32;
+  const selCl = S.clusters[state.clusterIdx];
+
+  // Draw background run items lightly, clicking any jumps to its cluster
+  S.clusters.forEach((cl, idx) => {
+    const isSel = idx === state.clusterIdx;
+    const g = svgEl("g", { "data-cl": idx, style: "cursor:pointer", opacity: isSel ? "1" : "0.42" });
+
+    if (isSel) {
+      // Gate circles around selected cluster's reference anchors
+      const seen = new Set();
+      cl.refRows.forEach(rf => {
+        const k = `${rf.x},${rf.y}`;
+        if (!seen.has(k)) {
+          seen.add(k);
+          svgEl("circle", {
+            cx: rf.x, cy: rf.y, r: S.radius,
+            fill: "rgba(31,111,235,0.04)", stroke: "#1f6feb",
+            "stroke-width": sw * 0.85, "stroke-dasharray": `${r * 1.1} ${r * 0.8}`
+          }, g);
+        }
+      });
+
+      // Candidate lines on Step 0-1
+      if (state.step <= 1 && cl.kind === "component") {
+        cl.predRows.forEach((p, a) => {
+          cl.refRows.forEach((rf, b) => {
+            if (cl.subDetails[a][b].allowed) {
+              svgEl("line", {
+                x1: p.x, y1: p.y, x2: rf.x, y2: rf.y,
+                stroke: "#6e7781", "stroke-width": sw * 0.8, "stroke-dasharray": `${r * 0.6} ${r * 0.6}`
+              }, g);
+            }
+          });
+        });
+      }
+
+      // Greedy diff lines on final/augmenting steps
+      if (state.step >= 2 && cl.greedyDiff) {
+        const optSet = new Set(cl.localPairs.map(([a, b]) => `${a}-${b}`));
+        cl.greedy.pairs.forEach(([ga, gb]) => {
+          if (!optSet.has(`${ga}-${gb}`)) {
+            const p = cl.predRows[ga], rf = cl.refRows[gb];
+            svgEl("line", {
+              x1: p.x, y1: p.y, x2: rf.x, y2: rf.y,
+              stroke: "var(--fp)", "stroke-width": sw * 1.2, "stroke-dasharray": `${r * 0.9} ${r * 0.6}`
+            }, g);
+          }
+        });
+      }
+
+      // Active Hungarian matched lines up to current step
+      if (state.step >= 2 && cl.trace.length) {
+        const tIdx = Math.min(state.step - 2, cl.trace.length - 1);
+        const snap = cl.trace[tIdx];
+        const maxA = Math.min(snap.rowInserted + 1, cl.predRows.length);
+        for (let a = 0; a < maxA; a++) {
+          const b = snap.assign[a];
+          if (b >= 0 && b < cl.refRows.length && cl.matrix[a][b] < BIG) {
+            const p = cl.predRows[a], rf = cl.refRows[b];
+            const out = cl.matchedOutcomes.find(m => m.a === a && m.b === b);
+            const col = (!out || out.strict) ? "var(--ok)" : "var(--bad)";
+            svgEl("line", { x1: p.x, y1: p.y, x2: rf.x, y2: rf.y, stroke: col, "stroke-width": sw * 1.45 }, g);
+          }
+        }
+      }
+    } else {
+      cl.matchedOutcomes.forEach(m => {
+        svgEl("line", {
+          x1: m.p.x, y1: m.p.y, x2: m.rf.x, y2: m.rf.y,
+          stroke: m.strict ? "var(--ok)" : "var(--bad)", "stroke-width": sw
+        }, g);
+      });
+    }
+
+    // Reference anchors
+    const rCounts = {};
+    if (cl.kind !== "cutoff_fp" || isSel) cl.refRows.forEach((rf, b) => {
+      const k = `${rf.x},${rf.y}`;
+      rCounts[k] = (rCounts[k] || 0) + 1;
+      const isMatched = cl.localPairs.some(pair => pair[1] === b);
+      svgEl("circle", {
+        cx: rf.x, cy: rf.y, r: r * 1.65,
+        fill: "none", stroke: "var(--ref)", "stroke-width": sw * 1.15
+      }, g);
+      if (!isMatched && cl.kind !== "cutoff_fp") {
+        svgEl("circle", {
+          cx: rf.x, cy: rf.y, r: r * 2.35,
+          fill: "none", stroke: "var(--fn)", "stroke-width": sw * 1.3, "stroke-dasharray": `${r} ${r * 0.65}`
+        }, g);
+      }
+      if (isSel) {
+        const lbl = svgEl("text", {
+          x: rf.x + r * 2.0, y: rf.y + (rCounts[k] - 1) * r * 2.3 + r * 0.6,
+          "font-size": r * 2.1, fill: "var(--ref)", "font-weight": "700",
+          stroke: "#fff", "stroke-width": r * 0.45, "paint-order": "stroke"
+        }, g);
+        lbl.textContent = `R${b}` + (rf.mark ? `(${rf.mark})` : "");
+      }
+    });
+
+    // Prediction markers
+    cl.predRows.forEach((p, a) => {
+      const out = cl.matchedOutcomes.find(m => m.a === a);
+      if (out) {
+        svgEl("circle", {
+          cx: p.x, cy: p.y, r: r * 0.9,
+          fill: out.strict ? "var(--ok)" : "var(--bad)", stroke: "#fff", "stroke-width": sw * 0.5
+        }, g);
+      } else {
+        svgEl("line", { x1: p.x - r, y1: p.y - r, x2: p.x + r, y2: p.y + r, stroke: "var(--fp)", "stroke-width": sw * 1.4 }, g);
+        svgEl("line", { x1: p.x - r, y1: p.y + r, x2: p.x + r, y2: p.y - r, stroke: "var(--fp)", "stroke-width": sw * 1.4 }, g);
+      }
+      if (isSel) {
+        const lbl = svgEl("text", {
+          x: p.x - r * 1.8, y: p.y - r * 1.5 - a * r * 0.4,
+          "text-anchor": "end", "font-size": r * 2.1, fill: out ? "var(--ok)" : "var(--fp)", "font-weight": "700",
+          stroke: "#fff", "stroke-width": r * 0.45, "paint-order": "stroke"
+        }, g);
+        lbl.textContent = `P${a}` + (p.mark ? `(${p.mark})` : "");
+      }
+    });
+  });
+
+  svg.querySelectorAll("[data-cl]").forEach(el => {
+    el.addEventListener("click", e => {
+      e.stopPropagation();
+      selectCluster(Number(el.getAttribute("data-cl")), true);
+    });
+  });
+}
+
+function renderRight() {
+  const S = state.solved;
+  $("runTitle").textContent = `System ${state.model} · ${state.caseName} · run ${state.runId}`;
+  $("runMeta").textContent = `Gate R = ${S.radius.toFixed(1)} px (${(state.cfg.gateFrac * 100).toFixed(2)}% of ${Math.round(S.diag)} px diag) · ${S.rObj?.time ?? "?"}s · $${S.rObj?.cost ?? "?"}`;
+
+  const kpis = [
+    ["Strict F1", S.strictF1.toFixed(3)],
+    ["Detection F1", S.f1.toFixed(3)],
+    ["Precision", S.precision.toFixed(3)],
+    ["Recall", S.recall.toFixed(3)],
+    ["TP (Strict)", `${S.tp} (${S.strictTp})`],
+    ["FP / FN", `${S.fp} / ${S.fn}`]
+  ];
+  $("kpiStrip").innerHTML = kpis.map(([l, v]) => `<div class="kpi"><div class="k-lbl">${l}</div><div class="k-val">${v}</div></div>`).join("");
+
+  const nGreedyDiff = S.clusters.filter(c => c.greedyDiff).length;
+  $("compSummary").textContent = `${S.clusters.length} subproblems` + (nGreedyDiff ? ` · ${nGreedyDiff} where Hungarian ≠ Greedy` : " · Greedy ties Hungarian on this run");
+
+  $("chipList").innerHTML = S.clusters.map((cl, idx) => {
+    const r = cl.predRows.length, c = cl.refRows.length;
+    let label = cl.kind === "isolated_fn" ? `Miss (${cl.refRows[0].mark ?? "unmarked"})`
+      : cl.kind === "isolated_fp" ? `FP (${cl.predRows[0].mark ?? "unmarked"})`
+      : cl.kind === "cutoff_fp" ? `Cutoff ≥ ${(2 * state.cfg.unmatchedCost).toFixed(1)}`
+      : `${r}P × ${c}R`;
+    let badge = "";
+    if (cl.greedyDiff) badge = `<span class="badge badge-greedy">⚡ Greedy≠Opt</span>`;
+    else if (cl.cutoffInsideR) badge = `<span class="badge badge-unm">≥2×unm</span>`;
+    else if (cl.hasFieldErr) badge = `<span class="badge badge-field">field err</span>`;
+    else if (cl.hasShared) badge = `<span class="badge badge-shared">shared</span>`;
+    else if (cl.hasUnmatched) badge = `<span class="badge badge-unm">unmatched</span>`;
+    return `<button class="chip ${idx === state.clusterIdx ? "active" : ""}" data-chip="${idx}">#${idx + 1} ${esc(label)}${badge}</button>`;
+  }).join("");
+  $("chipList").querySelectorAll("[data-chip]").forEach(b => {
+    b.onclick = () => selectCluster(Number(b.dataset.chip), true);
+  });
+
+  const cl = S.clusters[state.clusterIdx];
+  if (!cl) return;
+  const maxStep = maxStepsFor(cl);
+  if (state.step > maxStep) state.step = maxStep;
+  $("lblStep").textContent = `Step ${state.step}/${maxStep}`;
+  $("btnFirst").disabled = state.step <= 0;
+  $("btnPrev").disabled = state.step <= 0;
+  $("btnNext").disabled = state.step >= maxStep;
+  $("btnLast").disabled = state.step >= maxStep;
+
+  const r = cl.predRows.length, c = cl.refRows.length, size = cl.matrix.length;
+  $("clusterTitle").textContent = `Component #${state.clusterIdx + 1}: ${r} predicted × ${c} reference → ${size}×${size} square matrix`;
+
+  // Narrative explanation for current step
+  const cut = (2 * state.cfg.unmatchedCost).toFixed(2);
+  let snap = null;
+  if (state.step >= 2 && cl.trace.length) snap = cl.trace[Math.min(state.step - 2, cl.trace.length - 1)];
+
+  if (state.step === 0) {
+    $("stepBox").innerHTML = `<b>Step 0 — Candidate Gate &amp; Pair Costs (<code>matching.py</code>):</b> For each <code>(P<sub>a</sub>, R<sub>b</sub>)</code>, compute <code>d / R + ${state.cfg.attrPenalty.toFixed(2)} × disagreeing_fields</code> (+ tie-breaks). Cells outside <code>R = ${S.radius.toFixed(1)} px</code> are <code>out</code>; cells costing <code>≥ ${cut}</code> are struck through.`;
+  } else if (state.step === 1) {
+    $("stepBox").innerHTML = `<b>Step 1 — Dummy Augmentation (<code>match_with_unmatched_cost</code>):</b> Embed the <code>${r}×${c}</code> candidates into a square <code>${size}×${size}</code> matrix: leaving any <code>P<sub>a</sub></code> or <code>R<sub>b</sub></code> unmatched costs <code>${state.cfg.unmatchedCost.toFixed(2)}</code> on its own dummy cell, and the bottom-right <code>${c}×${r}</code> dummy-dummy block is <code>0.000</code>.`;
+  } else if (state.step < maxStep && snap) {
+    const iRow = snap.rowInserted;
+    const rowLabel = iRow < r ? `P${iRow} (mark=${esc(cl.predRows[iRow].mark)}, w=${cl.predRows[iRow].w})` : `Dummy Miss R${iRow - r}`;
+    const colAssigned = snap.assign[iRow];
+    const colLabel = colAssigned < c ? `R${colAssigned}` : `Dummy Unm P${colAssigned - c}`;
+    $("stepBox").innerHTML = `<b>Step ${state.step} — Insert Row ${iRow + 1}/${size} (<code>${rowLabel}</code>):</b> `
+      + (snap.evicted
+        ? `Shortest augmenting path explored <code>${snap.hops}</code> column(s), shifted dual potentials by <code>Δ = ${snap.totalDelta.toFixed(3)}</code>, and <b>flipped ${snap.flippedCells.length} assignment(s)</b> along <code>way[]</code> (outlined in red) so total cost stays globally minimal!`
+        : `Assigned directly to lowest-slack free column <code>${colLabel}</code> (<code>Δ = ${snap.totalDelta.toFixed(3)}</code>, no eviction needed).`);
+  } else {
+    $("stepBox").innerHTML = `<b>Final Step — Extracted Optimal Assignment:</b> Keep real pairs in the top-left <code>${r}×${c}</code> block (${cl.localPairs.length} matched). `
+      + (cl.cutoffInsideR
+        ? `Notice <code>P0</code> lies inside <code>R</code> (${cl.subDetails[0][0].d.toFixed(0)} px), but field penalties pushed pair cost to <code>${cl.subDetails[0][0].cost.toFixed(3)} ≥ ${cut}</code>, so dummy cells win (Strict F1 rejects it; Detection F1 rescues it if R0 is otherwise missed).`
+        : cl.greedyDiff
+          ? `<b>Hungarian beat Greedy on this cluster:</b> total cost <code>${cl.hObj.toFixed(3)}</code> vs Greedy <code>${cl.greedy.obj.toFixed(3)}</code>!`
+          : `Total cluster objective = <code>${cl.hObj.toFixed(3)}</code>.`);
+  }
+
+  // Render matrix table
+  const showDummy = state.step >= 1;
+  const nRows = showDummy ? size : r;
+  const nCols = showDummy ? size : c;
+  if (nRows === 0 || nCols === 0) {
+    $("matrixWrap").innerHTML = `<div style="color:var(--muted);padding:4px">Isolated single item with no candidate counterparts inside R.</div>`;
+  } else {
+    const flipSet = new Set((snap && state.step < maxStep && snap.evicted ? snap.flippedCells : []).map(([x, y]) => `${x}-${y}`));
+    let h = `<table class="mat mono"><thead><tr><th>Row \\ Col</th>`;
+    for (let j = 0; j < nCols; j++) {
+      const isD = j >= c;
+      const hdr = !isD ? `R${j} (${esc(cl.refRows[j].mark ?? "—")})` : `Unm P${j - c}`;
+      const pot = (snap && state.step >= 2) ? `<span class="pot">v=${snap.v[j].toFixed(3)}</span>` : "";
+      h += `<th class="${isD ? "dum-hdr" : ""}">${hdr}${pot}</th>`;
+    }
+    h += `</tr></thead><tbody>`;
+    for (let i = 0; i < nRows; i++) {
+      const isDR = i >= r;
+      const rhdr = !isDR ? `P${i} (${esc(cl.predRows[i].mark ?? "—")})` : `Miss R${i - r}`;
+      const pot = (snap && state.step >= 2 && i <= snap.rowInserted) ? `<span class="pot">u=${snap.u[i].toFixed(3)}</span>` : "";
+      h += `<tr><td class="row-hdr ${isDR ? "dum-hdr" : ""}">${rhdr}${pot}</td>`;
+      for (let j = 0; j < nCols; j++) {
+        const isReal = i < r && j < c;
+        const mVal = cl.matrix[i][j];
+        const chosen = snap && state.step >= 2 && i <= snap.rowInserted && snap.assign[i] === j;
+        const flipped = flipSet.has(`${i}-${j}`);
+        let cls = flipped ? "c-flip " : "";
+        let txt = "", sub = "";
+
+        if (isReal && cl.subDetails[i] && cl.subDetails[i][j]) {
+          const det = cl.subDetails[i][j];
+          if (det.cost === null) {
+            cls += "c-out"; txt = "out"; sub = `${Math.round(det.d)} px`;
+          } else if (!det.allowed && state.step >= 1) {
+            cls += "c-cut"; txt = det.cost.toFixed(3); sub = `${Math.round(det.d)}px + ${det.nBad}err`;
+          } else {
+            const disp = (state.showReduced && snap && i <= snap.rowInserted)
+              ? Math.max(0, mVal - snap.u[i] - snap.v[j]) : det.cost;
+            txt = disp.toFixed(3);
+            sub = `${Math.round(det.d)}px` + (det.nBad ? ` +${det.nBad}f` : "");
+            if (chosen) {
+              const out = cl.matchedOutcomes.find(m => m.a === i && m.b === j);
+              cls += (!out || out.strict) ? "c-sel-ok" : "c-sel-bad";
+            }
+          }
+        } else if (mVal < BIG) {
+          const disp = (state.showReduced && snap && i <= snap.rowInserted)
+            ? Math.max(0, mVal - snap.u[i] - snap.v[j]) : mVal;
+          txt = disp.toFixed(3);
+          sub = mVal > 0 ? "unmatched" : "free";
+          if (chosen) cls += mVal > 0 ? "c-sel-dum" : "c-sel-zero";
+        } else {
+          cls += "c-inf"; txt = "∞";
+        }
+        h += `<td class="${cls.trim()}">${txt}${sub ? `<span class="sub">${sub}</span>` : ""}</td>`;
+      }
+      h += `</tr>`;
+    }
+    h += `</tbody></table>`;
+    $("matrixWrap").innerHTML = h;
+  }
+
+  // Greedy vs Hungarian summary + Pairings table
+  $("greedyCompare").innerHTML = `Hungarian obj: <b>${cl.hObj.toFixed(3)}</b> · Sorted Greedy obj: <b style="color:${cl.greedyDiff ? 'var(--fp)' : 'inherit'}">${cl.greedy.obj.toFixed(3)}</b>`;
+
+  const pRows = [];
+  cl.matchedOutcomes.forEach(m => {
+    pRows.push([
+      `P${m.a} → R${m.b}`,
+      `${m.d.toFixed(1)} px`,
+      `${esc(m.p.mark)} / ${esc(m.rf.mark)} (${m.mCat})`,
+      `${m.p.w ?? "null"} / ${m.rf.w ?? "null"} (${m.wCat})`,
+      `${esc(m.p.room)} / ${esc(m.rf.room)} (${m.rCat})`,
+      m.strict ? `<span class="pill-ok">strict TP</span>` : `<span class="pill-bad">field error</span>`
+    ]);
+  });
+  const matchedA = new Set(cl.localPairs.map(x => x[0]));
+  const matchedB = new Set(cl.localPairs.map(x => x[1]));
+  cl.predRows.forEach((p, a) => {
+    if (!matchedA.has(a)) pRows.push([`P${a} → (unmatched)`, "—", esc(p.mark), `${p.w ?? "null"}`, esc(p.room), `<span class="pill-fp">FP</span>`]);
+  });
+  if (cl.kind !== "cutoff_fp") {
+    cl.refRows.forEach((rf, b) => {
+      if (!matchedB.has(b)) pRows.push([`(unmatched) → R${b}`, "—", esc(rf.mark), `${rf.w ?? "null"}`, esc(rf.room), `<span class="pill-fn">FN (missed)</span>`]);
+    });
+  }
+  $("pairsWrap").innerHTML = `<table class="pairs"><thead><tr><th>Pair</th><th>Dist</th><th>Mark (pred/ref)</th><th>Width (pred/ref)</th><th>Room (pred/ref)</th><th>Outcome</th></tr></thead><tbody>`
+    + pRows.map(r => `<tr>${r.map((c, idx) => `<td class="${idx < 2 ? 'mono' : ''}">${c}</td>`).join("")}</tr>`).join("")
+    + `</tbody></table>`;
+}
+
+function renderAll() {
+  renderPlan();
+  renderRight();
+}
+
+// --- Event Listeners -------------------------------------------------------------------------
+initSelectors();
+["selModel", "selCase", "selRun"].forEach(id => {
+  $(id).addEventListener("change", () => {
+    state.model = $("selModel").value;
+    state.caseName = $("selCase").value;
+    state.runId = Number($("selRun").value);
+    state.clusterIdx = 0;
+    $("selPreset").value = "";
+    recompute(false);
+  });
+});
+
+$("selPreset").addEventListener("change", () => {
+  const val = $("selPreset").value;
+  if (!val) return;
+  const [m, c, r, x, y] = val.split("|");
+  state.model = $("selModel").value = m;
+  state.caseName = $("selCase").value = c;
+  state.runId = Number($("selRun").value = r);
+  recompute(false, [Number(x), Number(y)]);
+});
+
+function syncSliders(keepView = true) {
+  state.cfg.gateFrac = Number($("rngGate").value) / 100;
+  state.cfg.attrPenalty = Number($("rngPen").value);
+  state.cfg.unmatchedCost = Number($("rngUnm").value);
+  $("lblGate").textContent = `${Number($("rngGate").value).toFixed(2)}%`;
+  $("lblPen").textContent = state.cfg.attrPenalty.toFixed(2);
+  $("lblUnm").textContent = state.cfg.unmatchedCost.toFixed(2);
+  const cl = state.solved?.clusters[state.clusterIdx];
+  recompute(keepView, cl ? [cl.cx, cl.cy] : null);
+}
+["rngGate", "rngPen", "rngUnm"].forEach(id => $(id).addEventListener("input", () => syncSliders(true)));
+
+$("btnResetParams").addEventListener("click", () => {
+  $("rngGate").value = "2.0";
+  $("rngPen").value = "0.10";
+  $("rngUnm").value = "0.50";
+  syncSliders(true);
+});
+
+$("chkReduced").addEventListener("change", e => { state.showReduced = e.target.checked; renderRight(); });
+$("btnFirst").addEventListener("click", () => { state.step = 0; renderAll(); });
+$("btnPrev").addEventListener("click", () => { if (state.step > 0) { state.step--; renderAll(); } });
+$("btnNext").addEventListener("click", () => {
+  const cl = state.solved.clusters[state.clusterIdx];
+  if (cl && state.step < maxStepsFor(cl)) { state.step++; renderAll(); }
+});
+$("btnLast").addEventListener("click", () => {
+  const cl = state.solved.clusters[state.clusterIdx];
+  if (cl) { state.step = maxStepsFor(cl); renderAll(); }
+});
+
+$("btnZoomCluster").addEventListener("click", () => zoomToCluster(state.solved.clusters[state.clusterIdx], state.solved.cObj));
+$("btnZoomFull").addEventListener("click", () => setView([0, 0, state.solved.cObj.w, state.solved.cObj.h]));
+
+// SVG Wheel Zoom & Drag Pan
+const planEl = $("planSvg");
+planEl.addEventListener("wheel", e => {
+  e.preventDefault();
+  if (!state.view) return;
+  const b = planEl.getBoundingClientRect();
+  const k = e.deltaY > 0 ? 1.22 : 1 / 1.22;
+  const px = state.view[0] + (e.clientX - b.left) / b.width * state.view[2];
+  const py = state.view[1] + (e.clientY - b.top) / b.height * state.view[3];
+  setView([px - (px - state.view[0]) * k, py - (py - state.view[1]) * k, state.view[2] * k, state.view[3] * k]);
+  renderPlan();
+}, { passive: false });
+
+let drag = null;
+planEl.addEventListener("mousedown", e => {
+  if (e.target.closest("[data-cl]")) return;
+  drag = [e.clientX, e.clientY, state.view.slice()];
+});
+window.addEventListener("mouseup", () => { drag = null; });
+window.addEventListener("mousemove", e => {
+  if (!drag) return;
+  const b = planEl.getBoundingClientRect();
+  setView([
+    drag[2][0] - (e.clientX - drag[0]) / b.width * drag[2][2],
+    drag[2][1] - (e.clientY - drag[1]) / b.height * drag[2][3],
+    drag[2][2], drag[2][3]
+  ]);
+});
+
+// URL hash deep-link support (#model=5&case=example_09&run=2&x=2634&y=568)
+const hash = new URLSearchParams(location.hash.slice(1));
+if (hash.get("model") && DATA.models.includes(hash.get("model"))) state.model = $("selModel").value = hash.get("model");
+if (hash.get("case") && DATA.cases[hash.get("case")]) state.caseName = $("selCase").value = hash.get("case");
+if (hash.get("run")) state.runId = Number($("selRun").value = hash.get("run"));
+const initXY = (hash.get("x") && hash.get("y")) ? [Number(hash.get("x")), Number(hash.get("y"))] : null;
+recompute(false, initXY);
+</script>
+</body>
+</html>
