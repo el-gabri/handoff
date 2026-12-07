@@ -22,7 +22,7 @@
 | **p90 ≤ 45 s** or **API ≤ $0.03/plan** | **System 2** (p90 32 s, $0.015) | Only eligible system under strict screening caps. Recall 0.713, 24.1% count error, $24.07/plan; 2/20 runs return a type list instead of physical instances. |
 | **No human review** | **System 4** | Highest standalone quality, though ~1 missed unit/plan argues against unreviewed quoting today. |
 
-*Interactive hybrid:* preview **System 7** under 2 min while **System 4** finishes asynchronously (~ $0.38 combined API cost; mark widths provisional).
+*Interactive & recall hybrid (`4 + unmatched 7`):* running System 4 and System 7 in parallel gives a fast provisional preview at ~91 s p90 and, when merged (keeping System 4 rows + appending unmatched System 7 rows via attribute-aware dedup), lifts Strict F1 to **0.991** and cuts expected cost to **$1.30/plan** at zero extra latency (**192.5 s** p90, **$0.379** combined API; see below).
 
 ---
 
@@ -76,8 +76,10 @@ Macro-averaged over the 10 distinct projects (two runs averaged per plan first; 
 
 **Target multi-unit opening decomposition:** **13 of 21** System 4 misses occur at stacked/joined openings, where its recall drops nearly 4× in error rate (**0.896** on the 53 shared-anchor units vs **0.973** on the 188 other units). Solving opening decomposition also unlocks System 7's largest gain (up to 0.957 Strict F1 at ~¼ API cost and ½ latency).
 
-1. **Immediate zero-training experiment — two-run parallel merge (`merged_runs.csv`):** Union run 1 with unmatched run-2 rows. On simulated repeats, System 4 improves **0.974 → 0.989** Strict F1 (recall `0.952 → 0.979`, precision `1.000`), cutting expected cost **$3.45 → $1.49/plan** with minimal parallel p90 bump (**192 → 195 s**). Validate real run-to-run error correlation first.
-2. **Next modeling stage:** Add a dedicated opening-decomposition step that crops each detected opening (including glazed doors with transoms), pulls its schedule row and elevation view, and predicts physical unit count + individual widths — gated by `shared_anchor_slice.csv` on an independent, dual-estimator holdout set.
+1. **Immediate zero-training baselines — parallel ensembles:**
+   - **Same-system merge (`4 + 4`, `merged_runs.csv`):** Union run 1 with unmatched run-2 rows. Strict F1 rises **0.974 → 0.989** (recall `0.952 → 0.979`, precision `1.000`), expected cost drops **$3.45 → $1.49/plan** (API `$0.593`), parallel p90 rises slightly (**192 → 195 s**).
+   - **Cross-system hybrid (`4 + unmatched 7`, offline cross-run simulation over all 40 `(r4, r7)` pairs):** Run System 4 and System 7 in parallel, keep all System 4 rows, and append unmatched System 7 rows using Hungarian dedup (`attr_penalty=0.1, unmatched_cost=1.0`, flagging appended rows `verify_width=true` since 10/37 added rows have wrong widths). Because both systems have `1.000` precision and complementary blind spots — System 7 finds all 3 persistent units System 4 misses in *both* runs (`example_08` TW1 and both `example_10` 22-in storefront returns) — Strict F1 climbs to **0.991** (Detection F1 **0.998**, TakeoffBench **0.996**, precision **1.000**, 32/40 perfect), expected cost drops to **$1.30/plan**, API spend is 36% cheaper than `4 + 4` (**$0.379** vs `$0.593`), and parallel p90 stays **192.5 s** (0 s overhead). *Caveat:* validate real-world System 7 precision and cross-model error decorrelation before relying on either ensemble.
+2. **Next modeling stage:** Add a dedicated opening-decomposition step that crops each detected opening (including glazed doors with transoms), pulls its schedule row and elevation view, and predicts physical unit count + individual widths — gated by `shared_anchor_slice.csv` on an independent, dual-estimator holdout set (and benchmarked against the `4 + 4` / `4 + 7` zero-training bars).
 
 ---
 
